@@ -1,0 +1,52 @@
+name: Build iPhone app
+
+on:
+  workflow_dispatch:        # the "Run workflow" button
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/build-ios.yml"
+
+permissions:
+  contents: write           # lets the build post the .ipa as a Release
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make the Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Build (unsigned; Signulous signs it)
+        run: |
+          cd ios
+          xcodebuild -project Studio.xcodeproj -target Studio \
+            -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package the .ipa
+        run: |
+          cd ios
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/Studio.app Payload/
+          zip -qry Studio.ipa Payload
+
+      - name: Keep a copy on the run page
+        uses: actions/upload-artifact@v4
+        with:
+          name: Studio-ipa
+          path: ios/Studio.ipa
+
+      - name: Post it as a Release (easy to download on your phone)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" ios/Studio.ipa \
+            --title "Studio build ${{ github.run_number }}" \
+            --notes "Download Studio.ipa and upload it to Signulous."
