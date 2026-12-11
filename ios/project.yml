@@ -15,7 +15,7 @@ targets:
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         # The web page the app opens. Change this, then rebuild, only if the page moves.
-        StudioURL: "https://bryanr-src.github.io/studio/"
+        StudioURL: "https://bryanr-src.github.io/Studio/"
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSCameraUsageDescription: "Take progress photos for your tan fade check-ins."
