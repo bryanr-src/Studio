@@ -285,6 +285,39 @@ body:not([data-tab=off]) .wrap{grid-template-columns:minmax(0,1fr);max-width:720
 .td-due{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
 .td-chip{flex:none;width:150px;display:grid;gap:2px;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 .td-chip.due{border:2px solid var(--gold)}.td-chip.due .st{color:var(--gold);font-weight:800}.td-chip.on{background:var(--okbg);border-color:transparent}
+/* dark + neumorphism mix: soft raised and pressed shapes on the Today tab */
+:root{--sd:light-dark(#d2cfc6,#08090c);--sl:light-dark(#ffffff,#21252d);--up:7px 7px 16px var(--sd),-6px -6px 14px var(--sl);--in:inset 5px 5px 10px var(--sd),inset -5px -5px 10px var(--sl);--acc:light-dark(#5b3fd6,#b9a6ff)}
+body[data-tab=today]{background:var(--bg)}
+#vToday .card{background:var(--bg);border:0;border-radius:26px;box-shadow:var(--up)}
+#vToday .td-hero{flex-direction:column;gap:6px;text-align:center;padding:20px 16px 18px;color:var(--ink)}
+#vToday .td-kick{align-self:flex-start;font-size:15px;font-weight:800}
+#vToday .td-ring{width:190px;height:190px;border-radius:50%;box-shadow:var(--up);display:grid;place-items:center;margin:4px 0 12px}
+#vToday .td-ring svg{position:absolute;inset:0}
+#vToday .td-in{position:static;width:122px;height:122px;border-radius:50%;box-shadow:var(--in);display:grid;place-content:center;font-size:13px;color:var(--mute)}
+#vToday .td-in b{font-size:38px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+#vToday .td-in small{font-size:18px}
+#vToday .td-head{font-size:18px}
+#vToday .td-pills{justify-content:center;gap:10px;margin-top:8px}
+#vToday .td-pills span{padding:8px 14px;box-shadow:var(--in);background:none}
+#vToday .td-streak{color:light-dark(#b4470c,#ffb48a)}
+#vToday .td-xp{color:var(--gold)}
+#vToday .td-sec{background:none;box-shadow:none;padding:4px 2px}
+#vToday .td-sec .oh,#vToday .td-sec summary{padding:0 4px}
+#vToday .row{border:0;border-radius:20px;background:var(--bg);box-shadow:var(--up);margin-top:14px;transition:box-shadow .2s,background .2s}
+#vToday .row.on{box-shadow:var(--in);background:var(--bg)}
+#vToday .row.due:not(.on){outline:2px solid var(--gold);outline-offset:-2px}
+#vToday .ck{border:2px solid color-mix(in srgb,var(--mute) 55%,transparent);box-shadow:var(--in)}
+#vToday .row.on .ck{box-shadow:none}
+#vToday .btn{height:52px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:var(--up)}
+#vToday .btn.p{color:var(--acc)}
+#vToday .btn:active,#vToday .row:active{box-shadow:var(--in)}
+#vToday .td-chip{border:0;background:var(--bg);box-shadow:var(--up);margin:4px 0 14px}
+#vToday .td-chip.due{outline:2px solid var(--gold);outline-offset:-2px}
+#vToday .td-chip.on{box-shadow:var(--in);background:var(--bg)}
+#vToday .td-due{padding:4px 6px;margin:0 -6px}
+#vToday .wkd i:not(.y){background:none;box-shadow:var(--in)}
+.bnav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:0;box-shadow:0 -6px 16px var(--sd)}
+
 #vToday{display:grid;gap:12px}#vToday[hidden]{display:none}
 </style>
 <section class="panel">
@@ -487,8 +520,9 @@ function todayView(){
  const tot=Math.max(1,D.length),perf=D.length>0&&n>=D.length,gd=n>=g,C=339.29,off=(C*(1-n/tot)).toFixed(1);
  const head=perf?'Perfect day!':gd?'Good day reached':(g-n)+' more for a good day';
  const sub=perf?'+50 bonus XP earned today':gd?'Finish all '+D.length+' for +25 more XP':'Hit '+g+' to earn +25 bonus XP';
- const hero=`<div class="card td-hero"><div class="td-ring"><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="54" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/><circle cx="62" cy="62" r="54" fill="none" stroke="${perf?'#f2c14e':'#4fd08a'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 62 62)" style="transition:stroke-dashoffset .5s"/></svg><span><b>${n}</b>of ${D.length} done</span></div>
- <div class="td-hi"><span class="nm" style="font-size:18px">${head}</span><span class="st" style="color:#c9d2ff">${sub}</span><span class="td-pills"><span style="background:rgba(255,122,47,.2);color:#ffb48a">${S?S+'-day streak':'Start a streak'}</span><span style="background:rgba(242,193,78,.18);color:#f2c14e">${A.hi?(A.hi-X.total)+' XP to Lv '+(A.l+1):'Max level'}</span></span></div></div>`;
+ const pc=Math.round(n/tot*100),R=314.16,ro=(R*(1-n/tot)).toFixed(1);
+ const hero=`<div class="card td-hero"><span class="td-kick">Summary</span><div class="td-ring"><svg viewBox="0 0 124 124" aria-hidden="true"><defs><linearGradient id="tdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${perf?'#ffe08a':'#9af5c0'}"/><stop offset="1" stop-color="${perf?'#e0a21b':'#2fbf71'}"/></linearGradient></defs><circle cx="62" cy="62" r="50" fill="none" stroke="url(#tdg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${R}" stroke-dashoffset="${ro}" transform="rotate(-90 62 62)" style="transition:stroke-dashoffset .5s"/></svg><span class="td-in"><b>${pc}<small>%</small></b>${n} of ${D.length} done</span></div>
+ <span class="nm td-head">${head}</span><span class="st">${sub}</span><span class="td-pills"><span class="td-streak">${S?S+'-day streak':'Start a streak'}</span><span class="td-xp">${A.hi?(A.hi-X.total)+' XP to Lv '+(A.l+1):'Max level'}</span></span></div>`;
  const late=new Date().getHours()>=15,groups=[['Morning',D.filter(h=>MORN.includes(h.id))],['Anytime',D.filter(h=>!MORN.includes(h.id)&&!NIGHT.includes(h.id))],['Night',D.filter(h=>NIGHT.includes(h.id))]];
  if(isT&&late)groups.push(groups.shift());
  const list=groups.filter(([,l])=>l.length).map(([nm,l])=>{const a=l.filter(h=>isDone(day,h.id)).length,all=a===l.length,rows=l.map(hRow).join('');
