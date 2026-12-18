@@ -170,7 +170,7 @@ a.oc{text-decoration:none;color:inherit}
 .lvc{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bg)}
 .lvc.u{background:var(--gold);color:#fff}
 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;border:1px solid var(--line)}
-.ic.gr{background:var(--bg);color:var(--gold)}
+.ic.gr{background:var(--bg);color:var(--gold);position:static;inset:auto;z-index:auto;display:grid;flex-direction:row;padding:0;overflow:visible}
 .gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .gear div{padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:700}
 .gear .lk{opacity:.45;font-weight:600}
@@ -270,8 +270,9 @@ a.oc{text-decoration:none;color:inherit}
 @media(max-width:420px){.tabs button{padding:0 11px}}
 .tabs{display:none!important}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-body:not([data-tab=off]) .stage{display:none}
-body:not([data-tab=off]) .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
+body[data-tab=today] .stage,body[data-tab=mon] .stage{display:none}
+body[data-tab=av] :is(#hint,#exit,#mapb,#wsgo,#clb,#rpb,#rp,#pad){display:none!important}
+body[data-tab=today] .wrap,body[data-tab=mon] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
 .bnav button{height:56px;border:0;background:none;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer}
 .bnav svg{width:26px;height:26px}
@@ -1405,7 +1406,7 @@ const S3=(()=>{
  api.update=X=>{for(const o of RK){const r=rooms[o],ok=roomOk(o,day);r.fl.material.color.copy(ok?new THREE.Color(0x9fdcb5):r.tint);sign(o,X);}
   if(station==='goals'){const k=JSON.stringify(goals)+'/'+X.clv+'/'+X.alv+'/'+X.lv.gym+JSON.stringify(look)+(preview||'');if(k!==cityKey)buildCity(X);}
   if(station==='map'){const k=X.alv+'/'+X.clv+'/'+doneN(today())+'/'+goalN()+'/'+goals.length+'/'+goals.filter(gDone).length;if(k!==mapKey)buildMap(X);}
-  setLobbyAv(X.alv,X.lv.gym);if(cur==='closet')buildCloset(X.alv,X.lv.gym);else if(cur)buildRoom(cur,roomPrev!==null?roomPrev:X.lv[cur],X.alv,X.lv.gym);need=true;};
+  setLobbyAv(X.alv,X.lv.gym);if(cur==='closet'||document.body.dataset.tab==='av')buildCloset(X.alv,X.lv.gym);else if(cur)buildRoom(cur,roomPrev!==null?roomPrev:X.lv[cur],X.alv,X.lv.gym);need=true;};
  api.focusAv=()=>{if(cur==='closet')return;const av=cur?roomAv:lobbyAv;if(!av)return;const p=av.g.getWorldPosition(new THREE.Vector3());gTx=p.x;gTz=p.z;gTy=cur?1.3:1.05;gDist=cur?7.5:7.5;gEl=cur?.4:.3;gAz=cur?.78:0;need=true;};
  api.avatar=()=>{lobbyKey='';built.look='x';render();};
  const sparks=[];let lastR=0;
@@ -1426,7 +1427,7 @@ const S3=(()=>{
  cvs.addEventListener('wheel',e=>{e.preventDefault();gDist=clamp(gDist*(1+e.deltaY*.0012),lim.d0,lim.d1);need=true;},{passive:false});
  $('zin').onclick=()=>{gDist=clamp(gDist*.8,lim.d0,lim.d1);need=true;};$('zout').onclick=()=>{gDist=clamp(gDist*1.25,lim.d0,lim.d1);need=true;};
  $('rl').onclick=()=>{gAz=clamp(gAz+Math.PI/8,lim.a0,lim.a1);need=true;};$('rr').onclick=()=>{gAz=clamp(gAz-Math.PI/8,lim.a0,lim.a1);need=true;};$('fit').onclick=()=>api.show(cur);
- const sizer=new ResizeObserver(()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(station==='studio')api.show(cur);else api.station(station);});sizer.observe(st);
+ const sizer=new ResizeObserver(()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(document.body.dataset.tab==='av')api.show('closet');else if(station==='studio')api.show(cur);else api.station(station);});sizer.observe(st);
  function animAv(A,t,now,room){if(!A)return;let y=reduce?0:Math.sin(t*2.2)*.03;
   if(A.jump){const k=(now-A.jump)/900;if(k<1)y=Math.abs(Math.sin(k*Math.PI*2))*.5*(1-k);else A.jump=0;}
   A.g.position.y=(A.base||0)+y;if(room==='closet'&&!reduce)A.g.rotation.y=.78+Math.sin(t*.7)*.85;if(A.aura)A.aura.rotation.z=t*.8;if(reduce||!A.r)return;
@@ -1437,7 +1438,7 @@ const S3=(()=>{
   else if(room==='bedroom'){const k=Math.max(0,Math.sin(t*.9));A.r.rotation.z=k*2.5;A.r.rotation.x=0;}
   else if(room==='errands'){A.r.rotation.x=-.5+Math.sin(t*5)*.18;}
   else{A.l.rotation.z=Math.sin(t*1.6)*.05;A.r.rotation.z=-Math.sin(t*1.6)*.05;}}
- function loop(){requestAnimationFrame(loop);if(document.body.dataset.tab&&document.body.dataset.tab!=='off')return;let mv=false;
+ function loop(){requestAnimationFrame(loop);{const tb=document.body.dataset.tab;if(tb&&tb!=='off'&&tb!=='av')return;}let mv=false;
   const step=(a,b)=>{const d=b-a;if(Math.abs(d)<1e-4)return b;mv=true;return a+d*(reduce?1:.14);};
   az=step(az,gAz);el=step(el,gEl);dist=step(dist,gDist);tx=step(tx,gTx);ty=step(ty,gTy);tz=step(tz,gTz);const camMv=mv;
   const now=performance.now(),t=now/1000,sk=Math.min(1.25,Math.max(.42,dist/30));
@@ -1460,7 +1461,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='tOff'){tab='off';render();}
  else if(b.id==='tAv'){tab='av';render();}
  else if(b.id==='tMon'){tab='mon';mOff=0;render();}
- else if(d.tabgo){tab=['today','off','mon','av'].includes(d.tabgo)?d.tabgo:'today';if(tab==='mon')mOff=0;if(tab!=='off'){editing=null;}render();window.scrollTo(0,0);}
+ else if(d.tabgo){tab=['today','off','mon','av'].includes(d.tabgo)?d.tabgo:'today';if(tab==='mon')mOff=0;if(tab!=='off'){editing=null;}render();window.scrollTo(0,0);try{if(tab==='av')S3.show('closet');else if(tab==='off'){if(station==='studio')S3.show(cur);else S3.station(station);}}catch(e){}}
  else if(b.id==='tFade'){tab='fade';fReset=false;render();}
  else if(d.goal){const D=dAll().length,g=Math.max(1,Math.min(D,goalN()+(d.goal==='-1'?-1:1)));prefs={...prefs,goal:g};render();putPrefs();refocus(`[data-goal="${d.goal}"]:not(:disabled)`);}
  else if(d.bseg){bathSeg=d.bseg==='hyg'?'hyg':'skin';editing=null;render();refocus(`[data-bseg="${bathSeg}"]`);}
