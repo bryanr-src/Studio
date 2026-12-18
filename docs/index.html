@@ -274,16 +274,20 @@ body[data-tab=today] .stage,body[data-tab=mon] .stage{display:none}
 body[data-tab=av] :is(#hint,#exit,#mapb,#wsgo,#clb,#rpb,#rp,#pad){display:none!important}
 body[data-tab=map] :is(#exit,#mapb,#clb,#rpb,#rp,#closet,#pvb,#lvl,#pad){display:none!important}
 body[data-tab=map] .stage{height:clamp(260px,40vh,420px)}
-#vMap .card{background:var(--bg);border:0;border-radius:26px;box-shadow:var(--up)}
-#vMap .oc{border-top:0;margin-top:12px;padding:10px 14px;border-radius:18px;background:var(--bg);box-shadow:var(--up);min-height:60px}
-#vMap .oc:active{box-shadow:var(--in)}
-#vMap .oc .sw svg{width:22px;height:22px}
-#vMap .oc .chev{font-size:20px;color:var(--mute)}
-#vMap .soon{box-shadow:none;margin-top:4px;padding:6px 14px;min-height:0}
-#vMap .soon .sw{width:34px;height:34px;border-radius:11px}
-#vMap .soon .sw svg{width:16px;height:16px}
+.hub{display:grid;gap:4px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--mute);padding:0 4px;min-height:32px}
+.crumb button{border:0;background:none;padding:6px 2px;font:inherit;color:var(--acc);cursor:pointer}
+.crumb b{color:var(--ink)}
+.hub .card{background:var(--bg);border:0;border-radius:26px;box-shadow:var(--up)}
+.hub .oc{border-top:0;margin-top:12px;padding:10px 14px;border-radius:18px;background:var(--bg);box-shadow:var(--up);min-height:60px}
+.hub .oc:active{box-shadow:var(--in)}
+.hub .oc .sw svg{width:22px;height:22px}
+.hub .oc .chev{font-size:20px;color:var(--mute)}
+.hub .soon{box-shadow:none;margin-top:4px;padding:6px 14px;min-height:0}
+.hub .soon .sw{width:34px;height:34px;border-radius:11px}
+.hub .soon .sw svg{width:16px;height:16px}
 body[data-tab=today] .wrap,body[data-tab=mon] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
 .bnav button{height:56px;border:0;background:none;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer}
 .bnav svg{width:26px;height:26px}
 .bnav button[aria-current=page]{color:var(--ok);font-weight:800}
@@ -341,7 +345,7 @@ body[data-tab=today]{background:var(--bg)}
 <p class="save" id="save" aria-live="polite"></p>
 </section>
 </main>
-<nav class="bnav" aria-label="Main"><button data-tabgo="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>Today</button><button data-tabgo="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg>Studio</button><button data-tabgo="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M3.5 16.5C2 14.5 7 11 12 9.5s9.5-2.5 8.5 0"/></svg>Map</button><button data-tabgo="mon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button><button data-tabgo="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</button></nav>
+<nav class="bnav" aria-label="Main"><button data-tabgo="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg>Today</button><button data-tabgo="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M3.5 16.5C2 14.5 7 11 12 9.5s9.5-2.5 8.5 0"/></svg>World</button><button data-tabgo="mon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button><button data-tabgo="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>You</button></nav>
 <div class="gr" id="gr" role="dialog" aria-modal="true" aria-labelledby="grT" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -912,7 +916,7 @@ function render(){
  [['tOff','off'],['tAv','av'],['tMon','mon']].forEach(([id,k])=>$(id).setAttribute('aria-selected',String(tab===k)));document.body.dataset.tab=tab;document.querySelectorAll('[data-tabgo]').forEach(b=>{if(b.dataset.tabgo===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('vToday').hidden=tab!=='today';$('vMap').hidden=tab!=='map';
  $('vOff').hidden=tab!=='off';$('vAv').hidden=tab!=='av';$('vMon').hidden=tab!=='mon';$('vFade').hidden=true;
  $('tOff').textContent=station==='map'?'Map':station==='goals'?'Goals':'Rooms';
- if(tab==='off'){$('vOff').innerHTML=station==='map'?mapView():station==='goals'?goalsView():cur==='closet'?avView():cur?roomView(cur):listView();if(cur==='bath'&&bathSeg==='skin'&&hubSeg==='fade'&&editing!=='bath'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='today')$('vToday').innerHTML=todayView();else if(tab==='map')$('vMap').innerHTML=hubView();else if(tab==='av')$('vAv').innerHTML=avView()+backupCard();else if(tab==='fade'){$('vFade').innerHTML=skinView();if(skinSeg==='fade'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else{drawMonth();$('vMon').insertAdjacentHTML('afterbegin',rewardsCard());}
+ if(tab==='off'){$('vOff').innerHTML=station==='map'?worldView():crumb()+(station==='goals'?goalsView():cur==='closet'?avView():cur?roomView(cur):listView());if(cur==='bath'&&bathSeg==='skin'&&hubSeg==='fade'&&editing!=='bath'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='today')$('vToday').innerHTML=todayView();else if(tab==='map')$('vMap').innerHTML=worldView();else if(tab==='av')$('vAv').innerHTML=avView()+backupCard();else if(tab==='fade'){$('vFade').innerHTML=skinView();if(skinSeg==='fade'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else{drawMonth();$('vMon').insertAdjacentHTML('afterbegin',rewardsCard());}
  $('exit').hidden=!cur;$('mapb').hidden=!!cur||!!preview||station==='map';$('hint').hidden=!!cur||!!preview||station!=='map';$('hint').textContent='Tap a station to fly there';$('wsgo').hidden=!(wsShow&&station==='map');
  const po=preview&&OUTFITS.find(x=>x.id===preview);$('pvb').hidden=!po||cur==='closet';$('clb').hidden=!!po||cur==='closet'||station!=='studio';closetUI();rpUI();if(po)$('pvt').textContent='Preview: '+po.name;
  const lv=$('lvl');lv.hidden=false;lv.textContent=station==='goals'?'Goals city · level '+X.clv:cur==='closet'?'Closet · level '+X.alv:cur?ROOMS[cur].name+' · level '+X.lv[cur]:'You · level '+X.alv;lv.hidden=!!cur;
@@ -961,12 +965,14 @@ const PROJECTS=[
  {n:'Civic Sport build',c:'#d64545',i:'civic',u:'HTQczRAsgi4Eiu58EHHaqU'},{n:'Gold Bills',c:'#c98a12',i:'gold',u:'DR3srsSh77rnVjhYuADihJ'},
  {n:'Market Board',c:'#5b78f0',i:'market',u:'Ak38iY5LYprXR9ojQVsTKx'},{n:'Studio Tower',c:'#7a5af8',i:'tower',u:'WLzvbgJDKp8hDBrpQ1jtQq'},
  {n:'Daycare Board',c:'#d4589b',i:'day',u:'FKJtR7g3teQvvf52D4xPyk'},{n:'Daycare Roster',c:'#b04fc0',i:'roster',u:'MBYTMak9SgnYJjYnZ5k3Pb'}];
-function hubView(){const X=xp(),ws=STATIONS.find(x=>x.k==='money');
+function crumb(){const here=station==='goals'?'Goals city':'Studio',room=cur==='closet'?'Closet':cur&&ROOMS[cur]?ROOMS[cur].name:'';
+ return `<nav class="crumb" aria-label="Where you are"><button data-st="map">World</button><span aria-hidden="true">›</span>${room?`<button data-st="${station}">${here}</button><span aria-hidden="true">›</span><b>${esc(room)}</b>`:`<b>${here}</b>`}</nav>`;}
+function worldView(){const X=xp(),ws=STATIONS.find(x=>x.k==='money');
  const link=(n,c,ic,url,sub)=>`<a class="oc" href="${url}" target="_blank" rel="noopener"><span class="sw" style="background:${c}">${ic}</span><span class="oi"><span class="nm">${n}</span><span class="st">${sub}</span></span><span class="chev" aria-hidden="true">↗</span></a>`;
- return `<div class="oh" style="padding:0 4px"><h2 style="flex:1;margin:0">Map</h2><span class="st">Tap a planet or a button</span></div>
+ return `<div class="hub"><div class="oh" style="padding:0 4px"><div style="flex:1"><p class="kick" style="margin:0">Your universe · level ${X.alv}</p><h2 style="margin:0">World</h2></div><span class="st">Tap a planet or a button</span></div>
  <div><p class="kick" style="margin:6px 4px 0">Inside this app</p>${STATIONS.filter(x=>x.live).map(x=>`<button class="oc" data-st="${x.k}"><span class="sw" style="background:${x.c}">${x.k==='goals'?TOWER:HOUSE}</span><span class="oi"><span class="nm">${x.k==='studio'?'Studio':x.n}</span><span class="st">${esc(stSub(x.k,X))}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>
  <div><p class="kick" style="margin:10px 4px 0">Your other projects · open in Claude</p>${(ws?link(ws.n,ws.c,BANK,ws.url,'Your money app'):'')+PROJECTS.map(p=>link(p.n,p.c,picon(p.i),A_+p.u,'Opens in Claude')).join('')}</div>
- <details class="card" style="padding:12px 16px"><summary class="st" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Coming soon to the map (${STATIONS.filter(x=>!x.live&&!x.url).length})</summary>${STATIONS.filter(x=>!x.live&&!x.url).map(x=>`<div class="oc soon"><span class="sw" style="background:${x.c}">${LOCK}</span><span class="oi"><span class="nm">${x.n}</span><span class="st">${x.sub}</span></span></div>`).join('')}</details>`;}
+ <details class="card" style="padding:12px 16px"><summary class="st" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Coming soon to the map (${STATIONS.filter(x=>!x.live&&!x.url).length})</summary>${STATIONS.filter(x=>!x.live&&!x.url).map(x=>`<div class="oc soon"><span class="sw" style="background:${x.c}">${LOCK}</span><span class="oi"><span class="nm">${x.n}</span><span class="st">${x.sub}</span></span></div>`).join('')}</details></div>`;}
 function mapView(){const X=xp();
  return `<div class="card"><p class="kick">Your universe</p><h2 style="margin:0">Space map</h2><p class="st" style="margin:4px 0 0">Tap a station to fly there. Your avatar and XP come with you, so you're level ${X.alv} everywhere.</p></div>
  <div class="card"><p class="kick">Open now</p>${STATIONS.filter(x=>x.live||x.url).map(x=>x.url?`<a class="oc" href="${x.url}" target="_blank" rel="noopener"><span class="sw" style="background:${x.c}">${BANK}</span><span class="oi"><span class="nm">${x.n}</span><span class="st">${x.sub}</span></span><span class="chev" aria-hidden="true">↗</span></a>`:`<button class="oc" data-st="${x.k}"><span class="sw" style="background:${x.c}">${x.k==='goals'?TOWER:HOUSE}</span><span class="oi"><span class="nm">${x.n}</span><span class="st">${esc(stSub(x.k,X))}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>
@@ -1488,6 +1494,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='tOff'){tab='off';render();}
  else if(b.id==='tAv'){tab='av';render();}
  else if(b.id==='tMon'){tab='mon';mOff=0;render();}
+ else if(d.tabgo==='off'){goStation('map');window.scrollTo(0,0);}
  else if(d.tabgo){tab=['today','off','map','mon','av'].includes(d.tabgo)?d.tabgo:'today';if(tab==='mon')mOff=0;if(tab!=='off'){editing=null;}render();window.scrollTo(0,0);try{if(tab==='map')S3.station('map');else if(tab==='av')S3.show('closet');else if(tab==='off'){if(station==='studio')S3.show(cur);else S3.station(station);}}catch(e){}}
  else if(b.id==='tFade'){tab='fade';fReset=false;render();}
  else if(d.goal){const D=dAll().length,g=Math.max(1,Math.min(D,goalN()+(d.goal==='-1'?-1:1)));prefs={...prefs,goal:g};render();putPrefs();refocus(`[data-goal="${d.goal}"]:not(:disabled)`);}
@@ -1552,7 +1559,7 @@ async function boot(){
   if(!ready){ready=true;clearTimeout(timer);note('Saved to your Claude account');}render();},
   ()=>{if(!ready){clearTimeout(timer);goLocal('Could not open your saved progress, so changes stay on this device for now.');}});
 }
-$('clb').innerHTML=HANGER+'Closet';$('mapb').innerHTML=PLANET+'Map';
+$('clb').innerHTML=HANGER+'Closet';$('mapb').innerHTML='← '+PLANET+'Map';
 document.addEventListener('keydown',e=>{if(!G)return;e.stopPropagation();
  if(e.key==='Escape'){e.preventDefault();grClose();}
  else if(e.key==='ArrowRight'&&!G.done){grAct('next');}else if(e.key==='ArrowLeft'&&!G.done){grAct('back');}
