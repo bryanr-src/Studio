@@ -11,6 +11,50 @@ struct StudioApp: App {
     }
 }
 
+/// Keeps backup files in the app's Documents folder. The Files app shows them under
+/// On My iPhone › Studio › Backups (see UIFileSharingEnabled in project.yml).
+enum BackupStore {
+    static let queue = DispatchQueue(label: "studio.backups")
+
+    static var folder: URL {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let dir = docs.appendingPathComponent("Backups", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+    static var latestURL: URL { folder.appendingPathComponent("studio-backup-latest.json") }
+
+    static func latest() -> String? {
+        guard let text = try? String(contentsOf: latestURL, encoding: .utf8), text.hasPrefix("{") else { return nil }
+        return text
+    }
+
+    /// Saves the newest backup, plus one dated copy per day, and keeps the 14 most recent days.
+    static func save(_ text: String) {
+        guard text.hasPrefix("{"), text.utf8.count < 20_000_000 else { return }
+        try? text.write(to: latestURL, atomically: true, encoding: .utf8)
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        let daily = folder.appendingPathComponent("studio-backup-\(f.string(from: Date())).json")
+        try? text.write(to: daily, atomically: true, encoding: .utf8)
+        let names = ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [])
+            .filter { $0.hasPrefix("studio-backup-20") && $0.hasSuffix(".json") }
+            .sorted()
+        for old in names.dropLast(14) {
+            try? FileManager.default.removeItem(at: folder.appendingPathComponent(old))
+        }
+    }
+
+    /// The latest backup as a JavaScript string, or null. The page uses it only if its own storage is empty.
+    static func jsLiteral() -> String {
+        guard let text = latest(),
+              let data = try? JSONSerialization.data(withJSONObject: [text]),
+              let arr = String(data: data, encoding: .utf8) else { return "null" }
+        return String(arr.dropFirst().dropLast())
+    }
+}
+
 /// Shows the habit tracker page. The page lives on GitHub Pages, so most updates
 /// only need the page changed, not a new app. Progress is kept by the web view's
 /// persistent storage, which survives app updates as long as the bundle ID stays the same.
@@ -22,6 +66,11 @@ struct StudioWebView: UIViewRepresentable {
         config.websiteDataStore = .default()          // persistent: keeps your progress
         config.allowsInlineMediaPlayback = true
         config.userContentController.add(context.coordinator, name: "saveFile")
+        config.userContentController.add(context.coordinator, name: "autoSave")
+        // Hand the page the latest backup file before it starts, so it can restore if its storage was ever cleared.
+        config.userContentController.addUserScript(WKUserScript(
+            source: "window.__studioBackup = \(BackupStore.jsLiteral());",
+            injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = context.coordinator
@@ -87,8 +136,15 @@ struct StudioWebView: UIViewRepresentable {
             decisionHandler(.allow)
         }
 
-        // The page's "Save as file" button sends {filename, data} here; we show the iPhone share sheet.
+        // "autoSave": the page sends a backup a moment after each change; we keep it in Files.
+        // "saveFile": the page's "Save as file" button sends {filename, data}; we show the iPhone share sheet.
         func userContentController(_ ucc: WKUserContentController, didReceive message: WKScriptMessage) {
+            if message.name == "autoSave" {
+                if let text = message.body as? String {
+                    BackupStore.queue.async { BackupStore.save(text) }
+                }
+                return
+            }
             guard let body = message.body as? [String: Any],
                   let text = body["data"] as? String else { return }
             let raw = (body["filename"] as? String) ?? "studio-backup.json"

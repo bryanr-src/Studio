@@ -12,11 +12,14 @@ targets:
       path: Studio/Info.plist
       properties:
         CFBundleDisplayName: Studio
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "2"
         # The web page the app opens. Change this, then rebuild, only if the page moves.
         StudioURL: "https://bryanr-src.github.io/Studio/"
         UILaunchScreen: {}
+        # Shows the app's Backups folder in the Files app (On My iPhone › Studio).
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSCameraUsageDescription: "Take progress photos for your tan fade check-ins."
         NSPhotoLibraryUsageDescription: "Pick progress photos for your tan fade check-ins."
