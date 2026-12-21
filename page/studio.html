@@ -46,7 +46,7 @@ button,input{font:inherit;color:inherit}
 
 <style>
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;display:grid;gap:16px}
-.stage{position:relative;height:clamp(320px,54vh,560px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(130% 85% at 78% 0%,#2c1f63 0%,#131a40 40%,#070913 78%);border-color:#232a4a;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .5s}
+.stage{position:relative;height:clamp(320px,54vh,560px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#0b1230 0%,#1d2457 38%,#4a3a78 62%,#c8705c 86%,#f0a165 100%);border-color:#232a4a;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .5s}
 @media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:12px;height:min(76vh,660px)}}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .smsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#c9d2ff;font-weight:600}
@@ -1936,11 +1936,30 @@ const S3=(()=>{
  const ring=new THREE.Mesh(new THREE.RingGeometry(14,22,72),new THREE.MeshBasicMaterial({color:0xf2d3a0,side:THREE.DoubleSide,transparent:true,opacity:.5,depthWrite:false}));ring.position.copy(pl2.position);ring.rotation.set(1.15,.35,.25);space.add(ring);
  const moon=new THREE.Mesh(new THREE.SphereGeometry(5,28,20),new THREE.MeshStandardMaterial({color:0xdfe3ec,roughness:1,emissive:0x262a36,emissiveIntensity:.55}));moon.position.copy(at(.85,-.55,280));space.add(moon);
  glowSp(0xd4589b,230,at(-.7,.75,380),.2);glowSp(0x3a8fd6,260,at(.9,-.2,400),.16);glowSp(0x13a58f,170,at(-.2,-1,380),.12);
+ space.visible=false;
+ /* New York at dusk: towers with lit windows all around, landmarks behind the studio, a moon */
+ const nyc=new THREE.Group();S.add(nyc);S.fog=new THREE.Fog(0x3b3466,80,300);
+ let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const winT=()=>{const t=cTex(64,128,(g,w,h)=>{g.fillStyle='#121a2e';g.fillRect(0,0,w,h);for(let y=3;y<h-2;y+=6)for(let x=3;x<w-2;x+=5){const r=rnd();g.fillStyle=r<.34?(r<.05?'#cfe8ff':'#ffd27a'):'#1b2440';g.fillRect(x,y,3,3);}});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
+ const WT=[winT(),winT(),winT(),winT()];
+ const bmat=(w,h,i,col=0x2a3350)=>{const t=WT[i%4].clone();t.needsUpdate=true;t.repeat.set(Math.max(1,Math.round(w/5)),Math.max(1,Math.round(h/12)));return new THREE.MeshStandardMaterial({color:col,map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.9,roughness:.85});};
+ const BOT=-70,twr=(x,z,w,d,top,i,col)=>{const h=top-BOT,m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bmat(Math.max(w,d),h,i,col));m.position.set(x,BOT+h/2,z);nyc.add(m);return m;};
+ const camH=Math.atan2(-fd.x,-fd.z);
+ for(let i=0;i<90;i++){const a=rnd()*Math.PI*2,R=30+rnd()*110,x=Math.cos(a)*R,z=2.2+Math.sin(a)*R,w=5+rnd()*8,d=5+rnd()*8;let top=-30+rnd()*rnd()*70;
+  let da=Math.abs(Math.atan2(Math.cos(a),Math.sin(a))-camH);da=Math.min(da,Math.PI*2-da);if(R<55)top=Math.min(top,-6-rnd()*14);else if(R<80)top=Math.min(top,4);if(da<.9&&R<90)top=Math.min(top,-14);
+  twr(x,z,w,d,top,i);if(rnd()<.3){cyl(.9,.9,1.3,M(0x6b4a33),x+w*.2,top+.65,z-d*.2,nyc);mesh(new THREE.ConeGeometry(1,.6,10),M(0x553a28),x+w*.2,top+1.6,z-d*.2,nyc);}
+  if(rnd()<.25)sph(.18,GLOW(0xff4d4d),x,top+.3,z,nyc);}
+ const back=(nx,R)=>{const v=at(nx,0,R);return[v.x,v.z];};
+ {/* Empire State: stepped tower with a spire */const [x,z]=back(-.35,170);twr(x,z,16,12,18,1,0x3a4058);twr(x,z,11,8,34,2,0x3a4058);twr(x,z,7,6,44,3,0x3a4058);cyl(1.6,2.2,6,M(0xd8d2c4),x,47,z,nyc);cyl(.25,.4,9,M(0xd8d2c4),x,54.5,z,nyc);sph(.45,GLOW(0xff5a5a),x,59.2,z,nyc);glowSp(0xffd27a,26,new THREE.Vector3(x,46,z),.35,nyc);}
+ {/* Chrysler: tower with a shiny crown */const [x,z]=back(.55,150);twr(x,z,10,10,28,2,0x343a52);const cr=M(0xe9edf2,{metalness:.9,roughness:.2});[0,1,2,3].forEach(j=>cyl(4.6-j*1.05,5-j*1.05,2.4,cr,x,29.2+j*2.4,z,nyc));mesh(new THREE.ConeGeometry(.9,9,8),cr,x,43,z,nyc);glowSp(0xcfe8ff,18,new THREE.Vector3(x,34,z),.35,nyc);}
+ {/* One World Trade: tall tapered glass tower */const [x,z]=back(.12,240);const o=new THREE.Mesh(new THREE.CylinderGeometry(3.5,9.5,BOT*-1+62,4,1),bmat(12,130,3,0x4a5c82));o.rotation.y=Math.PI/4;o.position.set(x,BOT+(BOT*-1+62)/2,z);nyc.add(o);cyl(.3,.3,14,M(0xe0e4ea),x,69,z,nyc);sph(.5,GLOW(0xffffff),x,76.2,z,nyc);}
+ {/* ground: dark streets with warm lights */const gt=cTex(256,256,(g,w,h)=>{g.fillStyle='#0d1222';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,196,110,.28)';for(let i=0;i<w;i+=64){g.fillRect(i,0,1,h);g.fillRect(0,i,w,1);}});gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(10,10);const gp=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshBasicMaterial({map:gt}));gp.rotation.x=-Math.PI/2;gp.position.y=BOT;nyc.add(gp);}
+ const nMoon=new THREE.Mesh(new THREE.SphereGeometry(5,28,20),new THREE.MeshBasicMaterial({color:0xfff1d6}));nMoon.position.copy(at(.85,.8,260));nyc.add(nMoon);glowSp(0xfff1c4,40,at(.85,.8,261),.45,nyc);
  /* the studio floats: hull, glowing trim, thrusters and an antenna */
  const hull=M(0x3a4258,{roughness:.6,metalness:.35}),hullD=M(0x262c3d,{roughness:.7,metalness:.3}),cyan=GLOW(0x5ee6ff);
- box(18.8,.7,20,hull,0,-.75,2.2,lobby);box(14.5,.7,15.5,hullD,0,-1.45,2.2,lobby);box(9,.6,10,hull,0,-2.05,2.2,lobby);
+ {const h=-.4-BOT,m=new THREE.Mesh(new THREE.BoxGeometry(18.8,h,20),bmat(19,h,0,0x30395a));m.position.set(0,BOT+h/2,2.2);lobby.add(m);}
  box(18.9,.06,.06,cyan,0,-.42,12.23,lobby,false);box(18.9,.06,.06,cyan,0,-.42,-7.83,lobby,false);[-9.43,9.43].forEach(x=>box(.06,.06,20.1,cyan,x,-.42,2.2,lobby,false));
- const thr=[];[[-5,-3],[5,-3],[-5,7.4],[5,7.4]].forEach(([x,z])=>{cyl(.9,.7,.8,hullD,x,-2.1,z,lobby);const f=cyl(.62,.62,.05,cyan,x,-2.53,z,lobby);thr.push(glowSp(0x5ee6ff,4.2,new THREE.Vector3(x,-2.9,z),.75,lobby));});
+ const thr=[];
  cyl(.07,.07,2.6,frame,-8.7,1.3,-7.1,lobby);cyl(.5,.12,.3,frame,-8.7,2.5,-7.1,lobby).rotation.z=.5;const beacon=sph(.14,GLOW(0xff4d4d),-8.7,2.75,-7.1,lobby);
  box(18.8,.4,15.6,M(0xeeebe4),0,-.2,0,lobby);box(16.4,.02,1.1,M(0xdcd6ca),0,.01,0,lobby);box(1.1,.02,13,M(0xdcd6ca),0,.01,0,lobby);
  function walls(G,w,d,door){const h=1.5,t=.06,y=h/2+.06,gap=1.5;
@@ -2093,7 +2112,7 @@ const S3=(()=>{
  const asp=()=>st.clientWidth/Math.max(1,st.clientHeight);
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
  api.show=o=>{const X=xp();mapG.visible=false;cityG.visible=false;
-  if(!o){lobby.visible=true;roomG.visible=false;lim={a0:-9,a1:9,e0:.32,e1:1.35,d0:6,d1:55};gTx=0;gTy=.6;gTz=2.6;gAz=-.45;gEl=.95;gDist=Math.max(34,40/Math.max(.5,asp()));st.style.background='';}
+  if(!o){lobby.visible=true;roomG.visible=false;lim={a0:-9,a1:9,e0:.14,e1:1.35,d0:6,d1:90};gTx=0;gTy=.6;gTz=2.6;gAz=-.45;gEl=.62;gDist=Math.max(34,40/Math.max(.5,asp()));st.style.background='';}
   else if(o==='closet'){buildCloset(X.alv,X.lv.gym);lobby.visible=false;roomG.visible=true;lim={a0:.12,a1:1.45,e0:.05,e1:1.1,d0:4,d1:20};gTx=.3;gTy=1.05;gTz=.3;gAz=.78;gEl=.16;gDist=Math.max(7.5,7.5/Math.max(.5,asp()));
    st.style.background='radial-gradient(130% 85% at 70% 0%,color-mix(in srgb,#d4589b 45%,#131a40) 0%,#10142e 45%,#06070f 85%)';}
   else{buildRoom(o,roomPrev!==null?roomPrev:X.lv[o],X.alv,X.lv.gym);lobby.visible=false;roomG.visible=true;lim={a0:.12,a1:1.45,e0:.2,e1:1.1,d0:6,d1:26};gTx=.3;gTy=roomPrev!==null?.2:1.3;gTz=.2;gAz=.78;gEl=.5;gDist=Math.max(14.5,16.5/Math.max(.5,asp()))*(roomPrev!==null?1.08:1);
