@@ -467,6 +467,15 @@ button.ax-t{cursor:pointer}
 .ax-ch{width:100%;height:auto;display:block}
 .ax-bar{display:grid;gap:6px;margin-top:12px}
 .ax-home{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--ink);cursor:pointer;text-align:left;border-left:4px solid var(--c)}
+.ax-add .ax-seg{margin-top:12px}
+.ax-phr{margin-top:12px;display:flex;align-items:center;gap:12px}
+.ax-phb{cursor:pointer}
+.ax-pv{width:96px;height:96px;object-fit:cover;border-radius:14px}
+.ax-ai{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#7a5af8 14%,transparent)}
+.ax-mac{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:420px){.ax-mac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ax-meal{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin-top:6px}
+.ax-meal img,.ax-np{width:48px;height:48px;border-radius:12px;object-fit:cover;display:grid;place-items:center;background:color-mix(in srgb,#e0a21b 18%,transparent);font-weight:800;color:var(--ink)}
 </style>
 <section class="panel">
 <div class="tabs" role="tablist"><button role="tab" id="tOff" aria-selected="true">Rooms</button><button role="tab" id="tAv" aria-selected="false">Avatar</button><button role="tab" id="tMon" aria-selected="false">Month</button></div>
@@ -4851,7 +4860,7 @@ const AXS_={A:{n:'Full Body A',s:'A',c:'#13a58f',f:'Chest, biceps, shoulders and
 const AXF=['Baseline + technique','Consistency','Technique + recovery','Monthly review','Progress resistance','Nutrition + waist review','Consistent training',"Valentine's review",'Reassess fat loss vs maintenance','Strength development','Upper-body focus','Monthly review','Consistency','Recovery + performance','Maintain routine','Coachella + maintenance'];
 const AXM=[['2027-02-14',"Valentine's Day",'160 lb stretch milestone'],['2027-04-09','Coachella weekend 1','155–160 lb · reassess, not a required weigh-in']];
 const AXDOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-let apex={st:{},lift:{},cardio:{},body:{},food:{}},apSeg='today',apRun=null,apSel=null,apRest=0,apSaveT=0;
+let apex={st:{},lift:{},cardio:{},body:{},food:{},meals:{}},apSeg='today',apRun=null,apSel=null,apRest=0,apSaveT=0;
 const DUMB='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>';
 function axPlan(k){const i=dBetween(AXS,k);if(!(i>=0&&i<AXN))return null;const w=Math.floor(i/7)+1,dw=i%7;let t=['walk','ic4','B','ic4','A','rest','A'][dw],tag='',opt=false;
  if(i===0){t='A';tag='Day 1 · baseline';}
@@ -4861,12 +4870,13 @@ function axPlan(k){const i=dBetween(AXS,k);if(!(i>=0&&i<AXN))return null;const w
  const dur=t==='A'?(dw===6?'40–50 min':'30–45 min'):t==='B'?'30–45 min':t==='ic4'?(w<=2?'20 min':'20–30 min'):t==='walk'?'~20 min':'';
  return{i,w,dw,t,tag,opt,dur};}
 const axNum=(x,a,b)=>{if(x===''||x==null)return '';const n=Number(x);return isFinite(n)&&n>=a&&n<=b?Math.round(n*10)/10:'';};
-function cleanApex(v){const o={st:{},lift:{},cardio:{},body:{},food:{}};if(!v||typeof v!=='object')return o;const K=/^\d{4}-\d\d-\d\d$/,ob=x=>x&&typeof x==='object'?x:{};
+function cleanApex(v){const o={st:{},lift:{},cardio:{},body:{},food:{},meals:{}};if(!v||typeof v!=='object')return o;const K=/^\d{4}-\d\d-\d\d$/,ob=x=>x&&typeof x==='object'?x:{};
  for(const k in ob(v.st))if(K.test(k)&&(v.st[k]==='done'||v.st[k]==='skip'))o.st[k]=v.st[k];
  for(const k in ob(v.lift)){if(!K.test(k))continue;const d={};for(const id in ob(v.lift[k])){if(!has(AXEX,id)||!Array.isArray(v.lift[k][id]))continue;d[id]=v.lift[k][id].slice(0,6).map(s=>Array.isArray(s)?[axNum(s[0],0,500),axNum(s[1],0,600),s[2]?1:0]:['','',0]);}if(Object.keys(d).length)o.lift[k]=d;}
  for(const k in ob(v.cardio)){const c=ob(v.cardio[k]);if(K.test(k))o.cardio[k]={min:axNum(c.min,0,600),dist:axNum(c.dist,0,300),note:typeof c.note==='string'?c.note.slice(0,80):''};}
  for(const k in ob(v.body)){const c=ob(v.body[k]),w=axNum(c.w,50,700),ws=axNum(c.waist,10,100);if(K.test(k)&&(w!==''||ws!==''))o.body[k]={w,waist:ws};}
  for(const k in ob(v.food)){const c=ob(v.food[k]),cal=axNum(c.cal,0,10000),pro=axNum(c.pro,0,1000);if(K.test(k)&&(cal!==''||pro!==''))o.food[k]={cal,pro};}
+ for(const k in ob(v.meals)){if(!K.test(k)||!Array.isArray(v.meals[k]))continue;const L=v.meals[k].slice(0,30).map(m=>m&&typeof m==='object'&&typeof m.id==='string'&&/^[\w-]{1,24}$/.test(m.id)?{id:m.id,t:['Breakfast','Lunch','Dinner','Snack','Drink'].includes(m.t)?m.t:'Snack',n:typeof m.n==='string'?m.n.slice(0,80):'',cal:axNum(m.cal,0,10000),pro:axNum(m.pro,0,1000),carb:axNum(m.carb,0,2000),fat:axNum(m.fat,0,1000),ph:m.ph?1:0,at:typeof m.at==='string'?m.at.slice(0,5):''}:null).filter(Boolean);if(L.length)o.meals[k]=L;}
  return o;}
 async function putApex(){note('Saving…');note(await put('config/apex',{...apex,at:Date.now()})?(mode==='cloud'?'Saved to your Claude account':'Saved on this device only.'):'That did not save. Check your connection and try again.');}
 function apSave(){clearTimeout(apSaveT);apSaveT=setTimeout(putApex,700);}
@@ -4901,11 +4911,11 @@ function axDayCard(k,big){const p=axPlan(k),t=today();
  ${lift?`<p class="st ax-exl">${S.ex.map(id=>AXEX[id][0]).join(' · ')}</p>`:''}${act?`<div class="btns">${act}</div>`:''}</div>`;}
 function axWeek(k){const p=axPlan(k);if(!p)return '';const m=add(k,-p.dw),t=today();
  return `<div class="ax-wk">${AXDOW.map((d,j)=>{const x=add(m,j),q=axPlan(x);if(!q)return '<span></span>';const S=AXS_[q.t],s=apex.st[x];return `<button class="ax-c${x===t?' t':''}${s==='done'?' y':''}${s==='skip'?' n':''}" data-axd="${x}" style="--c:${S.c}" aria-label="${d} ${shortD(x)}: ${S.n}${s==='done'?', done':s==='skip'?', skipped':''}"><small>${d}</small><b>${s==='done'?'✓':S.s}</b></button>`;}).join('')}</div>`;}
-function axTodayView(){const t=today(),p=axPlan(t),S=axStats(),W=axWeight(),F=apex.food[t]||{},sk=axStreak();
+function axTodayView(){const t=today(),p=axPlan(t),S=axStats(),W=axWeight(),FT=axTot(t),sk=axStreak();
  const wk=p?`<div class="card"><div class="oh"><span class="nm" style="flex:1">Week ${p.w}: ${esc(AXF[p.w-1])}</span><span class="st">${sk?sk+' in a row':''}</span></div>${axWeek(t)}</div>`:'';
  const ms=AXM.map(([d,n,s])=>{const left=dBetween(t,d);return `<div class="hb"><span><span class="nm" style="display:block">${n}</span><span class="st">${s}</span></span><span class="pc">${left>0?left+' days':left===0?'Today':'Passed'}</span></div>`;}).join('');
  return axDayCard(t,true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
- <button class="ax-t" data-axs="fuel"><small>Fuel today</small><b>${F.cal!==undefined&&F.cal!==''?Number(F.cal).toLocaleString():'—'} kcal</b><span>${F.pro!==undefined&&F.pro!==''?F.pro:0} of 130 g protein</span></button>
+ <button class="ax-t" data-axs="fuel"><small>Fuel today</small><b>${FT.n?FT.cal.toLocaleString():'—'} kcal</b><span>${FT.pro} of 130 g protein · tap to log</span></button>
  <button class="ax-t" data-axs="plan"><small>Sessions</small><b>${S.done} of ${S.due}</b><span>done so far${S.skip?' · '+S.skip+' skipped':''}</span></button></div>
  <div class="card"><h3 style="margin:0 0 4px">Milestones</h3>${ms}<p class="st" style="margin:10px 0 0">Health first: reassess at 160 lb rather than chasing 155. Shorten or skip training if you feel unwell.</p></div>`;}
 function axRunView(k){const p=axPlan(k),S=AXS_[p.t],sun=p.dw===6;
@@ -4939,15 +4949,6 @@ function axProgView(){const t=today(),B=apex.body[t]||{},L=axBodyList(),LW=L.fil
  ${LW.length>1?`<div class="card"><h3 style="margin:0 0 6px">Weight trend</h3>${axChart(LW.slice(-30))}<p class="st" style="margin:6px 0 0">Watch the trend, not one day. Never change the plan because of one higher reading.</p></div>`:''}
  <div class="card"><h3 style="margin:0 0 6px">Consistency and strength</h3><div class="hb"><span class="nm">Sessions done</span><span class="pc">${S.done} of ${S.due}</span></div>${lifts||'<p class="st" style="margin:6px 0 0">Your heaviest set for each lift shows here once you log workouts.</p>'}</div>
  ${L.length?`<details class="card"><summary class="nm" style="cursor:pointer">All weigh-ins (${L.length})</summary>${L.slice().reverse().map(x=>`<div class="hb"><span class="nm">${shortD(x.k)}</span><span class="pc">${x.w!==''?x.w+' lb':''}${x.waist!==''?' · '+x.waist+' in':''} <button class="lnk" data-axbd="${x.k}" aria-label="Delete ${shortD(x.k)} weigh-in">Delete</button></span></div>`).join('')}</details>`:''}`;}
-function axFuelView(){const t=today(),F=apex.food[t]||{},cal=Number(F.cal)||0,pro=Number(F.pro)||0,ks=[...Array(7)].map((_,i)=>add(t,-i)).filter(k=>apex.food[k]),av=f=>ks.length?Math.round(ks.reduce((a,k)=>a+(Number(apex.food[k][f])||0),0)/ks.length):0;
- return `<div class="card"><h3 style="margin:0 0 4px">Today's fuel</h3><p class="st" style="margin:0">Targets are flexible estimates, not limits. Eat enough on training days.</p>
- <div class="ax-row"><label class="fl">Calories<input type="number" inputmode="numeric" step="any" data-axf="${t}:cal" value="${F.cal||''}" placeholder="0"></label><label class="fl">Protein (g)<input type="number" inputmode="numeric" step="any" data-axf="${t}:pro" value="${F.pro||''}" placeholder="0"></label></div>
- <div class="btns"><button class="btn" data-axfa="pro:30">+30 g protein</button><button class="btn" data-axfa="cal:500">+500 kcal</button><button class="btn p" data-axfs="1">Save</button></div>
- <div class="ax-bar"><span class="st">Calories ${cal.toLocaleString()} of 1,900–2,000</span><span class="bar"><b style="width:${Math.min(100,cal/1950*100)}%;background:#e0a21b"></b></span></div>
- <div class="ax-bar"><span class="st">Protein ${pro} of 130 g</span><span class="bar"><b style="width:${Math.min(100,pro/130*100)}%;background:${AXC}"></b></span></div></div>
- <div class="ax-tiles"><div class="ax-t"><small>7-day calories</small><b>${ks.length?av('cal').toLocaleString():'—'}</b><span>average, ${ks.length} ${ks.length===1?'day':'days'} logged</span></div><div class="ax-t"><small>7-day protein</small><b>${ks.length?av('pro')+' g':'—'}</b><span>target ~125–140 g</span></div></div>
- <div class="card"><h3 style="margin:0 0 6px">Daily macro guide</h3><div class="hb"><span class="nm">Protein</span><span class="pc">130 g</span></div><div class="hb"><span class="nm">Carbs</span><span class="pc">199–224 g</span></div><div class="hb"><span class="nm">Fat</span><span class="pc">~65 g</span></div>
- <p class="st" style="margin:8px 0 0">Regular meals with protein, fruit and vegetables, whole grains and healthy fats. Never skip meals or use exercise as punishment. If intake feels too low, eat enough and reassess.</p></div>`;}
 function axSet(path,val){const [k,id,j,f]=path.split(':'),J=Number(j),F=Number(f);if(!has(AXEX,id))return;apex.lift[k]=apex.lift[k]||{};const s=(apex.lift[k][id]=axSets(k,id).map(x=>x.slice()));if(!s[J])return;s[J][F]=axNum(val,0,F?600:500);apSave();}
 function axMark(k,st){const was=apex.st[k];if(st==='clear')delete apex.st[k];else apex.st[k]=st;
  if(st==='done'&&was!=='done'){const p=axPlan(k),S=p&&AXS_[p.t];toast((S?S.n:'Session')+' done! '+(axStreak()>1?axStreak()+' sessions in a row.':'Nice work.'));confetti();
@@ -4971,6 +4972,7 @@ function axAct(d){
  if(d.axfs){render();putApex();toast('Fuel saved');return true;}
  if(d.axfa){const [f,n]=d.axfa.split(':'),t=today(),F=apex.food[t]||{cal:'',pro:''};F[f]=axNum((Number(F[f])||0)+Number(n),0,f==='cal'?10000:1000);apex.food[t]=F;render();putApex();return true;}
  if(d.apgo){goStation('apex');return true;}
+ if(axFoodAct(d))return true;
  return false;}
 document.addEventListener('input',e=>{const x=e.target,d=x.dataset||{};if(d.axl)axSet(d.axl,x.value);
  else if(d.axc){const [k,f]=d.axc.split(':');const C=apex.cardio[k]||{min:'',dist:'',note:''};C[f]=axNum(x.value,0,f==='min'?600:300);apex.cardio[k]=C;apSave();}
@@ -4978,6 +4980,87 @@ document.addEventListener('input',e=>{const x=e.target,d=x.dataset||{};if(d.axl)
  else if(d.axf){const [k,f]=d.axf.split(':');const F=apex.food[k]||{cal:'',pro:''};F[f]=axNum(x.value,0,f==='cal'?10000:1000);if(F.cal===''&&F.pro==='')delete apex.food[k];else apex.food[k]=F;apSave();}});
 function apexToday(){const t=today(),p=axPlan(t);if(!p&&t>=AXS)return '';const S=p?AXS_[p.t]:AXS_.A,dn=p&&axDone(t);
  return `<button class="card ax-home" data-apgo="1" style="--c:${S.c}"><span class="sw" style="background:${AXC}">${DUMB}</span><span style="flex:1;min-width:0;text-align:left"><span class="kick" style="display:block;margin:0">Project APEX${p?' · Week '+p.w:''}</span><span class="nm" style="display:block">${p?(dn?S.n+' done ✓':'Today: '+S.n):'Starts '+shortD(AXS)}</span><span class="st">${p?esc(S.f)+(p.dur?' · '+p.dur:''):'16-week plan'}</span></span><span class="chev" aria-hidden="true">›</span></button>`;}
+
+/* APEX food diary: entries by photo, pasted text or typing; AI reads them inside Claude, a text reader works everywhere */
+const AXMT=['Breakfast','Lunch','Dinner','Snack','Drink'],AXT={cal:1950,pro:130,carb:212,fat:65};
+let apMeal={t:'',n:'',cal:'',pro:'',carb:'',fat:'',txt:'',ph:null,phU:'',ai:'',busy:false},apHist=null;
+function axMealDef(){const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';}
+function axTot(k){const o={cal:0,pro:0,carb:0,fat:0,n:0};(apex.meals[k]||[]).forEach(m=>{o.n++;['cal','pro','carb','fat'].forEach(f=>o[f]+=Number(m[f])||0);});const F=apex.food[k];if(F){if(F.cal!==''||F.pro!=='')o.n++;o.cal+=Number(F.cal)||0;o.pro+=Number(F.pro)||0;}['cal','pro','carb','fat'].forEach(f=>o[f]=Math.round(o[f]));return o;}
+function axParse(t){const out={},kw={cal:/\b(k?cal(orie)?s?|kcals?|energy)\b/i,pro:/\bprotein\b/i,carb:/\bcarb(s|ohydrates?)?\b/i,fat:/(^|[^-\w])(total\s+)?fats?\b/i};
+ const num=s=>{const m=s.match(/(\d[\d,]*\.?\d*)\s*(?:[-–]|to)\s*(\d[\d,]*\.?\d*)/i);if(m)return(parseFloat(m[1].replace(/,/g,''))+parseFloat(m[2].replace(/,/g,'')))/2;const n=s.match(/\d[\d,]*\.?\d*/);return n?parseFloat(n[0].replace(/,/g,'')):NaN;};
+ const segs=[];String(t||'').split(/\n/).forEach(line=>{const tot=/total/i.test(line);line.split(/[|;•·,]|\band\b/).forEach(s=>segs.push({s,tot}));});
+ for(const f in kw){const hits=[];segs.forEach(({s,tot})=>{const m=s.match(kw[f]);if(!m)return;const at=m.index,after=s.slice(at+m[0].length),before=s.slice(0,at);let v=num(after);if(isNaN(v)||!/^\D{0,14}\d/.test(after)){const b=before.match(/(\d[\d,]*\.?\d*(?:\s*(?:[-–]|to)\s*\d[\d,]*\.?\d*)?)\s*\D{0,6}$/i);v=b?num(b[1]):NaN;}if(!isNaN(v))hits.push({v,tot});});
+  const T=hits.filter(h=>h.tot),use=T.length?[T[T.length-1]]:hits;if(use.length)out[f]=Math.round(use.reduce((a,h)=>a+h.v,0)*10)/10;}
+ return out;}
+async function axAI(){const M=apMeal;if(!sample||M.busy)return;if(!M.txt.trim()&&!M.ph){toast('Add a photo or some text first');return;}
+ M.busy=true;M.ai='';render();
+ let imgs=null;try{if(M.ph){const L=sample.limits?await sample.limits():null;if(L&&L.images)imgs=[M.ph];}}catch(e){}
+ const prompt=`You read food for a calorie and macro tracker. Work out the totals for this ONE entry.
+If the text already gives calories or macros (for example copied from another AI, an app or a nutrition label), use those numbers; if it lists several items and a total, use the total. Otherwise estimate typical portions from the text${imgs?' and the photo':''}.
+Reply with only JSON: {"name": short food name under 60 characters, "cal": number, "pro": grams of protein, "carb": grams of carbs, "fat": grams of fat, "note": one short sentence on what you assumed}.
+
+Text: ${M.txt.trim()||'(none, use the photo)'}`;
+ try{const r=await sample.json(prompt,imgs?{images:imgs,modelTier:'default'}:{modelTier:'default'});
+  if(r&&typeof r==='object'){if(typeof r.name==='string'&&!M.n)M.n=r.name.slice(0,80);['cal','pro','carb','fat'].forEach(f=>{const v=axNum(r[f],0,f==='cal'?10000:2000);if(v!=='')M[f]=Math.round(v);});M.ai=typeof r.note==='string'?r.note.slice(0,200):'Estimate filled in.';}
+  else M.ai='The AI did not give numbers. Try adding more detail.';
+  if(M.ph&&!imgs)M.ai='Photos can\'t be read here, so this used your text only. '+M.ai;}
+ catch(e){if(e&&e.code==='not_granted')sample=null;M.ai=e&&e.code==='rate_limited'?'Lots of requests right now. Try again in a minute, or use the text reader.':'The AI could not read that. Try again, or type the numbers.';}
+ M.busy=false;render();}
+function axFillTxt(){const P=axParse(apMeal.txt),n=Object.keys(P).length;['cal','pro','carb','fat'].forEach(f=>{if(P[f]!==undefined)apMeal[f]=Math.round(P[f]);});
+ if(!apMeal.n){const raw=apMeal.txt.split('\n'),bold=raw.map(x=>x.trim().match(/^[-*#\s]*\*\*([^*\d:]{2,60})\*\*\s*$/)).find(Boolean),cl=x=>x.replace(/[*#>`_]/g,'').replace(/^[-•\s]+/,'').trim(),l=bold?bold[1].trim():raw.map(cl).find(x=>x&&!/\d/.test(x)&&!/:$/.test(x)&&!/^(here|sure|okay|ok|great|this|estimate)/i.test(x));if(l)apMeal.n=l.slice(0,60);}
+ apMeal.ai=n?'Found '+Object.keys(P).map(k=>({cal:'calories',pro:'protein',carb:'carbs',fat:'fat'})[k]).join(', ')+' in your text. Check them below.':'No numbers found. Paste text like "Calories 650, protein 45 g", or type them below.';render();}
+async function axSaveMeal(){const M=apMeal,t=today();if(M.cal===''&&M.pro===''&&!M.n.trim()&&!M.ph){toast('Add a food, a photo or some numbers first');return;}
+ const id='m'+Date.now().toString(36),d=new Date(),e={id,t:M.t||axMealDef(),n:(M.n.trim()||(M.ph?'Photo':'Food')).slice(0,80),cal:axNum(M.cal,0,10000),pro:axNum(M.pro,0,1000),carb:axNum(M.carb,0,2000),fat:axNum(M.fat,0,1000),ph:0,at:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+ if(M.ph){if(await kv('put','meal-'+id,M.ph)){e.ph=1;phURL['meal-'+id]=M.phU;}else note('The photo did not save on this device, but the entry did.');}
+ apex.meals[t]=(apex.meals[t]||[]).concat(e).slice(-30);apMeal={t:M.t,n:'',cal:'',pro:'',carb:'',fat:'',txt:'',ph:null,phU:'',ai:'',busy:false};
+ const T=axTot(t);toast(`${e.n} saved · ${T.cal.toLocaleString()} kcal and ${T.pro} g protein today`);render();putApex();}
+function axFillPh(){document.querySelectorAll('img[data-axpi]').forEach(async i=>{const u=await phGet(i.dataset.axpi);if(u)i.src=u;else i.replaceWith(Object.assign(document.createElement('span'),{className:'ax-np',textContent:'📷'}));});}
+function axCSV(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"',rows=[['date','time','meal','food','calories','protein_g','carbs_g','fat_g'].join(',')];
+ const ks=[...new Set([...Object.keys(apex.meals),...Object.keys(apex.food)])].sort();
+ ks.forEach(k=>{(apex.meals[k]||[]).forEach(m=>rows.push([k,m.at,m.t,q(m.n),m.cal,m.pro,m.carb,m.fat].join(',')));const F=apex.food[k];if(F)rows.push([k,'','Quick log',q('Quick log'),F.cal,F.pro,'',''].join(','));});
+ rows.push('');rows.push('date,total_calories,total_protein_g,total_carbs_g,total_fat_g');ks.forEach(k=>{const T=axTot(k);rows.push([k,T.cal,T.pro,T.carb,T.fat].join(','));});return rows.join('\n');}
+async function axExport(){const t=axCSV(),fn='apex-food-log-'+today()+'.csv';const C=window.claude;let dl=null;if(C&&typeof C.use==='function'){try{dl=await C.use('downloads');}catch(e){}}
+ const ios=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.saveFile;
+ try{if(ios){ios.postMessage({filename:fn,data:t});note('Pick where to save your food log.');return;}
+  if(dl){await dl.save({filename:fn,data:t,mimeType:'text/csv'});note('Food log saved.');return;}
+  if(navigator.share&&window.File){const f=new File([t],fn,{type:'text/csv'});if(!navigator.canShare||navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}}
+  const u=URL.createObjectURL(new Blob([t],{type:'text/csv'})),x=document.createElement('a');x.href=u;x.download=fn;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);note('Food log saved.');}
+ catch(e){note('The file was not saved. Try again.');}}
+const axMRow=(k,m,del)=>`<div class="ax-meal">${m.ph?`<img data-axpi="meal-${m.id}" alt="Photo of ${esc(m.n)}">`:`<span class="ax-np">${esc(m.t.slice(0,1))}</span>`}<span style="min-width:0"><span class="nm" style="display:block">${esc(m.n)}</span><span class="st">${esc(m.t)}${m.at?' · '+esc(m.at):''} · ${m.cal!==''?Number(m.cal).toLocaleString()+' kcal':'— kcal'} · P ${m.pro!==''?m.pro:0} · C ${m.carb!==''?m.carb:0} · F ${m.fat!==''?m.fat:0}</span></span>${del?`<button class="lnk" data-axmd="${k}:${m.id}" aria-label="Delete ${esc(m.n)}">Delete</button>`:''}</div>`;
+function axFuelView(){const t=today(),T=axTot(t),M=apMeal,L=apex.meals[t]||[],ks=[...Array(7)].map((_,i)=>add(t,-i)).filter(k=>axTot(k).n),av=f=>ks.length?Math.round(ks.reduce((a,k)=>a+axTot(k)[f],0)/ks.length):0;
+ const bar=(n,v,lab,g,u,c)=>`<div class="ax-bar"><span class="st"><b style="color:var(--ink)">${n}</b> ${v.toLocaleString()}${u} of ${lab}${u}</span><span class="bar"><b style="width:${Math.min(100,v/g*100)}%;background:${c}"></b></span></div>`;
+ const hist=Object.keys(apex.meals).concat(Object.keys(apex.food)).filter((k,i,a)=>a.indexOf(k)===i&&k<t).sort().reverse().slice(0,30);
+ setTimeout(axFillPh,0);
+ return `<div class="card"><div class="oh"><h3 style="margin:0;flex:1">Today's fuel</h3><span class="st">${L.length} ${L.length===1?'entry':'entries'}</span></div>
+ ${bar('Calories',T.cal,'1,900–2,000',AXT.cal,'','#e0a21b')}${bar('Protein',T.pro,'130',AXT.pro,' g',AXC)}${bar('Carbs',T.carb,'~212',AXT.carb,' g','#3a8fd6')}${bar('Fat',T.fat,'~65',AXT.fat,' g','#7a5af8')}</div>
+ <div class="card ax-add"><h3 style="margin:0 0 4px">Add food</h3><p class="st" style="margin:0">Snap a photo, paste what your AI told you, or type the numbers.</p>
+ <div class="seg ax-seg" role="group" aria-label="Meal">${AXMT.map(x=>`<button data-axmt="${x}" aria-pressed="${(M.t||axMealDef())===x}">${x}</button>`).join('')}</div>
+ <div class="ax-phr">${M.phU?`<img src="${M.phU}" alt="Your food photo" class="ax-pv"><button class="lnk" data-axphx="1">Remove photo</button>`:`<label class="btn ax-phb">📷 Add a photo<input type="file" accept="image/*" data-axph="1" hidden></label>`}</div>
+ <label class="fl" style="margin-top:12px">What you ate, or paste your AI's breakdown<textarea rows="4" data-axm="txt" placeholder="Chicken burrito bowl, rice, beans, guac&#10;or paste: Calories 720 · Protein 48 g · Carbs 80 g · Fat 22 g">${esc(M.txt)}</textarea></label>
+ <div class="btns">${sample?`<button class="btn p" data-axai="1"${M.busy?' disabled':''}>${M.busy?'Reading…':'✨ Read with AI'}</button>`:''}<button class="btn${sample?'':' p'}" data-axtx="1">Fill in from text</button></div>
+ ${M.ai?`<p class="st ax-ai" role="status">${esc(M.ai)}</p>`:''}
+ <label class="fl" style="margin-top:12px">Food name<input data-axm="n" maxlength="80" value="${esc(M.n)}" placeholder="Chicken burrito bowl"></label>
+ <div class="ax-row ax-mac">${[['cal','Calories'],['pro','Protein g'],['carb','Carbs g'],['fat','Fat g']].map(([f,n])=>`<label class="fl">${n}<input type="number" inputmode="decimal" step="any" data-axm="${f}" value="${M[f]}" placeholder="0"></label>`).join('')}</div>
+ <div class="btns"><button class="btn p" data-axms="1">Save to today's log</button></div>
+ ${sample?'':'<p class="st" style="margin:10px 0 0">The AI reader works when you open the studio in Claude. Here, paste the numbers from your AI and tap Fill in from text.</p>'}</div>
+ <div class="card"><h3 style="margin:0 0 4px">Today's log</h3>${L.length||apex.food[t]?L.map(m=>axMRow(t,m,1)).join('')+(apex.food[t]?axMRow(t,{id:'q',t:'Quick log',n:'Quick log',cal:apex.food[t].cal,pro:apex.food[t].pro,carb:'',fat:'',ph:0,at:''},0):''):'<p class="st" style="margin:6px 0 0">Nothing logged yet today.</p>'}</div>
+ <div class="ax-tiles"><div class="ax-t"><small>7-day calories</small><b>${ks.length?av('cal').toLocaleString():'—'}</b><span>average, ${ks.length} ${ks.length===1?'day':'days'} logged</span></div><div class="ax-t"><small>7-day protein</small><b>${ks.length?av('pro')+' g':'—'}</b><span>target ~125–140 g</span></div></div>
+ <div class="card"><div class="oh"><h3 style="margin:0;flex:1">Food log</h3><button class="btn" data-axcsv="1">Save as file</button></div><p class="st" style="margin:4px 0 0">Every day you log is kept here. Save as file makes a spreadsheet (CSV) of every entry and daily totals.</p>
+ ${hist.length?hist.map(k=>{const D=axTot(k),ms=apex.meals[k]||[];return `<details class="ax-li"${apHist===k?' open':''}><summary><span style="flex:1;min-width:0"><span class="nm" style="display:block">${esc(dayLabel(k))}</span><span class="st">${D.n} ${D.n===1?'entry':'entries'}</span></span><span class="st" style="text-align:right"><b style="color:var(--ink)">${D.cal.toLocaleString()} kcal</b><br>${D.pro} g protein</span></summary>${ms.map(m=>axMRow(k,m,1)).join('')}</details>`;}).join(''):'<p class="st" style="margin:8px 0 0">Past days show up here.</p>'}</div>
+ <div class="card"><h3 style="margin:0 0 6px">Daily macro guide</h3><div class="hb"><span class="nm">Calories</span><span class="pc">1,900–2,000</span></div><div class="hb"><span class="nm">Protein</span><span class="pc">130 g</span></div><div class="hb"><span class="nm">Carbs</span><span class="pc">199–224 g</span></div><div class="hb"><span class="nm">Fat</span><span class="pc">~65 g</span></div>
+ <p class="st" style="margin:8px 0 0">Targets are flexible estimates, not limits, and AI numbers are estimates too. Never skip meals or use exercise as punishment. If intake feels too low, eat enough and reassess.</p></div>`;}
+function axFoodAct(d){
+ if(d.axmt){apMeal.t=AXMT.includes(d.axmt)?d.axmt:'Snack';render();refocus(`[data-axmt="${apMeal.t}"]`);return true;}
+ if(d.axai){axAI();return true;}
+ if(d.axtx){axFillTxt();return true;}
+ if(d.axms){axSaveMeal();return true;}
+ if(d.axphx){if(apMeal.phU)URL.revokeObjectURL(apMeal.phU);apMeal.ph=null;apMeal.phU='';render();return true;}
+ if(d.axmd){const [k,id]=d.axmd.split(':');apex.meals[k]=(apex.meals[k]||[]).filter(m=>m.id!==id);if(!apex.meals[k].length)delete apex.meals[k];kv('del','meal-'+id);if(k!==today())apHist=k;render();putApex();return true;}
+ if(d.axcsv){axExport();return true;}
+ return false;}
+document.addEventListener('change',async e=>{const x=e.target;if(!x.dataset||!x.dataset.axph||!x.files||!x.files[0])return;const f=x.files[0];if(f.size>40*1024*1024){note('That photo is too big. Try another one.');return;}
+ try{const b=await shrink(f);if(apMeal.phU)URL.revokeObjectURL(apMeal.phU);apMeal.ph=b;apMeal.phU=URL.createObjectURL(b);apMeal.ai=sample?'Photo added. Add a few words if you like, then tap Read with AI.':'Photo added. Type or paste the numbers below.';render();}catch(err){note('That photo did not load. Try another one.');}});
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset||{};if(!d.axm)return;const f=d.axm;apMeal[f]=f==='txt'?x.value.slice(0,4000):f==='n'?x.value.slice(0,80):axNum(x.value,0,10000);});
 
 /* Stats as a stock market: XP is the price, green when you're ahead of the last period, red when behind */
 let mRange='1M',mHab=null;
@@ -5496,7 +5579,13 @@ const S3=(()=>{
   else if(x.k==='money'){box(2,.15,1.3,M(0xf1eee8),0,.08,0,P);[-.7,-.25,.25,.7].forEach(px=>cyl(.1,.1,.85,M(0xf1eee8),px,.58,.42,P));box(1.9,.7,.8,M(0xe9e4d8),0,.5,-.15,P);const rf=mesh(new THREE.ConeGeometry(1.25,.5,4),M(0x1d8a50),0,1.25,0,P);rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.62);}
   else if(x.k==='garage'){box(1.7,1,1.4,M(0xe9e2d6),0,.5,0,P);const rf=mesh(new THREE.ConeGeometry(1.25,.55,4),M(C),0,1.27,0,P);rf.rotation.y=Math.PI/4;box(1,.7,.04,M(0x8a8f99),0,.38,.72,P);}
   else if(x.k==='car'){const cg=car(P,0,0,0,5,x.c);cg.scale.setScalar(.38);}
-  else if(x.k==='apex'){box(1.2,.3,.4,dark,0,.15,0,P);const bar=cyl(.04,.04,1.6,M(0xc9ced4),0,.6,0,P);bar.rotation.z=Math.PI/2;[-.7,.7].forEach(px=>{const w=cyl(.3,.3,.12,M(C),px,.6,0,P);w.rotation.z=Math.PI/2;});}
+  else if(x.k==='apex'){const stl=M(0xc9ced4,{metalness:.5,roughness:.35}),blk=M(0x1b1e24,{roughness:.6}),acc=M(C);
+   box(2.6,.05,2,M(0xf1ddd3),0,.03,0,P);
+   [-1,.1].forEach(px=>box(.09,1.7,.09,stl,px,.88,-.7,P));box(1.3,.08,.09,stl,-.45,1.7,-.7,P);const bb=cyl(.035,.035,2.1,stl,-.45,1.2,-.62,P);bb.rotation.z=Math.PI/2;[-1.35,.45].forEach(px=>{const w=cyl(.32,.32,.1,acc,px,1.2,-.62,P);w.rotation.z=Math.PI/2;});
+   box(1.15,.1,.36,blk,-.35,.5,.35,P);box(.4,.1,.36,blk,.28,.62,.35,P).rotation.z=-.5;[-.8,.1].forEach(px=>box(.07,.45,.07,stl,px,.25,.35,P));
+   box(.5,.6,.25,M(0x3a404c),.95,.3,.55,P);[[.38,.62],[.62,.62],[.38,.35],[.62,.35]].forEach(([py,yy],j)=>{const d=cyl(.07,.07,.32,j%2?acc:stl,.95,yy+.05,.55+(j<2?-.05:.05),P);d.rotation.z=Math.PI/2;});
+   const wh=tor(.28,.05,blk,.95,.35,-.35,P);wh.rotation.y=Math.PI/2;box(.08,.55,.08,acc,.95,.6,-.35,P);box(.3,.06,.12,blk,.95,.9,-.35,P);box(.06,.4,.06,stl,.95,.85,-.1,P);box(.12,.05,.3,blk,.95,1.05,-.1,P);
+   const ring=tor(1.25,.035,GLOW(C),0,.08,0,P);ring.rotation.x=Math.PI/2;}
   else if(x.k==='learn')[[1.2,.6,.3],[.95,.6,.9],[.7,.6,1.5]].forEach(([w,h,y],j)=>box(w,h,w,litM(['#7a5af8','#9a82ff','#b8a6ff'][j]),0,y,0,P));
   else if(x.k==='meal'){box(.7,1.4,.6,M(0xe9ecef),-.5,.7,0,P);box(1,.5,.6,M(0x8a6a4a),.45,.25,0,P);cyl(.25,.22,.25,M(C),.45,.63,0,P);}
   if(!on){const holo=new THREE.MeshStandardMaterial({color:C,emissive:C,emissiveIntensity:.35,transparent:true,opacity:.4,roughness:.4,depthWrite:false});P.traverse(o=>{if(o.isMesh)o.material=holo;});}
