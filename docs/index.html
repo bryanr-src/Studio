@@ -425,6 +425,48 @@ body[data-tab=goals] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
 .hsub{margin:12px 6px 2px;font-size:12px;font-weight:800;color:var(--mute)}.hsub+.mr{border-top:0}
 .orw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;padding:6px;border-top:1px solid var(--line)}.mgl>.orw:first-child{border-top:0}
 .orw select{height:40px;max-width:160px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 8px}
+/* Project APEX */
+body[data-tab=off][data-st=apex] .stage{display:none}
+body[data-tab=off][data-st=apex] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
+.ax-top h2{font-size:24px;letter-spacing:-.01em}
+.ax-seg{margin-top:12px;overflow-x:auto;scrollbar-width:none}.ax-seg::-webkit-scrollbar{display:none}
+.ax-seg button{flex:1 1 auto;padding-left:8px;padding-right:8px;font-size:14px;white-space:nowrap}
+.ax-day{border-top:4px solid var(--c)}
+.ax-dot{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-size:14px}
+.ax-exl{margin:10px 0 0;line-height:1.5}
+.ax-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.ax-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.ax-c{display:grid;place-items:center;gap:2px;min-height:52px;padding:4px 2px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);cursor:pointer}
+.ax-c small{font-size:10px;font-weight:700;color:var(--mute);white-space:nowrap}
+.ax-c b{font-size:13px}
+.ax-c.y{background:var(--c);border-color:var(--c);color:#fff}.ax-c.y small{color:rgba(255,255,255,.85)}
+.ax-c.n{opacity:.45}
+.ax-c.t{outline:2.5px solid var(--ink);outline-offset:1px}
+.ax-c.sel{box-shadow:0 0 0 3px #7a5af8}
+.ax-pw{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));gap:5px;margin-top:6px;align-items:stretch}
+.ax-wn{display:grid;align-content:center;gap:1px;min-width:0}.ax-wn b{font-size:15px}.ax-wn small{font-size:9px;line-height:1.15;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ax-pw .ax-c{min-height:46px}.ax-pw .ax-c small{font-size:9px}
+.ax-lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px;font-weight:700;color:var(--mute)}
+.ax-lg span{display:flex;align-items:center;gap:5px}.ax-lg i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ax-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ax-t{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+button.ax-t{cursor:pointer}
+.ax-t small{font-size:12px;font-weight:700;color:var(--mute)}.ax-t b{font-size:22px;letter-spacing:-.01em}.ax-t span{font-size:12px;color:var(--mute)}
+.ax-ex .pill{min-width:0;font-size:11px}
+.ax-set{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:10px}
+.ax-ex:has(.ax-set input:only-of-type) .ax-set{grid-template-columns:44px minmax(0,1fr) 44px}
+.ax-set input{font:inherit;font-size:16px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 10px;min-height:44px;width:100%;box-sizing:border-box;text-align:center}
+.ax-ok{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--mute);background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.ax-ok svg{width:20px;height:20px;opacity:0}
+.ax-set.on .ax-ok{background:var(--ok);border-color:var(--ok)}.ax-set.on .ax-ok svg{opacity:1}
+.ax-set.on input{border-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
+.ax-rest{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 6px 16px;border-radius:16px;background:#7a5af8;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ax-rest .lnk{color:#fff}
+.ax-li{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.ax-li summary{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:44px;list-style:none}.ax-li summary::-webkit-details-marker{display:none}
+.ax-ch{width:100%;height:auto;display:block}
+.ax-bar{display:grid;gap:6px;margin-top:12px}
+.ax-home{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--ink);cursor:pointer;text-align:left;border-left:4px solid var(--c)}
 </style>
 <section class="panel">
 <div class="tabs" role="tablist"><button role="tab" id="tOff" aria-selected="true">Rooms</button><button role="tab" id="tAv" aria-selected="false">Avatar</button><button role="tab" id="tMon" aria-selected="false">Month</button></div>
@@ -4163,8 +4205,8 @@ function readFade(v){if(!v||typeof v!=='object')return null;const o={start:null,
  if(o.start&&v.wk&&typeof v.wk==='object')for(const k in v.wk){const w=v.wk[k],n=Number(k);if(Number.isInteger(n)&&n>=1&&n<=520&&w&&typeof w==='object'){const a=Math.round(Number(w.arm)),f=Math.round(Number(w.face));if(a>=1&&a<=10&&f>=1&&f<=10)o.wk[n]={arm:a,face:f,d:typeof w.d==='string'?w.d.slice(0,10):''};}}return o;}
 function cleanLog(o){const r={};for(const k in o){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(o[k]))r[k]=o[k].filter(x=>typeof x==='string');}return r;}
 function migrate(list){let h=cleanList(list);if(!list.some(x=>has(ROOMS,x.office)))h=h.concat(DEF.filter(x=>!h.some(y=>y.id===x.id)&&(x.id==='workout'||x.id==='haircare')));return h;}
-function loadLocal(){try{let raw=localStorage.getItem(LS);if(!raw&&(raw=fileBackup())){try{localStorage.setItem(LS,raw);}catch(e){}setTimeout(()=>toast('Your progress came back from your backup file'),900);}const v=JSON.parse(raw||'null');if(v){if(okHabits(v.habits)&&v.habits.length){habits=migrate(v.habits);if((v.hver||1)<HVER)habits=upgrade(habits,v.hver||1);}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}if(v.log&&typeof v.log==='object')log=cleanLog(v.log);{const L=readLook(v.look);if(L)look=L;}}}catch(e){}}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({habits,log,look,fade,routine,prefs,goals,hver:HVER}));}catch(e){}autoFile();}
+function loadLocal(){try{let raw=localStorage.getItem(LS);if(!raw&&(raw=fileBackup())){try{localStorage.setItem(LS,raw);}catch(e){}setTimeout(()=>toast('Your progress came back from your backup file'),900);}const v=JSON.parse(raw||'null');if(v){if(okHabits(v.habits)&&v.habits.length){habits=migrate(v.habits);if((v.hver||1)<HVER)habits=upgrade(habits,v.hver||1);}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}if(v.apex)apex=cleanApex(v.apex);if(v.log&&typeof v.log==='object')log=cleanLog(v.log);{const L=readLook(v.look);if(L)look=L;}}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({habits,log,look,fade,routine,prefs,goals,apex,hver:HVER}));}catch(e){}autoFile();}
 /* iPhone app: a moment after each change, also hand a backup to the app, which keeps it as a file in Files › On My iPhone › Studio */
 let afT=0;
 function autoFile(){const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.autoSave;if(!h)return;clearTimeout(afT);afT=setTimeout(()=>{try{h.postMessage(bkData());}catch(e){}},1500);}
@@ -4282,7 +4324,7 @@ function todayViewOld(){
  const skin=isT?`<div class="btns" style="margin-top:0">${['am','pm'].map(m=>{const on=isDone(t,m);return `<button class="btn${on?'':' p'}" data-gr="${m}" style="flex:1">${on?(m==='am'?'Morning done ✓':'Night done ✓'):(m==='am'?'Morning skin care':'Night skin care')}</button>`;}).join('')}</div>`:'';
  const wk=weekKeys(t),gw=wk.filter(k=>k<=t&&good(k)).length;
  const chest=`<div class="card"><div class="oh"><span class="nm" style="flex:1">Weekly chest</span><span class="st">${gw>=4?'Opened! +100 XP':gw+' of 4 good days'}</span></div><span class="wkd" aria-hidden="true">${wk.map(k=>`<i class="${good(k)?'y':''}${k>t?' f':''}${k===t?' t':''}"></i>`).join('')}</span></div>`;
- return hero+skin+list+`<div class="card"><div class="oh" style="margin-bottom:8px"><span class="nm" style="flex:1">Due soon</span><span class="st">Every-so-often items</span></div>${dueH}</div>`+chest;
+ return hero+apexToday()+skin+list+`<div class="card"><div class="oh" style="margin-bottom:8px"><span class="nm" style="flex:1">Due soon</span><span class="st">Every-so-often items</span></div>${dueH}</div>`+chest;
 }
 /* Today, organized: a compact summary, then mission cards. Only what's left stays open; finished parts fold away at the bottom */
 const ICO={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',day:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
@@ -4318,7 +4360,7 @@ function todayView(){
  const so=habits.filter(h=>!isDaily(h)).map(h=>({h,s:sched(h,day)})),soL=so.filter(x=>x.s.st==='due'||x.s.st==='done'||(x.s.left&&x.s.left<=7)).sort((a,b)=>(a.s.st==='due'?-1:a.s.st==='done'?99:a.s.left)-(b.s.st==='due'?-1:b.s.st==='done'?99:b.s.left));
  const dn=so.filter(x=>x.s.due&&!isDone(day,x.h.id)).length,later=so.length-soL.length;
  const soBlock=so.length?mBlock('often','Every so often','cal',dn?'#c98a12':'#6b7280',dn?'Due now or this week':'Nothing due right now',dn?dn+' due':'All set',dn?'due':'',(soL.map(x=>mRow(x.h)).join('')||'<p class="st mg-e">Nothing due this week.</p>')+(later?`<p class="st mg-e">${later} more ${later===1?'item isn’t':'items aren’t'} due for over a week.</p>`:''),op('often',false)):'';
- return hd+todo.map(tBlock).join('')+gBlock+soBlock+(done.length?`<p class="tds">Finished today</p>`+done.map(b=>tBlock(b,9)).join(''):'');
+ return hd+apexToday()+todo.map(tBlock).join('')+gBlock+soBlock+(done.length?`<p class="tds">Finished today</p>`+done.map(b=>tBlock(b,9)).join(''):'');
 }
 /* Goals tab: your real goals broken into missions, the soonest first, the next mission up top */
 function dueChip(x){if(!x.due)return '';const d=dBetween(today(),x.due);return `<span class="gdu${d<0?' late':d<=7?' soon':''}">${d<0?'Overdue':d===0?'Due today':d===1?'Due tomorrow':shortD(x.due)+' · '+d+' days'}</span>`;}
@@ -4388,9 +4430,9 @@ function listView(){
 /* backup: move progress between the Claude version and the iPhone app */
 const BKN='bryan-studio';
 let bk={mode:'',txt:'',sure:false};
-function bkData(){return JSON.stringify({app:BKN,v:1,at:new Date().toISOString(),habits,log,look,fade,routine,prefs,goals,hver:HVER});}
+function bkData(){return JSON.stringify({app:BKN,v:1,at:new Date().toISOString(),habits,log,look,fade,routine,prefs,goals,apex,hver:HVER});}
 function backupCard(){const days=Object.keys(log).filter(k=>log[k].length).length;
- let h=`<div class="card"><h3>Backup and move</h3><p class="st" style="margin:0">Move your progress between this app and the iPhone app: ${days} tracked ${days===1?'day':'days'}, plus your habits, goals, skin plan, tan fade check-ins and avatar. Photos and a custom 3D avatar don't move.</p>${window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.autoSave?'<p class="st" style="margin:8px 0 0"><b style="color:var(--ink)">Auto backup is on.</b> After every change, the app also saves a backup file in Files › On My iPhone › Studio › Backups. If the app ever loses your progress, it brings it back from that file.</p>':''}<div class="btns"><button class="btn p" data-bk="copy">Copy backup</button><button class="btn" data-bk="file">Save as file</button><button class="btn" data-bk="import"${ready?'':' disabled'}>Import</button></div>`;
+ let h=`<div class="card"><h3>Backup and move</h3><p class="st" style="margin:0">Move your progress between this app and the iPhone app: ${days} tracked ${days===1?'day':'days'}, plus your habits, goals, Project APEX logs, skin plan, tan fade check-ins and avatar. Photos and a custom 3D avatar don't move.</p>${window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.autoSave?'<p class="st" style="margin:8px 0 0"><b style="color:var(--ink)">Auto backup is on.</b> After every change, the app also saves a backup file in Files › On My iPhone › Studio › Backups. If the app ever loses your progress, it brings it back from that file.</p>':''}<div class="btns"><button class="btn p" data-bk="copy">Copy backup</button><button class="btn" data-bk="file">Save as file</button><button class="btn" data-bk="import"${ready?'':' disabled'}>Import</button></div>`;
  if(bk.mode==='export')h+=`<label class="fl" style="margin-top:12px">Your backup. If it didn't copy, select all of it and copy.<textarea id="bkOut" rows="4" readonly>${esc(bk.txt)}</textarea></label>`;
  if(bk.mode==='import')h+=`<div class="red" style="margin-top:12px"><label class="fl">Paste your backup here<textarea id="bkIn" rows="4" placeholder='{"app":"bryan-studio", …}'>${esc(bk.txt)}</textarea></label><label class="btn file">Or choose a backup file<input type="file" id="bkFile" accept=".json,application/json,text/plain"></label><p class="st" style="margin:0">Importing replaces the progress in this app.</p><div class="btns" style="margin-top:0"><button class="btn p" data-bk="go">${bk.sure?'Tap again to replace my progress':'Import backup'}</button><button class="btn" data-bk="close">Cancel</button></div></div>`;
  return h+'</div>';}
@@ -4405,12 +4447,12 @@ async function bkFile(){const t=bkData(),fn='studio-backup-'+today()+'.json';bk=
 function bkSel(){const o=$('bkOut');if(o){o.focus();o.select();}}
 function bkRead(t){let v;try{v=JSON.parse(t);}catch(e){return null;}return v&&v.app===BKN&&okHabits(v.habits)&&v.habits.length?v:null;}
 async function bkApply(v){const old=log;habits=migrate(v.habits);if((Number(v.hver)||1)<HVER)habits=upgrade(habits,Number(v.hver)||1);
- log=v.log&&typeof v.log==='object'?cleanLog(v.log):{};{const L=readLook(v.look);if(L)look=L;}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}
+ log=v.log&&typeof v.log==='object'?cleanLog(v.log):{};{const L=readLook(v.look);if(L)look=L;}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}if(v.apex)apex=cleanApex(v.apex);
  const n=Object.keys(log).filter(k=>log[k].length).length;bk={mode:'',txt:'',sure:false};render();toast('Backup imported: '+n+' tracked '+(n===1?'day':'days'));
  if(mode!=='cloud'){saveLocal();note('Imported. Saved on this device only.');return;}
  note('Saving…');const keys=[...new Set([...Object.keys(old),...Object.keys(log)])];
  const r=await Promise.all(keys.map(k=>put('log/'+k,{date:k,done:log[k]||[],at:Date.now()})));
- await putHabits();await putPrefs();await putRoutine();await putFade();await putLook();await putGoals();
+ await putHabits();await putPrefs();await putRoutine();await putFade();await putLook();await putGoals();await putApex();
  note(r.every(Boolean)?'Imported and saved to your Claude account':'Some days did not save. Try importing again.');}
 function bkAct(a){
  if(a==='copy'){const t=bkData();bk={mode:'export',txt:t,sure:false};render();
@@ -4742,13 +4784,13 @@ function render(){
  $('dlabel').textContent=dayLabel(day);$('next').disabled=day>=t;
  const DH=dAll(),n=DH.filter(h=>isDone(day,h.id)).length;
  const gq=goalN();$('scoreT').textContent=!DH.length?'0 of 0':n>=DH.length?'Perfect day':n>=gq?'Good day · '+n+'/'+DH.length:n+' of '+gq+' goal';$('scoreB').style.width=(gq?Math.min(1,n/gq)*100:0)+'%';
- [['tOff','off'],['tAv','av'],['tMon','mon']].forEach(([id,k])=>$(id).setAttribute('aria-selected',String(tab===k)));document.body.dataset.tab=tab;document.querySelectorAll('[data-tabgo]').forEach(b=>{if(b.dataset.tabgo===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('vToday').hidden=tab!=='today';$('vGoals').hidden=tab!=='goals';$('vMap').hidden=tab!=='map';
+ [['tOff','off'],['tAv','av'],['tMon','mon']].forEach(([id,k])=>$(id).setAttribute('aria-selected',String(tab===k)));document.body.dataset.tab=tab;document.body.dataset.st=station;document.querySelectorAll('[data-tabgo]').forEach(b=>{if(b.dataset.tabgo===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('vToday').hidden=tab!=='today';$('vGoals').hidden=tab!=='goals';$('vMap').hidden=tab!=='map';
  $('vOff').hidden=tab!=='off';$('vAv').hidden=tab!=='av';$('vMon').hidden=tab!=='mon';$('vDash').hidden=tab!=='dash';if(tab!=='mon')delete document.body.dataset.mk;$('vFade').hidden=true;
- $('tOff').textContent=station==='map'?'Map':station==='goals'?'Goals':'Rooms';
- if(tab==='off'){$('vOff').innerHTML=station==='map'?worldView():crumb()+(station==='goals'?goalsView():cur==='closet'?avView():cur?roomView(cur):listView());if(cur==='bath'&&bathSeg==='skin'&&hubSeg==='fade'&&editing!=='bath'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='today')$('vToday').innerHTML=todayView();else if(tab==='goals')$('vGoals').innerHTML=habitsTab();else if(tab==='map')$('vMap').innerHTML=worldView();else if(tab==='av')$('vAv').innerHTML=avView()+backupCard();else if(tab==='fade'){$('vFade').innerHTML=skinView();if(skinSeg==='fade'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='dash'){$('dashBody').innerHTML=dashBody();$('d3card').innerHTML=dashCard();DASH.show();}else if(mHab){$('vMon').innerHTML=marketView();}else{drawMonth();$('vMon').insertAdjacentHTML('afterbegin',rewardsCard());$('vMon').insertAdjacentHTML('afterbegin',marketView());}
+ $('tOff').textContent=station==='map'?'Map':station==='goals'?'Goals':station==='apex'?'APEX':'Rooms';
+ if(tab==='off'){$('vOff').innerHTML=station==='map'?worldView():crumb()+(station==='goals'?goalsView():station==='apex'?apexView():cur==='closet'?avView():cur?roomView(cur):listView());if(cur==='bath'&&bathSeg==='skin'&&hubSeg==='fade'&&editing!=='bath'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='today')$('vToday').innerHTML=todayView();else if(tab==='goals')$('vGoals').innerHTML=habitsTab();else if(tab==='map')$('vMap').innerHTML=worldView();else if(tab==='av')$('vAv').innerHTML=avView()+backupCard();else if(tab==='fade'){$('vFade').innerHTML=skinView();if(skinSeg==='fade'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='dash'){$('dashBody').innerHTML=dashBody();$('d3card').innerHTML=dashCard();DASH.show();}else if(mHab){$('vMon').innerHTML=marketView();}else{drawMonth();$('vMon').insertAdjacentHTML('afterbegin',rewardsCard());$('vMon').insertAdjacentHTML('afterbegin',marketView());}
  $('exit').hidden=!cur;$('mapb').hidden=!!cur||!!preview||station==='map';$('hint').hidden=!!cur||!!preview||station!=='map';$('hint').textContent='Tap a station to fly there';$('wsgo').hidden=!(wsShow&&station==='map');
  const po=preview&&OUTFITS.find(x=>x.id===preview);$('pvb').hidden=!po||cur==='closet';$('clb').hidden=!!po||cur==='closet'||station!=='studio';closetUI();rpUI();if(po)$('pvt').textContent='Preview: '+po.name;
- const lv=$('lvl');lv.hidden=false;lv.textContent=station==='goals'?'Goals city · level '+X.clv:cur==='closet'?'Closet · level '+X.alv:cur?ROOMS[cur].name+' · level '+X.lv[cur]:'You · level '+X.alv;lv.hidden=!!cur;
+ const lv=$('lvl');lv.hidden=false;lv.textContent=station==='apex'?'Project APEX':station==='goals'?'Goals city · level '+X.clv:cur==='closet'?'Closet · level '+X.alv:cur?ROOMS[cur].name+' · level '+X.lv[cur]:'You · level '+X.alv;lv.hidden=!!cur;
  S3.update(X);
 }
 
@@ -4759,7 +4801,7 @@ const STATIONS=[
  {k:'money',n:'Wall Street',c:'#1d8a50',url:'https://claude.ai/artifact/XQDM3tBcr7Ca4y3CXhB1n3',sub:'Your money app. Opens on its own for now.'},
  {k:'garage',n:'Garage makeover',c:'#e07a5f',sub:'Your real garage project, zone by zone.'},
  {k:'car',n:'Car care',c:'#d98a0b',sub:'Maintenance countdowns and a wrap planner.'},
- {k:'workout',n:'Workout',c:'#f05a3c',sub:'Training days, records and gains.'},
+ {k:'apex',n:'Project APEX',c:'#f05a3c',live:1,sub:'Your 16-week workout plan.'},
  {k:'learn',n:'Learning tower',c:'#7a5af8',sub:'A floor for every skill you build.'},
  {k:'meal',n:'Meal prep kitchen',c:'#13a58f',sub:'Recipes, groceries and prep days.'}];
 const GCAT=[['health','Health','#13a58f'],['money','Money','#c98a12'],['career','Career and school','#3a8fd6'],['learn','Learning','#7a5af8'],['home','Home and garage','#e07a5f'],['fun','Fun and personal','#d4589b']];
@@ -4768,7 +4810,7 @@ const CITY_UNL=['Plaza and roads','Street lamps','Trees','Plaza fountain','Traff
 let station='studio',goals=[],gEdit=null,gDel=false,gOpen=null,wsShow=false;
 const BANK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>';
 function wsPrompt(){wsShow=true;render();toast('Wall Street opens as its own app for now');}
-try{const v=localStorage.getItem('bryan-station');if(['map','studio','goals'].includes(v))station=v;}catch(e){}
+try{const v=localStorage.getItem('bryan-station');if(['map','studio','goals','apex'].includes(v))station=v;}catch(e){}
 const gDoneN=g=>g.m.filter(x=>x.done).length,gDone=g=>g.m.length>0&&g.m.every(x=>x.done);
 const goalsXP=()=>goals.reduce((a,g)=>a+gDoneN(g)*25+(gDone(g)?100:0),0);
 function cleanGoals(a){if(!Array.isArray(a)||a.length>60)return null;const ids=new Set(),out=[],str=(x,m)=>typeof x==='string'?x.slice(0,m):'',okId=x=>typeof x==='string'&&/^[\w-]{1,24}$/.test(x);
@@ -4780,9 +4822,162 @@ async function putGoals(){note('Saving…');note(await put('config/goals',{list:
 const PLANET='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M3.5 15.5c-1.6 2.2.4 3.4 4.6 2.6 3-.6 6.6-2.1 9.6-4.3 3.6-2.6 5-5.2 3.4-6-1-.5-2.6-.3-4.4.4"/></svg>';
 const TOWER='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21V10h5v11M13 21V4h5v17M8 13h1M8 16h1M15 7h1M15 10h1M15 13h1M15 16h1"/></svg>';
 const HOUSE='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>';
-function stSub(k,X){if(k==='studio')return `Level ${X.alv} · ${doneN(today())} of ${goalN()} habits today`;if(k==='goals'){const a=goals.filter(g=>!gDone(g)).length;return `City level ${X.clv} · ${a} active, ${goals.length-a} finished`;}return '';}
-function goStation(k){if(!['map','studio','goals'].includes(k))return;station=k;wsShow=false;cur=null;roomPrev=null;editing=null;preview=null;gEdit=null;gOpen=null;tab='off';try{localStorage.setItem('bryan-station',k);}catch(e){}render();S3.station(k);
+function stSub(k,X){if(k==='studio')return `Level ${X.alv} · ${doneN(today())} of ${goalN()} habits today`;if(k==='goals'){const a=goals.filter(g=>!gDone(g)).length;return `City level ${X.clv} · ${a} active, ${goals.length-a} finished`;}if(k==='apex')return stSubApex();return '';}
+function goStation(k){if(!['map','studio','goals','apex'].includes(k))return;apRun=null;station=k;wsShow=false;cur=null;roomPrev=null;editing=null;preview=null;gEdit=null;gOpen=null;tab='off';try{localStorage.setItem('bryan-station',k);}catch(e){}render();S3.station(k);
  const st=$('stage');if(st.getBoundingClientRect().top<0)st.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+
+/* Project APEX: the 16-week workout plan as a World station. Plan from the Project 160 PDF, logs saved with the rest of the studio */
+const AXS='2026-12-21',AXN=112,AXC='#f05a3c';
+const AXEX={
+ gsq:['Dumbbell goblet squat','2 × 10–12','Quads, glutes','Hold a manageable dumbbell securely; use controlled depth.'],
+ fbp:['Flat dumbbell bench press','2 × 8–12','Chest, front delts, triceps','Stable bench, feet planted; controlled pressing.'],
+ bsr:['Bench-supported 1-arm row','2 × 10–12 / arm','Back, biceps','Support yourself on the bench; avoid twisting.'],
+ rdl:['Dumbbell Romanian deadlift','2 × 8–12','Hamstrings, glutes','Hinge at the hips, keep a neutral back and control the load.'],
+ lat:['Dumbbell lateral raise','2 × 10–15','Side shoulders','Light weight; no shrugging or swinging.'],
+ cur:['Dumbbell biceps curl','2 × 10–12','Biceps','Keep elbows steady. Cable only with a safe setup.'],
+ plk:['Plank','2 × 20–30 sec','Abs, core','Comfortable alignment; shorten the hold if form breaks. Sundays: side planks if comfortable.',1],
+ rlg:['Reverse lunge','2 × 8–10 / leg','Quads, glutes','Start with bodyweight or light dumbbells. Use support if needed.'],
+ sp:['Seated dumbbell shoulder press','2 × 8–12','Front and side delts, triceps','Stable seat, light weights, controlled movement.'],
+ sar:['Single-arm dumbbell row','2 × 10–12 / arm','Lats, upper back','Lat pulldown only with an approved high anchor.'],
+ icp:['Incline dumbbell chest press','2 × 8–12','Upper chest','Flat bench only? Use flat press or stable incline push-ups.'],
+ rdf:['Light dumbbell rear delt fly','2 × 10–15','Rear shoulders, upper back','Keep weights light and movements controlled.'],
+ tri:['Dumbbell triceps extension','2 × 10–12','Triceps','Cable pushdown only after a safe anchor is confirmed.'],
+ glb:['Glute bridge','2 × 12–15','Glutes','Start with bodyweight; add a light dumbbell only if comfortable.'],
+ dbg:['Dead bug','2 × 8 / side','Core stability','Slow, alternating; avoid arching your lower back.',2]};
+const AXS_={A:{n:'Full Body A',s:'A',c:'#13a58f',f:'Chest, biceps, shoulders and core',ex:['gsq','fbp','bsr','rdl','lat','cur','plk']},
+ B:{n:'Full Body B',s:'B',c:'#3a8fd6',f:'Shoulders, back, triceps and core',ex:['rlg','sp','sar','icp','rdf','tri','glb','dbg']},
+ ic4:{n:'IC4 cycling',s:'IC4',c:'#7a5af8',f:'Conversational pace'},walk:{n:'Walk / active recovery',s:'Walk',c:'#e0a21b',f:'Walk as comfortable'},
+ rest:{n:'Rest day',s:'Rest',c:'#8a93a6',f:'Recovery. Sleep, water, easy movement.'},fest:{n:'Festival / rest',s:'Fest',c:'#d4589b',f:'Flexible. Enjoy it.'}};
+const AXF=['Baseline + technique','Consistency','Technique + recovery','Monthly review','Progress resistance','Nutrition + waist review','Consistent training',"Valentine's review",'Reassess fat loss vs maintenance','Strength development','Upper-body focus','Monthly review','Consistency','Recovery + performance','Maintain routine','Coachella + maintenance'];
+const AXM=[['2027-02-14',"Valentine's Day",'160 lb stretch milestone'],['2027-04-09','Coachella weekend 1','155–160 lb · reassess, not a required weigh-in']];
+const AXDOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let apex={st:{},lift:{},cardio:{},body:{},food:{}},apSeg='today',apRun=null,apSel=null,apRest=0,apSaveT=0;
+const DUMB='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>';
+function axPlan(k){const i=dBetween(AXS,k);if(!(i>=0&&i<AXN))return null;const w=Math.floor(i/7)+1,dw=i%7;let t=['walk','ic4','B','ic4','A','rest','A'][dw],tag='',opt=false;
+ if(i===0){t='A';tag='Day 1 · baseline';}
+ if(k==='2026-12-25'||k==='2027-01-01'){tag='Holiday · optional';opt=true;}
+ if(dw===6)tag=k==='2027-02-14'?"Valentine's review":'Weekly check-in';
+ if(k>='2027-04-09'){t='fest';tag=k==='2027-04-09'?'Coachella':'Flexible';opt=true;}
+ const dur=t==='A'?(dw===6?'40–50 min':'30–45 min'):t==='B'?'30–45 min':t==='ic4'?(w<=2?'20 min':'20–30 min'):t==='walk'?'~20 min':'';
+ return{i,w,dw,t,tag,opt,dur};}
+const axNum=(x,a,b)=>{if(x===''||x==null)return '';const n=Number(x);return isFinite(n)&&n>=a&&n<=b?Math.round(n*10)/10:'';};
+function cleanApex(v){const o={st:{},lift:{},cardio:{},body:{},food:{}};if(!v||typeof v!=='object')return o;const K=/^\d{4}-\d\d-\d\d$/,ob=x=>x&&typeof x==='object'?x:{};
+ for(const k in ob(v.st))if(K.test(k)&&(v.st[k]==='done'||v.st[k]==='skip'))o.st[k]=v.st[k];
+ for(const k in ob(v.lift)){if(!K.test(k))continue;const d={};for(const id in ob(v.lift[k])){if(!has(AXEX,id)||!Array.isArray(v.lift[k][id]))continue;d[id]=v.lift[k][id].slice(0,6).map(s=>Array.isArray(s)?[axNum(s[0],0,500),axNum(s[1],0,600),s[2]?1:0]:['','',0]);}if(Object.keys(d).length)o.lift[k]=d;}
+ for(const k in ob(v.cardio)){const c=ob(v.cardio[k]);if(K.test(k))o.cardio[k]={min:axNum(c.min,0,600),dist:axNum(c.dist,0,300),note:typeof c.note==='string'?c.note.slice(0,80):''};}
+ for(const k in ob(v.body)){const c=ob(v.body[k]),w=axNum(c.w,50,700),ws=axNum(c.waist,10,100);if(K.test(k)&&(w!==''||ws!==''))o.body[k]={w,waist:ws};}
+ for(const k in ob(v.food)){const c=ob(v.food[k]),cal=axNum(c.cal,0,10000),pro=axNum(c.pro,0,1000);if(K.test(k)&&(cal!==''||pro!==''))o.food[k]={cal,pro};}
+ return o;}
+async function putApex(){note('Saving…');note(await put('config/apex',{...apex,at:Date.now()})?(mode==='cloud'?'Saved to your Claude account':'Saved on this device only.'):'That did not save. Check your connection and try again.');}
+function apSave(){clearTimeout(apSaveT);apSaveT=setTimeout(putApex,700);}
+const axSets=(k,id)=>(apex.lift[k]&&apex.lift[k][id])||[['','',0],['','',0]];
+function axLast(id,before){const ks=Object.keys(apex.lift).filter(k=>k<before&&apex.lift[k][id]).sort().reverse();
+ for(const k of ks){const s=apex.lift[k][id].filter(x=>x[2]&&(x[0]!==''||x[1]!==''));if(s.length){const b=s.reduce((a,x)=>(Number(x[0])||0)>(Number(a[0])||0)?x:a,s[0]);return{k,txt:axSetTxt(id,b)};}}return null;}
+const axSetTxt=(id,s)=>AXEX[id][4]===1?(s[1]!==''?s[1]+' sec':'done'):(s[0]!==''?s[0]+' lb':'bodyweight')+(s[1]!==''?' × '+s[1]:'');
+function axBest(id){let b=0,n=0;for(const k in apex.lift){const s=apex.lift[k][id];if(s)s.forEach(x=>{if(x[2]){n++;if(Number(x[0])>b)b=Number(x[0]);}});}return{b,n};}
+function axDone(k){return apex.st[k]==='done';}
+function axStats(){const t=today();let due=0,done=0,skip=0;for(let i=0;i<AXN;i++){const k=add(AXS,i);if(k>t)break;const p=axPlan(k);if(p.t==='rest'||p.t==='fest')continue;if(p.opt&&!apex.st[k])continue;due++;if(apex.st[k]==='done')done++;else if(apex.st[k]==='skip')skip++;}return{due,done,skip};}
+function axStreak(){const t=today();let n=0;for(let i=0;i<AXN;i++){const k=add(t,-i);const p=axPlan(k);if(!p)break;if(p.t==='rest'||p.t==='fest'||(p.opt&&!apex.st[k]))continue;if(apex.st[k]==='done')n++;else if(k===t)continue;else break;}return n;}
+function axBodyList(){return Object.keys(apex.body).sort().map(k=>({k,...apex.body[k]}));}
+function axWeight(){const L=axBodyList().filter(x=>x.w!=='');return L.length?L[L.length-1]:null;}
+function stSubApex(){const t=today(),p=axPlan(t);if(t<AXS)return 'Starts '+shortD(AXS)+' · 16-week plan';if(!p)return 'Plan complete · maintenance mode';const S=AXS_[p.t];return `Week ${p.w} · Today: ${S.n}${axDone(t)?' ✓':''}`;}
+
+function apexView(){const segs=[['today','Today'],['plan','Plan'],['lib','Workouts'],['prog','Progress'],['fuel','Fuel']];
+ const head=`<div class="card ax-top"><div class="oh"><span class="sw" style="background:${AXC}">${DUMB}</span><div style="flex:1;min-width:0"><p class="kick" style="margin:0">Project 160 · Dec 21 → Apr 11</p><h2 style="margin:0">Project APEX</h2></div></div>
+ <div class="seg ax-seg" role="group" aria-label="APEX section">${segs.map(([k,n])=>`<button data-axs="${k}" aria-pressed="${apSeg===k&&!apRun}">${n}</button>`).join('')}</div></div>`;
+ if(apRun)return head+axRunView(apRun);
+ return head+(apSeg==='plan'?axPlanView():apSeg==='lib'?axLibView():apSeg==='prog'?axProgView():apSeg==='fuel'?axFuelView():axTodayView());}
+function axDayCard(k,big){const p=axPlan(k),t=today();
+ if(!p)return `<div class="card"><h3>${k<AXS?'Starts '+shortD(AXS):'Plan complete'}</h3><p class="st" style="margin:0">${k<AXS?'Your 16-week plan starts on Monday, December 21 with Full Body A.':'You finished the 16 weeks. Keep lifting and cycling, build muscle gradually and eat for recovery rather than dieting indefinitely.'}</p></div>`;
+ const S=AXS_[p.t],st=apex.st[k],lift=p.t==='A'||p.t==='B',move=p.t==='ic4'||p.t==='walk',fut=k>t,C=apex.cardio[k];
+ const pill=st==='done'?'<span class="pill ok">Done</span>':st==='skip'?'<span class="pill">Skipped</span>':p.opt?'<span class="pill">Optional</span>':'';
+ let act='';
+ if(lift)act=`<button class="btn p" data-axrun="${k}"${fut?' disabled':''}>${st==='done'?'Open workout log':Object.keys(apex.lift[k]||{}).length?'Continue workout':'Start workout'}</button>`;
+ else if(move)act=`<div class="ax-row"><label class="fl">Minutes<input type="number" inputmode="decimal" step="any" data-axc="${k}:min" value="${C?C.min:''}" placeholder="${p.t==='ic4'?'20':'20'}"${fut?' disabled':''}></label>${p.t==='ic4'?`<label class="fl">Distance (mi)<input type="number" inputmode="decimal" step="any" data-axc="${k}:dist" value="${C?C.dist:''}" placeholder="optional"${fut?' disabled':''}></label>`:''}</div><button class="btn p" data-axst="${k}:done"${fut?' disabled':''}>${st==='done'?'Logged ✓':p.t==='ic4'?'Log ride':'Log walk'}</button>`;
+ if(!fut&&p.t!=='rest'&&p.t!=='fest'&&st!=='done'&&lift)act+=`<button class="btn" data-axst="${k}:done">Mark done</button>`;
+ if(!fut&&p.t!=='rest'&&!st)act+=`<button class="btn" data-axst="${k}:skip">Skip</button>`;
+ if(st)act+=`<button class="btn" data-axst="${k}:clear">Undo</button>`;
+ return `<div class="card ax-day" style="--c:${S.c}"><div class="oh"><span class="ax-dot">${S.s}</span><div style="flex:1;min-width:0"><p class="kick" style="margin:0">${k===t?'Today':esc(dayLabel(k))} · Week ${p.w} of 16 · Day ${p.i+1}</p><div class="nm" style="font-size:${big?22:18}px">${S.n}</div><div class="st">${esc(S.f)}${p.dur?' · '+p.dur:''}${p.tag?' · '+esc(p.tag):''}</div></div>${pill}</div>
+ ${lift?`<p class="st ax-exl">${S.ex.map(id=>AXEX[id][0]).join(' · ')}</p>`:''}${act?`<div class="btns">${act}</div>`:''}</div>`;}
+function axWeek(k){const p=axPlan(k);if(!p)return '';const m=add(k,-p.dw),t=today();
+ return `<div class="ax-wk">${AXDOW.map((d,j)=>{const x=add(m,j),q=axPlan(x);if(!q)return '<span></span>';const S=AXS_[q.t],s=apex.st[x];return `<button class="ax-c${x===t?' t':''}${s==='done'?' y':''}${s==='skip'?' n':''}" data-axd="${x}" style="--c:${S.c}" aria-label="${d} ${shortD(x)}: ${S.n}${s==='done'?', done':s==='skip'?', skipped':''}"><small>${d}</small><b>${s==='done'?'✓':S.s}</b></button>`;}).join('')}</div>`;}
+function axTodayView(){const t=today(),p=axPlan(t),S=axStats(),W=axWeight(),F=apex.food[t]||{},sk=axStreak();
+ const wk=p?`<div class="card"><div class="oh"><span class="nm" style="flex:1">Week ${p.w}: ${esc(AXF[p.w-1])}</span><span class="st">${sk?sk+' in a row':''}</span></div>${axWeek(t)}</div>`:'';
+ const ms=AXM.map(([d,n,s])=>{const left=dBetween(t,d);return `<div class="hb"><span><span class="nm" style="display:block">${n}</span><span class="st">${s}</span></span><span class="pc">${left>0?left+' days':left===0?'Today':'Passed'}</span></div>`;}).join('');
+ return axDayCard(t,true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
+ <button class="ax-t" data-axs="fuel"><small>Fuel today</small><b>${F.cal!==undefined&&F.cal!==''?Number(F.cal).toLocaleString():'—'} kcal</b><span>${F.pro!==undefined&&F.pro!==''?F.pro:0} of 130 g protein</span></button>
+ <button class="ax-t" data-axs="plan"><small>Sessions</small><b>${S.done} of ${S.due}</b><span>done so far${S.skip?' · '+S.skip+' skipped':''}</span></button></div>
+ <div class="card"><h3 style="margin:0 0 4px">Milestones</h3>${ms}<p class="st" style="margin:10px 0 0">Health first: reassess at 160 lb rather than chasing 155. Shorten or skip training if you feel unwell.</p></div>`;}
+function axRunView(k){const p=axPlan(k),S=AXS_[p.t],sun=p.dw===6;
+ return `<div class="card ax-day" style="--c:${S.c}"><div class="oh"><span class="ax-dot">${S.s}</span><div style="flex:1"><p class="kick" style="margin:0">${esc(dayLabel(k))} · Week ${p.w}</p><div class="nm" style="font-size:20px">${S.n}</div><div class="st">Warm up ~5 min. Rest 60–90 sec between sets. Stop each set with 2–3 good reps left.</div></div></div></div>
+ <div class="ax-rest" id="axRest" hidden></div>
+ ${S.ex.map(id=>{const E=AXEX[id],L=axLast(id,k),sets=axSets(k,id),tm=E[4]===1;
+  return `<div class="card ax-ex"><div class="oh"><div style="flex:1;min-width:0"><div class="nm">${E[0]}${id==='plk'&&sun?' <span class="st">(side planks ok)</span>':''}</div><div class="st">${E[2]} · ${E[1]}</div></div><span class="pill">${L?'Last: '+esc(L.txt):'New'}</span></div>
+  <p class="st" style="margin:6px 0 0">${E[3]}</p>
+  ${sets.map((s,j)=>`<div class="ax-set${s[2]?' on':''}"><span class="st">Set ${j+1}</span>${tm?'':`<input type="number" inputmode="decimal" step="any" aria-label="Set ${j+1} weight in pounds" placeholder="lb" data-axl="${k}:${id}:${j}:0" value="${s[0]}">`}<input type="number" inputmode="numeric" step="any" aria-label="Set ${j+1} ${tm?'seconds':'reps'}" placeholder="${tm?'sec':'reps'}" data-axl="${k}:${id}:${j}:1" value="${s[1]}"><button class="ax-ok" data-axk="${k}:${id}:${j}" aria-pressed="${!!s[2]}" aria-label="Set ${j+1} done">${CHECK}</button></div>`).join('')}
+  ${sets.length<4?`<button class="lnk" data-axadd="${k}:${id}">+ Add a set</button>`:''}</div>`;}).join('')}
+ <div class="btns"><button class="btn p" data-axfin="${k}">Finish and save</button><button class="btn" data-axclose="1">Back</button></div>
+ <p class="st" style="margin:0 4px">Begin with one set or fewer exercises if this is too much. Record the actual dumbbell weight per hand.</p>`;}
+function axPlanView(){const t=today(),sel=apSel||((t>=AXS&&axPlan(t))?t:AXS);
+ let h=axDayCard(sel,false)+`<div class="card"><div class="oh"><span class="nm" style="flex:1">16-week roadmap</span><span class="st">Tap a day</span></div><div class="ax-lg">${['A','B','ic4','walk','rest','fest'].map(x=>`<span style="--c:${AXS_[x].c}"><i></i>${AXS_[x].s}</span>`).join('')}</div>`;
+ for(let w=1;w<=16;w++){if(w===1||w===9)h+=`<p class="kick" style="margin:14px 0 4px">${w===1?'Phase 1–2 · Dec 21 – Feb 14':'Phase 3 · Feb 15 – Apr 11'}</p>`;
+  const m=add(AXS,(w-1)*7);h+=`<div class="ax-pw"><span class="ax-wn"><b>${String(w).padStart(2,'0')}</b><small>${esc(AXF[w-1])}</small></span>${AXDOW.map((d,j)=>{const x=add(m,j),q=axPlan(x),S=AXS_[q.t],s=apex.st[x];return `<button class="ax-c${x===t?' t':''}${x===sel?' sel':''}${s==='done'?' y':''}${s==='skip'?' n':''}" data-axd="${x}" style="--c:${S.c}" aria-label="${d} ${shortD(x)}: ${S.n}${s==='done'?', done':s==='skip'?', skipped':''}"><small>${shortD(x).replace(' ','\u00a0')}</small><b>${s==='done'?'✓':S.s}</b></button>`;}).join('')}</div>`;}
+ return h+`<p class="st" style="margin:10px 0 0">Holiday and festival sessions are flexible. Missed sessions aren't made up by doubling volume.</p></div>`;}
+function axLibView(){const t=today();
+ const card=x=>{const S=AXS_[x];return `<div class="card ax-day" style="--c:${S.c}"><div class="oh"><span class="ax-dot">${S.s}</span><div style="flex:1"><div class="nm" style="font-size:18px">${S.n}</div><div class="st">${x==='A'?'Friday and Sunday':'Wednesday'} · ${S.f}</div></div></div>
+  ${S.ex.map(id=>{const E=AXEX[id],B=axBest(id);return `<details class="ax-li"><summary><span style="flex:1;min-width:0"><span class="nm" style="display:block">${E[0]}</span><span class="st">${E[2]}</span></span><span class="st"><b style="color:var(--ink)">${E[1]}</b></span></summary><p class="st" style="margin:6px 0 0">${E[3]}</p><p class="st" style="margin:4px 0 0">${B.n?`Best so far: ${B.b?B.b+' lb':'bodyweight'} · ${B.n} sets logged`:'Not logged yet'}</p></details>`;}).join('')}</div>`;};
+ return card('A')+card('B')+`<div class="card"><h3 style="margin:0 0 6px">Weekly schedule</h3>${[['Mon','Active recovery','Walk ~20 min'],['Tue','IC4 cycling','20–30 min, conversational'],['Wed','Full Body B','30–45 min'],['Thu','IC4 cycling','20–30 min, conversational'],['Fri','Full Body A','30–45 min'],['Sat','Rest','Recovery'],['Sun','Full Body A + review','40–50 min + weekly check-in']].map(([d,a,f])=>`<div class="hb"><span><span class="nm" style="display:block">${d} · ${a}</span><span class="st">${f}</span></span></div>`).join('')}</div>
+ <div class="card"><h3 style="margin:0 0 6px">How to progress</h3><p class="st" style="margin:0">Start with manageable weights and controlled form. Once you hit the top of the rep range with good control, add a rep or a little weight. Don't train to failure. Cardio: two 20-minute rides in weeks 1–2, then build toward 30 minutes if recovery is good. Steps: start near 4,000–5,000 and build slowly. Aim for 7–9 hours of sleep.</p></div>
+ <div class="card"><h3 style="margin:0 0 6px">Your home gym</h3><p class="st" style="margin:0">Bowflex adjustable dumbbells · weight bench · DoProud portable cable (only with a manufacturer-approved anchor, never a closet rod or shelf) · Schwinn IC4 bike · exercise mat · measuring tape.</p></div>`;}
+function axChart(L){if(L.length<2)return '';const W=320,H=120,ws=L.map(x=>Number(x.w)),lo=Math.min(158,...ws)-1,hi=Math.max(171,...ws)+1,X=i=>10+i*(W-20)/(L.length-1),Y=v=>H-10-(v-lo)/(hi-lo)*(H-20);
+ return `<svg class="ax-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend from ${ws[0]} to ${ws[ws.length-1]} pounds"><line x1="0" x2="${W}" y1="${Y(160)}" y2="${Y(160)}" stroke="${AXC}" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${W-4}" y="${Y(160)-4}" text-anchor="end" font-size="10" fill="${AXC}">160 goal</text><polyline fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${L.map((x,i)=>X(i).toFixed(1)+','+Y(Number(x.w)).toFixed(1)).join(' ')}"/>${L.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(Number(x.w)).toFixed(1)}" r="3" fill="var(--ok)"/>`).join('')}</svg>`;}
+function axProgView(){const t=today(),B=apex.body[t]||{},L=axBodyList(),LW=L.filter(x=>x.w!==''),wk=LW.filter(x=>dBetween(x.k,t)<7),avg=wk.length?(wk.reduce((a,x)=>a+Number(x.w),0)/wk.length).toFixed(1):'',first=LW[0],last=LW[LW.length-1],S=axStats();
+ const lifts=['fbp','sp','gsq','icp','bsr','cur'].map(id=>{const ks=Object.keys(apex.lift).filter(k=>apex.lift[k][id]).sort(),top=k=>Math.max(0,...apex.lift[k][id].filter(s=>s[2]).map(s=>Number(s[0])||0));const v=ks.map(top).filter(x=>x>0);return v.length?`<div class="hb"><span class="nm">${AXEX[id][0]}</span><span class="pc">${v[0]} → ${v[v.length-1]} lb</span></div>`:'';}).join('');
+ return `<div class="card"><h3 style="margin:0 0 4px">Weigh-in · ${esc(dayLabel(t))}</h3><p class="st" style="margin:0">Morning, after the bathroom and before breakfast. Waist once a week, relaxed, tape just above the hip bones.</p>
+ <div class="ax-row"><label class="fl">Weight (lb)<input type="number" inputmode="decimal" step="any" data-axb="${t}:w" value="${B.w||''}" placeholder="169.6"></label><label class="fl">Waist (in)<input type="number" inputmode="decimal" step="any" data-axb="${t}:waist" value="${B.waist||''}" placeholder="optional"></label></div><div class="btns"><button class="btn p" data-axbs="1">Save weigh-in</button></div></div>
+ <div class="ax-tiles"><div class="ax-t"><small>Latest</small><b>${last?last.w+' lb':'—'}</b><span>${last?esc(dayLabel(last.k)):'No weigh-ins yet'}</span></div><div class="ax-t"><small>7-day average</small><b>${avg?avg+' lb':'—'}</b><span>${wk.length} ${wk.length===1?'reading':'readings'}</span></div><div class="ax-t"><small>Change</small><b>${first&&last&&first!==last?(last.w-first.w>0?'+':'')+(last.w-first.w).toFixed(1)+' lb':'—'}</b><span>${last?(last.w>160?(last.w-160).toFixed(1)+' lb to 160':'At or under 160 · reassess'):'Since first weigh-in'}</span></div></div>
+ ${LW.length>1?`<div class="card"><h3 style="margin:0 0 6px">Weight trend</h3>${axChart(LW.slice(-30))}<p class="st" style="margin:6px 0 0">Watch the trend, not one day. Never change the plan because of one higher reading.</p></div>`:''}
+ <div class="card"><h3 style="margin:0 0 6px">Consistency and strength</h3><div class="hb"><span class="nm">Sessions done</span><span class="pc">${S.done} of ${S.due}</span></div>${lifts||'<p class="st" style="margin:6px 0 0">Your heaviest set for each lift shows here once you log workouts.</p>'}</div>
+ ${L.length?`<details class="card"><summary class="nm" style="cursor:pointer">All weigh-ins (${L.length})</summary>${L.slice().reverse().map(x=>`<div class="hb"><span class="nm">${shortD(x.k)}</span><span class="pc">${x.w!==''?x.w+' lb':''}${x.waist!==''?' · '+x.waist+' in':''} <button class="lnk" data-axbd="${x.k}" aria-label="Delete ${shortD(x.k)} weigh-in">Delete</button></span></div>`).join('')}</details>`:''}`;}
+function axFuelView(){const t=today(),F=apex.food[t]||{},cal=Number(F.cal)||0,pro=Number(F.pro)||0,ks=[...Array(7)].map((_,i)=>add(t,-i)).filter(k=>apex.food[k]),av=f=>ks.length?Math.round(ks.reduce((a,k)=>a+(Number(apex.food[k][f])||0),0)/ks.length):0;
+ return `<div class="card"><h3 style="margin:0 0 4px">Today's fuel</h3><p class="st" style="margin:0">Targets are flexible estimates, not limits. Eat enough on training days.</p>
+ <div class="ax-row"><label class="fl">Calories<input type="number" inputmode="numeric" step="any" data-axf="${t}:cal" value="${F.cal||''}" placeholder="0"></label><label class="fl">Protein (g)<input type="number" inputmode="numeric" step="any" data-axf="${t}:pro" value="${F.pro||''}" placeholder="0"></label></div>
+ <div class="btns"><button class="btn" data-axfa="pro:30">+30 g protein</button><button class="btn" data-axfa="cal:500">+500 kcal</button><button class="btn p" data-axfs="1">Save</button></div>
+ <div class="ax-bar"><span class="st">Calories ${cal.toLocaleString()} of 1,900–2,000</span><span class="bar"><b style="width:${Math.min(100,cal/1950*100)}%;background:#e0a21b"></b></span></div>
+ <div class="ax-bar"><span class="st">Protein ${pro} of 130 g</span><span class="bar"><b style="width:${Math.min(100,pro/130*100)}%;background:${AXC}"></b></span></div></div>
+ <div class="ax-tiles"><div class="ax-t"><small>7-day calories</small><b>${ks.length?av('cal').toLocaleString():'—'}</b><span>average, ${ks.length} ${ks.length===1?'day':'days'} logged</span></div><div class="ax-t"><small>7-day protein</small><b>${ks.length?av('pro')+' g':'—'}</b><span>target ~125–140 g</span></div></div>
+ <div class="card"><h3 style="margin:0 0 6px">Daily macro guide</h3><div class="hb"><span class="nm">Protein</span><span class="pc">130 g</span></div><div class="hb"><span class="nm">Carbs</span><span class="pc">199–224 g</span></div><div class="hb"><span class="nm">Fat</span><span class="pc">~65 g</span></div>
+ <p class="st" style="margin:8px 0 0">Regular meals with protein, fruit and vegetables, whole grains and healthy fats. Never skip meals or use exercise as punishment. If intake feels too low, eat enough and reassess.</p></div>`;}
+function axSet(path,val){const [k,id,j,f]=path.split(':'),J=Number(j),F=Number(f);if(!has(AXEX,id))return;apex.lift[k]=apex.lift[k]||{};const s=(apex.lift[k][id]=axSets(k,id).map(x=>x.slice()));if(!s[J])return;s[J][F]=axNum(val,0,F?600:500);apSave();}
+function axMark(k,st){const was=apex.st[k];if(st==='clear')delete apex.st[k];else apex.st[k]=st;
+ if(st==='done'&&was!=='done'){const p=axPlan(k),S=p&&AXS_[p.t];toast((S?S.n:'Session')+' done! '+(axStreak()>1?axStreak()+' sessions in a row.':'Nice work.'));confetti();
+  if(k===today()&&day===k&&habits.some(h=>h.id==='workout')&&!isDone(k,'workout')&&p&&p.t!=='rest'){toggle('workout');}}
+ render();putApex();}
+function axTick(){const e=$('axRest');if(!e)return;const left=Math.ceil((apRest-Date.now())/1000);if(!apRest){e.hidden=true;return;}e.hidden=false;
+ e.innerHTML=left>0?`<span>Rest <b>${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b></span><button class="lnk" data-axrs="1">Skip rest</button>`:`<span><b>Rest done</b> · next set</span><button class="lnk" data-axrs="1">OK</button>`;}
+setInterval(axTick,500);
+function axAct(d){
+ if(d.axs){apSeg=['plan','lib','prog','fuel'].includes(d.axs)?d.axs:'today';apRun=null;render();window.scrollTo(0,0);return true;}
+ if(d.axd){apSel=d.axd;if(apSeg!=='plan')apSeg='plan';render();const c=document.querySelector('.ax-day');if(c)c.scrollIntoView({block:'nearest'});return true;}
+ if(d.axrun){apRun=d.axrun;render();window.scrollTo(0,0);return true;}
+ if(d.axclose){apRun=null;apRest=0;render();return true;}
+ if(d.axst){const [k,s]=d.axst.split(':');axMark(k,s);return true;}
+ if(d.axfin){const k=d.axfin;apRun=null;apRest=0;apSeg='today';axMark(k,'done');window.scrollTo(0,0);return true;}
+ if(d.axk){const [k,id,j]=d.axk.split(':'),J=Number(j);apex.lift[k]=apex.lift[k]||{};const s=(apex.lift[k][id]=axSets(k,id).map(x=>x.slice()));if(!s[J])return true;s[J][2]=s[J][2]?0:1;if(s[J][2])apRest=Date.now()+90000;render();axTick();putApex();refocus(`[data-axk="${d.axk}"]`);return true;}
+ if(d.axadd){const [k,id]=d.axadd.split(':');apex.lift[k]=apex.lift[k]||{};const s=axSets(k,id).map(x=>x.slice());if(s.length<4){const l=s[s.length-1];s.push([l?l[0]:'','',0]);}apex.lift[k][id]=s;render();putApex();return true;}
+ if(d.axrs){apRest=0;axTick();return true;}
+ if(d.axbs){render();putApex();toast('Weigh-in saved');return true;}
+ if(d.axbd){delete apex.body[d.axbd];render();putApex();return true;}
+ if(d.axfs){render();putApex();toast('Fuel saved');return true;}
+ if(d.axfa){const [f,n]=d.axfa.split(':'),t=today(),F=apex.food[t]||{cal:'',pro:''};F[f]=axNum((Number(F[f])||0)+Number(n),0,f==='cal'?10000:1000);apex.food[t]=F;render();putApex();return true;}
+ if(d.apgo){goStation('apex');return true;}
+ return false;}
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset||{};if(d.axl)axSet(d.axl,x.value);
+ else if(d.axc){const [k,f]=d.axc.split(':');const C=apex.cardio[k]||{min:'',dist:'',note:''};C[f]=axNum(x.value,0,f==='min'?600:300);apex.cardio[k]=C;apSave();}
+ else if(d.axb){const [k,f]=d.axb.split(':');const B=apex.body[k]||{w:'',waist:''};B[f]=f==='w'?axNum(x.value,50,700):axNum(x.value,10,100);if(B.w===''&&B.waist==='')delete apex.body[k];else apex.body[k]=B;apSave();}
+ else if(d.axf){const [k,f]=d.axf.split(':');const F=apex.food[k]||{cal:'',pro:''};F[f]=axNum(x.value,0,f==='cal'?10000:1000);if(F.cal===''&&F.pro==='')delete apex.food[k];else apex.food[k]=F;apSave();}});
+function apexToday(){const t=today(),p=axPlan(t);if(!p&&t>=AXS)return '';const S=p?AXS_[p.t]:AXS_.A,dn=p&&axDone(t);
+ return `<button class="card ax-home" data-apgo="1" style="--c:${S.c}"><span class="sw" style="background:${AXC}">${DUMB}</span><span style="flex:1;min-width:0;text-align:left"><span class="kick" style="display:block;margin:0">Project APEX${p?' · Week '+p.w:''}</span><span class="nm" style="display:block">${p?(dn?S.n+' done ✓':'Today: '+S.n):'Starts '+shortD(AXS)}</span><span class="st">${p?esc(S.f)+(p.dur?' · '+p.dur:''):'16-week plan'}</span></span><span class="chev" aria-hidden="true">›</span></button>`;}
 
 /* Stats as a stock market: XP is the price, green when you're ahead of the last period, red when behind */
 let mRange='1M',mHab=null;
@@ -4888,12 +5083,12 @@ const PROJECTS=[
  {n:'Civic Sport build',c:'#d64545',i:'civic',u:'HTQczRAsgi4Eiu58EHHaqU'},{n:'Gold Bills',c:'#c98a12',i:'gold',u:'DR3srsSh77rnVjhYuADihJ'},
  {n:'Market Board',c:'#5b78f0',i:'market',u:'Ak38iY5LYprXR9ojQVsTKx'},{n:'Studio Tower',c:'#7a5af8',i:'tower',u:'WLzvbgJDKp8hDBrpQ1jtQq'},
  {n:'Daycare Board',c:'#d4589b',i:'day',u:'FKJtR7g3teQvvf52D4xPyk'},{n:'Daycare Roster',c:'#b04fc0',i:'roster',u:'MBYTMak9SgnYJjYnZ5k3Pb'}];
-function crumb(){const here=station==='goals'?'Goals city':'Studio',room=cur==='closet'?'Closet':cur&&ROOMS[cur]?ROOMS[cur].name:'';
+function crumb(){const here=station==='goals'?'Goals city':station==='apex'?'Project APEX':'Studio',room=cur==='closet'?'Closet':cur&&ROOMS[cur]?ROOMS[cur].name:'';
  return `<nav class="crumb" aria-label="Where you are"><button data-st="map">World</button><span aria-hidden="true">›</span>${room?`<button data-st="${station}">${here}</button><span aria-hidden="true">›</span><b>${esc(room)}</b>`:`<b>${here}</b>`}</nav>`;}
 function worldView(){const X=xp(),ws=STATIONS.find(x=>x.k==='money');
  const link=(n,c,ic,url,sub)=>`<a class="oc" href="${url}" target="_blank" rel="noopener"><span class="sw" style="background:${c}">${ic}</span><span class="oi"><span class="nm">${n}</span><span class="st">${sub}</span></span><span class="chev" aria-hidden="true">↗</span></a>`;
  return `<div class="hub"><div class="oh" style="padding:0 4px"><div style="flex:1"><p class="kick" style="margin:0">Your universe · level ${X.alv}</p><h2 style="margin:0">World</h2></div><span class="st">Tap a planet or a button</span></div>
- <div><p class="kick" style="margin:6px 4px 0">Inside this app</p>${STATIONS.filter(x=>x.live).map(x=>`<button class="oc" data-st="${x.k}"><span class="sw" style="background:${x.c}">${x.k==='goals'?TOWER:HOUSE}</span><span class="oi"><span class="nm">${x.k==='studio'?'Studio':x.n}</span><span class="st">${esc(stSub(x.k,X))}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>
+ <div><p class="kick" style="margin:6px 4px 0">Inside this app</p>${STATIONS.filter(x=>x.live).map(x=>`<button class="oc" data-st="${x.k}"><span class="sw" style="background:${x.c}">${x.k==='goals'?TOWER:x.k==='apex'?DUMB:HOUSE}</span><span class="oi"><span class="nm">${x.k==='studio'?'Studio':x.n}</span><span class="st">${esc(stSub(x.k,X))}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>
  <div><p class="kick" style="margin:10px 4px 0">Your other projects · open in Claude</p>${(ws?link(ws.n,ws.c,BANK,ws.url,'Your money app'):'')+PROJECTS.map(p=>link(p.n,p.c,picon(p.i),A_+p.u,'Opens in Claude')).join('')}</div>
  <details class="card" style="padding:12px 16px"><summary class="st" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Coming soon to the map (${STATIONS.filter(x=>!x.live&&!x.url).length})</summary>${STATIONS.filter(x=>!x.live&&!x.url).map(x=>`<div class="oc soon"><span class="sw" style="background:${x.c}">${LOCK}</span><span class="oi"><span class="nm">${x.n}</span><span class="st">${x.sub}</span></span></div>`).join('')}</details></div>`;}
 function mapView(){const X=xp();
@@ -4930,6 +5125,7 @@ function gToggle(gid,mid){if(!ready)return;const g0=goals.find(x=>x.id===gid);if
  render();putGoals();}
 function gAct(d){
  if(d.st){goStation(d.st);return true;}
+ if(axAct(d))return true;
  if(d.hact){hAct(d.hact);return true;}
  if(d.gf){gFilter=d.gf==='all'||has(GC,d.gf)?d.gf:'all';render();refocus(`[data-gf="${gFilter}"]`);return true;}
  if(d.gadd){gEdit={id:'g'+Date.now().toString(36),n:'',c:'fun',mt:'',due:'',isNew:true};gDel=false;render();refocus('#geN');return true;}
@@ -5300,7 +5496,7 @@ const S3=(()=>{
   else if(x.k==='money'){box(2,.15,1.3,M(0xf1eee8),0,.08,0,P);[-.7,-.25,.25,.7].forEach(px=>cyl(.1,.1,.85,M(0xf1eee8),px,.58,.42,P));box(1.9,.7,.8,M(0xe9e4d8),0,.5,-.15,P);const rf=mesh(new THREE.ConeGeometry(1.25,.5,4),M(0x1d8a50),0,1.25,0,P);rf.rotation.y=Math.PI/4;rf.scale.set(1,1,.62);}
   else if(x.k==='garage'){box(1.7,1,1.4,M(0xe9e2d6),0,.5,0,P);const rf=mesh(new THREE.ConeGeometry(1.25,.55,4),M(C),0,1.27,0,P);rf.rotation.y=Math.PI/4;box(1,.7,.04,M(0x8a8f99),0,.38,.72,P);}
   else if(x.k==='car'){const cg=car(P,0,0,0,5,x.c);cg.scale.setScalar(.38);}
-  else if(x.k==='workout'){box(1.2,.3,.4,dark,0,.15,0,P);const bar=cyl(.04,.04,1.6,M(0xc9ced4),0,.6,0,P);bar.rotation.z=Math.PI/2;[-.7,.7].forEach(px=>{const w=cyl(.3,.3,.12,M(C),px,.6,0,P);w.rotation.z=Math.PI/2;});}
+  else if(x.k==='apex'){box(1.2,.3,.4,dark,0,.15,0,P);const bar=cyl(.04,.04,1.6,M(0xc9ced4),0,.6,0,P);bar.rotation.z=Math.PI/2;[-.7,.7].forEach(px=>{const w=cyl(.3,.3,.12,M(C),px,.6,0,P);w.rotation.z=Math.PI/2;});}
   else if(x.k==='learn')[[1.2,.6,.3],[.95,.6,.9],[.7,.6,1.5]].forEach(([w,h,y],j)=>box(w,h,w,litM(['#7a5af8','#9a82ff','#b8a6ff'][j]),0,y,0,P));
   else if(x.k==='meal'){box(.7,1.4,.6,M(0xe9ecef),-.5,.7,0,P);box(1,.5,.6,M(0x8a6a4a),.45,.25,0,P);cyl(.25,.22,.25,M(C),.45,.63,0,P);}
   if(!on){const holo=new THREE.MeshStandardMaterial({color:C,emissive:C,emissiveIntensity:.35,transparent:true,opacity:.4,roughness:.4,depthWrite:false});P.traverse(o=>{if(o.isMesh)o.material=holo;});}
@@ -5480,6 +5676,7 @@ async function boot(){
  db.doc('config/goals').onSnapshot(s=>{if(s.exists){const G=cleanGoals((s.data()||{}).list);if(G)goals=G;}render();},()=>{});
  db.doc('config/prefs').onSnapshot(s=>{if(s.exists){const Q=readPrefs(s.data());if(Q)prefs=Q;}render();},()=>{});
  db.doc('config/routine').onSnapshot(s=>{if(s.exists){const R=cleanRoutine((s.data()||{}).steps);if(R)routine=R;}render();},()=>{});
+ db.doc('config/apex').onSnapshot(s=>{if(s.exists){const A=cleanApex(s.data());if(JSON.stringify(A)!==JSON.stringify(apex)){apex=A;const f=document.activeElement;if(!(f&&f.dataset&&(f.dataset.axl||f.dataset.axc||f.dataset.axb||f.dataset.axf)))render();}}},()=>{});
  db.doc('config/fade').onSnapshot(s=>{if(s.exists){const F=readFade(s.data());if(F)fade=F;}render();},()=>{});
  db.doc('config/avatar').onSnapshot(s=>{if(s.exists){const L=readLook(s.data());if(L)look=L;}render();},()=>{});
  db.collection('log').onSnapshot(s=>{const L={};s.docs.forEach(x=>{const v=x.data();if(v&&typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)&&Array.isArray(v.done))L[v.date]=v.done.filter(y=>typeof y==='string');});
