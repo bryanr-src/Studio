@@ -32,3 +32,28 @@ html = re.sub(r'<link rel="preconnect"[^>]*>', "", html)
 out = root / "docs" / "index.html"
 out.write_text(html, encoding="utf-8")
 print(f"wrote {out.relative_to(root)}: {len(html.encode()) // 1024} KB")
+
+# ---- Your other projects, as pages inside the app: page/projects/NAME.html -> docs/p/NAME.html ----
+# Each gets a "← Studio" button to come back, and three.js packed in where it uses it, so it works offline too.
+# Each project keeps its own saved data on the phone (they all use different storage names).
+HOME = """<a id="studio-home" href="../" aria-label="Back to your studio">← Studio</a>
+<style>#studio-home{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483647;
+display:flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;background:rgba(18,20,26,.82);color:#fff;
+font:700 14px/1 -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);
+-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}</style>
+"""
+VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
+three_tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>'
+(root / "docs" / "p").mkdir(exist_ok=True)
+for src_file in sorted((root / "page" / "projects").glob("*.html")):
+    page = src_file.read_text(encoding="utf-8")
+    if three_tag in page:
+        page = inline_script(page, "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", "three.min.js")
+    if 'name="viewport"' not in page:
+        page = page.replace("<head>", "<head>\n" + VIEWPORT, 1)
+    if page.count("</body>") != 1:
+        sys.exit(f"{src_file.name}: expected one </body>")
+    page = page.replace("</body>", HOME + "</body>")
+    dst = root / "docs" / "p" / src_file.name
+    dst.write_text(page, encoding="utf-8")
+    print(f"wrote {dst.relative_to(root)}: {len(page.encode()) // 1024} KB")

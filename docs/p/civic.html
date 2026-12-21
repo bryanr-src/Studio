@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civic Sport build planner</title>
+<meta name="claude:search" content="A build planner for a white 2025 Honda Civic Sport sedan. Switch mods on and off to see them drawn on side and rear views of the car, preview blue wrap shades, and see real listings, prices and a running total. Looks like a dark studio showroom above a parts checklist, similar to a car configurator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a car configurator for a new owner, clear and a little proud
+   IDEA a showroom build sheet: the car under studio lights, the parts list below it
+   PICTURE side and rear views of the white sedan that change as mods are switched on
+   COLOUR white page, graphite studio band, gloss black trim, one red for on and totals
+   TYPE Barlow Semi Condensed for titles and figures, Barlow for text
+   LAYOUT title and total across the top, studio band full width, list left and summary right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#101113,#f1f2f4);--mut:light-dark(#555a61,#a7acb4);--line:light-dark(#e1e3e7,#2b2e33);--surf:light-dark(#f3f4f6,#17191c);--red:light-dark(#c8101a,#ff4d55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;letter-spacing:-.01em}
+a{color:inherit}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:18px}
+.hd{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;color:var(--mut);max-width:60ch}
+.tot{text-align:right}
+.tot .lbl{display:block;color:var(--mut);font-size:14px}
+.tot strong{display:block;font:700 clamp(34px,5vw,52px)/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot .sub{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.tot{text-align:left}}
+</style>
+<header class="band top">
+  <div class="wrap hd">
+    <div>
+      <h1>Civic Sport build planner</h1>
+      <p class="lede">2025 Civic Sport sedan in Platinum White Pearl. Switch a mod on to see it on the car and add it to the total.</p>
+    </div>
+    <div class="tot" aria-live="polite">
+      <span class="lbl">Selected build</span>
+      <strong id="tot">$0</strong>
+      <span class="sub" id="totsub">No mods selected</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.stage{background:radial-gradient(ellipse 70% 90% at 45% 30%,#3b3f46 0%,#1b1d21 60%,#111214 100%);color:#e9ebee;padding:clamp(16px,3vw,36px) max(5vw,16px) clamp(14px,2vw,24px)}
+.views{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:end}
+.views figure{margin:0}
+.views svg{display:block;width:100%;height:auto}
+.views figcaption{font-size:14px;color:#b9bec6;margin-top:6px;text-align:center}
+@media(max-width:600px){.views{grid-template-columns:minmax(0,1fr)}.views .v2{max-width:250px;margin:0 auto;width:100%}}
+</style>
+<section class="stage" aria-label="Car preview">
+  <div class="wrap views">
+    <figure class="v1">
+      <svg id="side" viewBox="0 0 1000 400" role="img" aria-label="Side view of the car with the selected mods">
+        <defs>
+          <linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eceef1"/><stop offset="1" stop-color="#b6bbc2"/></linearGradient>
+          <linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop id="pb0" offset="0" stop-color="#4f8cff"/><stop id="pb1" offset=".55" stop-color="#1f5ad6"/><stop id="pb2" offset="1" stop-color="#0e2f80"/></linearGradient>
+          <linearGradient id="gl" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#8794a0"/><stop offset="1" stop-color="#2a333c"/></linearGradient>
+          <linearGradient id="glt" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#2c3238"/><stop offset="1" stop-color="#050607"/></linearGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43474e"/><stop offset="1" stop-color="#0a0b0d"/></linearGradient>
+          <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset=".5" stop-color="#959ca5"/><stop offset="1" stop-color="#e2e5e9"/></linearGradient>
+          <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <path id="spk" d="M-4,-35 L4,-35 L3,-10 L-3,-10 Z"/>
+          <g id="wheel">
+            <circle r="52" fill="#0c0d0f"/>
+            <circle r="47" fill="none" stroke="#202227" stroke-width="3"/>
+            <circle r="37" fill="#5d6268"/>
+            <circle r="24" fill="#474b51"/>
+            <g fill="url(#rim)" stroke="#50555c" stroke-width="1">
+              <use href="#spk"/><use href="#spk" transform="rotate(36)"/><use href="#spk" transform="rotate(72)"/><use href="#spk" transform="rotate(108)"/><use href="#spk" transform="rotate(144)"/><use href="#spk" transform="rotate(180)"/><use href="#spk" transform="rotate(216)"/><use href="#spk" transform="rotate(252)"/><use href="#spk" transform="rotate(288)"/><use href="#spk" transform="rotate(324)"/>
+            </g>
+            <circle r="37" fill="none" stroke="#1a1c20" stroke-width="4"/>
+            <circle r="9" fill="#16181b" stroke="#5a5f66" stroke-width="1"/>
+          </g>
+          <symbol id="dtrex" viewBox="0 0 64 56"><path fill="#fff" d="M4 16 L18 9 L28 10 L33 15 L34 22 C42 22 50 26 56 33 L63 42 L50 38 C46 38 43 40 41 44 L43 54 L39 54 L35 45 L31 54 L27 54 L29 43 C25 39 23 34 24 29 L20 31 L18 29 L22 26 L19 22 L6 22 Z"/><path d="M30 29 l3 8 M34 27 l3 9 M38 27 l3 9 M45 31 l2 6 M51 35 l2 4" stroke="#14161a" stroke-width="1.6" fill="none"/><circle cx="24" cy="14" r="1.8" fill="#14161a"/></symbol>
+          <symbol id="dbolt" viewBox="0 0 64 56"><path fill="#ff7a1a" d="M38 1 L16 31 L29 31 L21 55 L49 21 L35 21 L45 1 Z"/></symbol>
+          <g id="paw" fill="#fff"><ellipse cx="0" cy="4" rx="5.4" ry="4.4"/><circle cx="-6" cy="-3" r="2.2"/><circle cx="-2.2" cy="-6.6" r="2.2"/><circle cx="2.2" cy="-6.6" r="2.2"/><circle cx="6" cy="-3" r="2.2"/></g>
+          <symbol id="dpaws" viewBox="0 0 64 56"><use href="#paw" transform="translate(12 46) rotate(30)"/><use href="#paw" transform="translate(30 30) rotate(30)"/><use href="#paw" transform="translate(50 13) rotate(30)"/></symbol>
+        </defs>
+        <ellipse cx="500" cy="374" rx="450" ry="18" fill="url(#sh)"/>
+        <g transform="translate(1000 0) scale(-1 1)">
+          <g class="lift" data-d="12"><path fill="#0a0b0c" d="M166,302 A64,64 0 0 1 294,302 Z M696,302 A64,64 0 0 1 824,302 Z"/></g>
+          <use href="#wheel" x="230" y="320"/>
+          <use href="#wheel" x="760" y="320"/>
+          <g class="lift" data-d="12">
+            <path class="paint" fill="url(#pw)" stroke="#8e949b" stroke-width="1.2" d="M112,302 C96,298 90,270 96,252 C100,240 112,232 130,228 C230,212 320,204 392,200 C430,178 462,152 492,134 C540,116 610,110 668,114 C718,118 770,148 812,178 C850,182 880,184 900,188 C912,192 916,206 914,222 L910,268 C908,288 900,298 884,302 L824,302 A64,64 0 0 0 696,302 L294,302 A64,64 0 0 0 166,302 L112,302 Z"/>
+            <path fill="#000" opacity=".1" d="M300,286 L690,282 L692,302 L300,302 Z"/>
+            <path d="M128,236 C380,226 650,212 912,204" stroke="#fff" stroke-width="2.4" fill="none"/>
+            <path d="M128,240 C380,230 650,216 912,208" stroke="#000" stroke-opacity=".12" stroke-width="1.6" fill="none"/>
+            <path d="M424,204 L420,300 M596,198 L594,300 M742,190 L746,296" stroke="#000" stroke-opacity=".2" stroke-width="1.5" fill="none"/>
+            <path id="roofS" fill="#0b0c0e" d="M398,199 C430,178 462,152 492,134 C540,116 610,110 668,114 C718,118 770,148 812,178 L786,186 C748,152 706,131 662,127 C612,124 552,128 506,143 C480,156 450,180 418,203 Z"/>
+            <path id="winS" fill="url(#gl)" stroke="#0b0c0e" stroke-width="4" stroke-linejoin="round" d="M418,203 C450,180 480,156 506,143 C552,128 612,124 662,127 C706,131 748,152 786,186 Z"/>
+            <path fill="#0b0c0e" d="M588,130 L601,128 L599,197 L586,198 Z M722,139 L733,146 L733,190 L720,192 Z"/>
+            <use id="decS" href="#dtrex" x="628" y="140" width="62" height="54"/>
+            <path fill="#0b0c0e" d="M428,197 C432,186 446,182 460,184 L462,196 C452,199 440,200 428,197 Z"/>
+            <rect x="545" y="212" width="26" height="5" rx="2.5" fill="#000" fill-opacity=".35"/>
+            <rect x="690" y="206" width="26" height="5" rx="2.5" fill="#000" fill-opacity=".35"/>
+            <path id="hlS" fill="#dfe6ec" stroke="#3a3f45" stroke-width="1.5" d="M100,250 C114,238 146,230 178,228 L172,240 C142,242 118,246 104,256 Z"/>
+            <path id="tlS" fill="#c8141c" stroke="#3a0a0d" stroke-width="1" d="M872,188 C890,190 905,193 914,200 L913,214 C900,210 884,206 868,203 Z"/>
+            <path fill="#0b0c0e" d="M866,183 C885,184 900,186 908,189 L907,195 C896,192 882,190 868,189 Z"/>
+            <path id="lipS" fill="#0b0c0e" d="M96,298 L170,300 L170,309 L100,311 C96,309 95,304 96,298 Z"/>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Passenger side, the curb side at pickup</figcaption>
+    </figure>
+    <figure class="v2">
+      <svg id="rear" viewBox="0 0 420 400" role="img" aria-label="Rear view of the car with the selected mods">
+        <ellipse cx="210" cy="372" rx="200" ry="14" fill="url(#sh)"/>
+        <rect x="74" y="286" width="56" height="86" rx="10" fill="#0c0d0f"/>
+        <rect x="290" y="286" width="56" height="86" rx="10" fill="#0c0d0f"/>
+        <g class="lift" data-d="9">
+          <path fill="#0b0c0e" d="M86,182 L58,174 C52,176 52,186 58,188 L86,190 Z M334,182 L362,174 C368,176 368,186 362,188 L334,190 Z"/>
+          <path class="paint" fill="url(#pw)" stroke="#8e949b" stroke-width="1" d="M104,190 C118,146 138,116 170,106 L250,106 C282,116 302,146 316,190 Z"/>
+          <clipPath id="ghc"><path d="M104,190 C118,146 138,116 170,106 L250,106 C282,116 302,146 316,190 Z"/></clipPath>
+          <rect id="roofR" x="90" y="100" width="240" height="30" fill="#0b0c0e" clip-path="url(#ghc)"/>
+          <path id="winR" fill="url(#gl)" stroke="#0b0c0e" stroke-width="3" d="M126,184 C138,152 154,132 178,124 L242,124 C266,132 282,152 294,184 Z"/>
+          <use id="decR" href="#dtrex" x="236" y="138" width="50" height="44"/>
+          <path class="paint" fill="url(#pw)" stroke="#8e949b" stroke-width="1" d="M62,300 L58,226 C58,204 70,192 90,190 L330,190 C350,192 362,204 362,226 L358,300 C356,312 348,318 336,318 L84,318 C72,318 64,312 62,300 Z"/>
+          <path fill="#0b0c0e" d="M118,190 L302,190 L298,199 L122,199 Z"/>
+          <path id="tlR" fill="#c8141c" stroke="#3a0a0d" stroke-width="1" d="M66,206 C100,202 140,201 176,202 L172,214 C140,216 104,220 70,226 Z M354,206 C320,202 280,201 244,202 L248,214 C280,216 316,220 350,226 Z"/>
+          <ellipse id="badgeR" cx="210" cy="212" rx="14" ry="10" fill="url(#chr)" stroke="#2a2d31" stroke-width="1"/>
+          <path d="M96,232 L324,232" stroke="#000" stroke-opacity=".14" stroke-width="1.5"/>
+          <rect x="174" y="238" width="72" height="36" rx="4" fill="#000" fill-opacity=".12"/>
+          <rect x="178" y="241" width="64" height="30" rx="3" fill="#f2f3f5" stroke="#9aa0a7"/>
+          <path fill="#1a1c1f" d="M84,298 L336,298 L330,316 L90,316 Z"/>
+        </g>
+      </svg>
+      <figcaption>From behind, in the pickup line</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.main{padding-top:clamp(20px,3vw,36px)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+.presets span{color:var(--mut);font-size:14px;margin-right:4px}
+.chip,.seg button{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.seg button:focus-visible,.sw:focus-visible,.lnk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 340px}.sum{position:sticky;top:16px;align-self:start}}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:21px;line-height:1.15;margin:8px 0 4px}
+.row p{margin:0;color:var(--mut);font-size:15px;max-width:62ch}
+.pr{font:600 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;text-align:right;padding-top:9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row[data-on=false] .pr{color:var(--mut)}
+.sw{width:52px;height:44px;border:0;background:none;padding:8px 0;cursor:pointer}
+.sw span{display:block;width:52px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.sw[aria-checked=true] span{background:var(--red)}
+.sw[aria-checked=true] span::after{transform:translateX(24px)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px}
+.lnk{font-weight:600;text-decoration-thickness:1.5px;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.tag{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.row{grid-template-columns:56px minmax(0,1fr)}.pr{grid-column:2;text-align:left;padding-top:0}}
+.sum{background:var(--surf);border-radius:14px;padding:20px}
+.sum h2{font-size:24px;margin:0 0 10px;line-height:1.1}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .big{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+.sum .big b{font:700 28px/1 "Barlow Semi Condensed",sans-serif;color:var(--red);white-space:nowrap}
+.sum .empty{color:var(--mut);font-size:15px;padding:6px 0}
+.sum p{font-size:14px;color:var(--mut);margin:12px 0 0}
+</style>
+<main class="band main">
+  <div class="wrap">
+    <div class="presets" role="group" aria-label="Quick builds">
+      <span>Quick builds</span>
+      <button class="chip" data-p="kid">Pickup decal only</button>
+      <button class="chip" data-p="pick">My pick</button>
+      <button class="chip" data-p="clean">Clean OEM+</button>
+      <button class="chip" data-p="full">Full build</button>
+      <button class="chip" data-p="none">Stock</button>
+    </div>
+    <div class="grid">
+      <div id="list"></div>
+      <aside class="sum" aria-label="Build summary">
+        <h2>Your build</h2>
+        <ul id="lines"></ul>
+        <div class="big"><span>Total</span><b id="tot2">$0</b></div>
+        <p>Shop prices are typical ranges, so get two or three local quotes. Install labor for the springs and sway bar isn't included unless you do it yourself.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:15px;padding-bottom:110px}
+.foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px}
+.foot h2{font-size:20px;color:var(--ink);margin:0 0 6px}
+.foot p{margin:0 0 8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));font-size:15px;z-index:5}
+.bar b{font:700 24px/1 "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+@media(min-width:900px){.bar{display:none}.foot{padding-bottom:clamp(22px,3.5vw,48px)}}
+</style>
+<footer class="band foot">
+  <div class="wrap cols">
+    <div>
+      <h2>Before you buy</h2>
+      <p>Prices were checked on Dec 10, 2026, and listings change. Make sure each listing says it fits a 2025 sedan; the 2025 front bumper is new, so many 2022–24 parts won't fit.</p>
+      <p>Chrome window trim? A precut chrome delete kit is $35 at <a href="https://twostepperformance.com/products/11th-gen-civic-chrome-delete-kit" target="_blank" rel="noopener">Two Step Performance</a>. Skip it if your trim is already black.</p>
+    </div>
+    <div>
+      <h2>See it on real cars</h2>
+      <p>The drawing is an illustration, not an exact model of your car. For real photos in your paint, see this <a href="https://www.civicxi.com/2022-platinum-white-fl2-civic-hatchback-build" target="_blank" rel="noopener">Platinum White Civic build thread on CivicXI</a> (a hatchback, same color).</p>
+      <p>Shop price ranges come from Autotrader and a Bay Area tint shop (tint), EngineerFix (roof wrap) and KBB (full wrap).</p>
+    </div>
+  </div>
+</footer>
+<div class="bar" aria-hidden="true"><span id="barsub">Total</span><b id="tot3">$0</b></div>
+
+<script>
+{
+const ITEMS=[
+ {id:'decal',name:'Pickup decal, set of two',lo:10,hi:30,price:'about $10–30',note:'About 6–8 inches. One on the passenger rear door window, one on the back window. Look for outdoor permanent vinyl like Oracal 651.',opts:[['trex','T-rex skeleton'],['bolt','Lightning bolt'],['paws','Paw prints']]},
+ {id:'badges',name:'Badges',note:'',opts:[['black','Gloss black'],['red','Red H']]},
+ {id:'lights',name:'Smoked light tint film',lo:62.99,hi:62.99,price:'$62.99',note:'Precut smoke film for the front and rear lights, listed for 2022–2025 Civics. Keep it light so your lights stay legal.',links:[['eBay listing','https://www.ebay.com/itm/175395028309']]},
+ {id:'tint',name:'Ceramic window tint',lo:400,hi:750,price:'about $400–750',note:'Done at a shop. Check your state’s tint limits first; the front side windows usually have the strictest rule.',tag:'Service, get local quotes'},
+ {id:'roof',name:'Gloss black roof wrap',lo:250,hi:650,price:'about $250–650',note:'Done at a shop in 3M 2080 or Avery SW900 gloss black. It matches the black spoiler and mirrors.',tag:'Service, get local quotes'},
+ {id:'lip',name:'Front lip',lo:122.99,hi:122.99,price:'$122.99',note:'Yofer matte black lip listed for 2025 and later. Cheaper option: Ikon 3-piece gloss black lip for 2025–26 sedans, $56.99 at Walmart.',links:[['eBay listing','https://www.ebay.com/itm/187329648936'],['Ikon at Walmart','https://www.walmart.com/search?q=ikon+front+lip+2025+civic+sedan']]},
+ {id:'springs',name:'Lowering springs',lo:450,hi:550,price:'$350 + alignment',note:'Eibach Pro-Kit E10-40-043-01-22, a 1.0 inch drop front and rear, listed for 2022–2026 sedan LX/Sport 2.0L. Needs an alignment afterward (about $100–200).',links:[['ProImportTuners','https://proimporttuners.com/parts/2025-honda/civic-eibach-pro-kit-springs.html']]},
+ {id:'sway',name:'Rear sway bar',lo:269,hi:269,price:'$269',note:'Eibach E40-40-036-01-01, 22 mm and 2-way adjustable, listed for 2022–2026 Civic LX/Sport sedan 2.0L. Less body roll in corners; you feel it rather than see it.',links:[['Eibach','https://eibach.com/product/E40-40-036-01-01']]},
+ {id:'wrap',name:'Full blue wrap (preview)',lo:3000,hi:4500,price:'about $3,000–4,500',note:'Exterior-only color change at a wrap shop, typical sedan price. Boost Blue Pearl (B637P) and Aegean Blue Metallic are Honda’s own Civic colors; Blue Raspberry is a 3M 2080 gloss film. On-screen colors are approximate, so ask the shop for a real swatch.',tag:'Service, get local quotes',opts:[['boost','Boost Blue'],['aegean','Aegean Blue'],['rasp','Blue Raspberry'],['sky','Sky blue']]}
+];
+const DECAL_Q={trex:'t+rex+skeleton+vinyl+decal',bolt:'lightning+bolt+vinyl+car+decal',paws:'paw+prints+vinyl+car+decal'};
+const PRESETS={kid:['decal'],pick:['decal','badges','lights'],clean:['decal','badges','lights','tint','roof','lip'],full:['decal','badges','lights','tint','roof','lip','springs','sway'],none:[]};
+let st={on:{},decal:'trex',badge:'black',blue:'boost'};
+const BLUES={boost:['#4f8cff','#1f5ad6','#0e2f80'],aegean:['#5d82bb','#2b4f8a','#13284d'],rasp:['#5aa8ff','#1d74e8','#0c3f94'],sky:['#c4e8ff','#6db9ea','#2f74a8']};
+const optKey=id=>id==='decal'?'decal':id==='badges'?'badge':'blue';
+try{const s=JSON.parse(localStorage.getItem('civicBuild1')||'null');if(s&&s.on)st=Object.assign(st,s)}catch(e){}
+if(!Object.keys(st.on).length&&!st.touched)PRESETS.pick.forEach(k=>st.on[k]=true);
+const save=()=>{try{localStorage.setItem('civicBuild1',JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const cost=it=>it.id==='badges'?(st.badge==='red'?[25,50]:[104.99,104.99]):[it.lo,it.hi];
+const priceTxt=it=>it.id==='badges'?(st.badge==='red'?'about $25–50':'$104.99'):it.price;
+const noteTxt=it=>it.id==='badges'?(st.badge==='red'?'Aftermarket red H badges, front and rear. Only buy a set that lists 2025 sedans, or ask the seller first.':'Genuine Honda kit 08F20-T20-100 for the sedan: front and rear H plus the Civic lettering, listed for 2022–2025.'):it.note;
+const linksOf=it=>it.id==='decal'?[['Browse on Etsy','https://www.etsy.com/search?q='+DECAL_Q[st.decal]]]:it.id==='badges'?(st.badge==='red'?[['Search eBay','https://www.ebay.com/sch/i.html?_nkw=2025+civic+sedan+red+h+emblem+front+rear']]:[['PRL Motorsports','https://prlmotorsports.com/products/genuine-honda-2022-civic-sedan-gloss-h-mark-civic-emblem-set']]):(it.links||[]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function rowHTML(it){
+  const on=!!st.on[it.id];
+  const cur=st[optKey(it.id)];
+  const seg=it.opts?'<div class="seg" role="group" aria-label="'+esc(it.name)+' style">'+it.opts.map(o=>'<button data-o="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+esc(o[1])+'</button>').join('')+'</div>':'';
+  const links=linksOf(it).map(l=>'<a class="lnk" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>').join('')+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'');
+  return '<button class="sw" role="switch" id="sw-'+it.id+'" aria-checked="'+on+'" aria-label="'+esc(it.name)+'"><span></span></button>'+
+    '<div><h3>'+esc(it.name)+'</h3><p>'+esc(noteTxt(it))+'</p>'+seg+'<div class="links">'+links+'</div></div>'+
+    '<div class="pr">'+esc(priceTxt(it))+'</div>';
+}
+function renderList(){
+  $('#list').innerHTML=ITEMS.map(it=>'<div class="row" data-id="'+it.id+'" data-on="'+!!st.on[it.id]+'">'+rowHTML(it)+'</div>').join('');
+}
+function drawCar(){
+  const on=st.on;
+  document.querySelectorAll('.paint').forEach(p=>p.setAttribute('fill',on.wrap?'url(#pb)':'url(#pw)'));
+  (BLUES[st.blue]||BLUES.boost).forEach((c,i)=>$('#pb'+i).setAttribute('stop-color',c));
+  ['#roofS','#roofR'].forEach(s=>$(s).style.display=on.roof?'':'none');
+  ['#winS','#winR'].forEach(s=>$(s).setAttribute('fill',on.tint?'url(#glt)':'url(#gl)'));
+  ['#tlS','#tlR'].forEach(s=>$(s).setAttribute('fill',on.lights?'#4f0d12':'#c8141c'));
+  $('#hlS').setAttribute('fill',on.lights?'#6c737b':'#dfe6ec');
+  $('#lipS').style.display=on.lip?'':'none';
+  document.querySelectorAll('.lift').forEach(g=>g.setAttribute('transform',on.springs?'translate(0 '+g.dataset.d+')':''));
+  $('#badgeR').setAttribute('fill',!on.badges?'url(#chr)':st.badge==='red'?'#d3121a':'#0c0d0f');
+  ['#decS','#decR'].forEach(s=>{const u=$(s);u.setAttribute('href','#d'+st.decal);u.style.display=on.decal?'':'none'});
+}
+function totals(){
+  let lo=0,hi=0,n=0;
+  const lines=ITEMS.filter(it=>st.on[it.id]).map(it=>{const c=cost(it);lo+=c[0];hi+=c[1];n++;return '<li><span>'+esc(it.name)+'</span><b>'+esc(priceTxt(it).replace(/^about /,'~'))+'</b></li>'}).join('');
+  const t=n?(Math.round(lo)===Math.round(hi)?money(lo):money(lo)+'–'+money(hi)):'$0';
+  $('#tot').textContent=t;$('#tot2').textContent=t;$('#tot3').textContent=t;
+  $('#lines').innerHTML=lines||'<li class="empty">Stock. Switch on a mod to start.</li>';
+  const est=ITEMS.some(it=>st.on[it.id]&&cost(it)[0]!==cost(it)[1]);
+  $('#totsub').textContent=n?(n+(n===1?' mod':' mods')+(est?', includes estimates':'')):'No mods selected';
+  $('#barsub').textContent=n?(n+(n===1?' mod selected':' mods selected')):'Stock';
+  document.querySelectorAll('.chip').forEach(c=>{const p=PRESETS[c.dataset.p];const match=p.length===n&&p.every(k=>st.on[k]);c.setAttribute('aria-pressed',String(match))});
+}
+function update(){drawCar();totals();save()}
+
+renderList();update();
+
+$('#list').addEventListener('click',e=>{
+  const row=e.target.closest('.row');if(!row)return;
+  const id=row.dataset.id,it=ITEMS.find(x=>x.id===id);
+  const sw=e.target.closest('.sw'),opt=e.target.closest('.seg button');
+  if(sw){st.on[id]=!st.on[id];st.touched=true}
+  else if(opt){st[optKey(id)]=opt.dataset.o;st.on[id]=true;st.touched=true}
+  else return;
+  row.dataset.on=String(!!st.on[id]);
+  row.innerHTML=rowHTML(it);
+  const f=row.querySelector(sw?'.sw':'.seg button[data-o="'+st[optKey(id)]+'"]');if(f)f.focus();
+  update();
+});
+document.querySelector('.presets').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  st.on={};PRESETS[c.dataset.p].forEach(k=>st.on[k]=true);st.touched=true;
+  renderList();update();
+});
+}
+</script>
+<a id="studio-home" href="../" aria-label="Back to your studio">← Studio</a>
+<style>#studio-home{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483647;
+display:flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;background:rgba(18,20,26,.82);color:#fff;
+font:700 14px/1 -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);
+-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}</style>
+</body>
+</html>
