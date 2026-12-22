@@ -493,6 +493,42 @@ body[data-tab=apex] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
 .ax-wbig{display:flex;align-items:baseline;gap:8px;margin-top:6px}.ax-wbig b{font-size:34px;color:#1ea7e8;letter-spacing:-.02em}.ax-wbig span{color:var(--mute);font-weight:600}
 .ax-drops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ax-drops i{width:22px;height:28px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:2px solid #1ea7e8;opacity:.45}.ax-drops i.on{background:#1ea7e8;opacity:1}
 .ax-mkw{--c:#1ea7e8}
+/* ===== Wall Street studio look: white, flat, black ticker, green/red numbers ===== */
+:root,:root[data-theme]{color-scheme:light!important}
+:root{--bg:#ffffff;--card:#ffffff;--ink:#0b0d10;--mute:#6b7280;--line:#e6e8eb;--ok:#0f9d58;--okbg:#e3f7ec;--gold:#b26a00;--acc:#0b0d10;
+ --sd:transparent;--sl:transparent;--up:0 0 0 1px #e6e8eb;--in:inset 0 0 0 1px #e6e8eb;--mkg:#0f9d58;--mkr:#e5341b;--mkbg:#ffffff;--mkc:#f6f7f8;--mkl:#e6e8eb;
+ --ws-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+html,body,body[data-tab]{background:#fff!important;color:var(--ink)}
+.card,#vToday .card,#vGoals .card,#vApex .card,#vOff .card{background:#fff!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important}
+#vToday .row,#vToday .td-chip,#vToday .btn,#vGoals .btn,.mg-go,.gfl button,.btn{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px!important;background:#fff!important;color:var(--ink)}
+.btn.p,#vToday .btn.p,#vGoals .btn.p{background:#0b0d10!important;color:#fff!important;border-color:#0b0d10!important}
+.mg-go{color:var(--ink)!important;font-weight:800}
+.mg-go:active,.btn:active{background:#f4f5f7!important}
+.seg{background:#f4f5f7!important;box-shadow:none!important;border-radius:10px!important}
+.seg button{box-shadow:none!important;border-radius:8px!important;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#0b0d10!important;color:#fff!important}
+.gfl button[aria-pressed=true]{background:#0b0d10!important;color:#fff!important;border-color:#0b0d10!important}
+.mgc,.tdc span,#vToday .td-pills span{box-shadow:none!important;background:#f1f3f5!important;border-radius:6px!important;font-family:var(--ws-mono);font-size:12px!important}
+.mgc.ok{background:var(--okbg)!important}
+.mi{border-radius:8px}
+.skc{box-shadow:none!important;background:#fafbfc!important;border:1px solid var(--line);border-radius:10px}
+.skc-b,.mc,#vToday .ck{border-radius:6px!important;box-shadow:none!important}
+.tdr b,.mk-big,.mgc,.mm,.skc-h span,.ax-t b,[class*=num],.tdc span{font-variant-numeric:tabular-nums;font-family:var(--ws-mono)}
+.tdr b{font-size:17px}
+h1,h2,h3,.nm{letter-spacing:-.01em}
+.st,.mt small{color:var(--mute)}
+.bnav{background:#fff!important;box-shadow:none!important;border-top:1px solid var(--line)!important}
+.bnav button{color:#8a9099}
+.bnav button[aria-current=page],.bnav button[aria-pressed=true],.bnav button.on{color:#0b0d10!important}
+input,select,textarea{background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:8px!important;color:var(--ink)!important}
+/* ticker bar */
+.wst{display:flex;gap:18px;overflow:hidden;white-space:nowrap;background:#0b0d10;color:#fff;border-radius:10px;padding:9px 14px;font:600 12px/1.2 var(--ws-mono);position:relative}
+.wst-in{display:flex;gap:22px;width:max-content;flex:none;animation:wst 26s linear infinite}
+.wst-in>span,.wst-in>span>span{flex:none;white-space:nowrap}
+.wst-in>span{padding-right:22px}
+.wst b{font-weight:800}.wst .u{color:#22c873}.wst .d{color:#ff5a4f}.wst .m{color:#9aa1a9}
+@keyframes wst{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.wst-in{animation:none}}
 </style>
 <section class="panel">
 <div class="tabs" role="tablist"><button role="tab" id="tOff" aria-selected="true">Rooms</button><button role="tab" id="tAv" aria-selected="false">Avatar</button><button role="tab" id="tMon" aria-selected="false">Month</button></div>
@@ -723,6 +759,11 @@ function mRow(h){const on=isDone(day,h.id),S=isDaily(h)?null:sched(h,day),s=S?0:
 function gmRow(g,x,sub,nx){const C=GC[g.c];return `<button class="mr${x.done?' on':''}${nx?' nx':''}" role="checkbox" aria-checked="${x.done}" data-gm="${g.id}:${x.id}"${ready?'':' disabled'}><span class="mc">${CHECK}</span><span class="mt">${esc(x.t)}${sub?`<small><i style="background:${C.c}"></i>${esc(g.n)}</small>`:''}</span><span class="mm">${x.done?'Done':'+25 XP'}</span></button>`;}
 function mBlock(k,title,icon,col,sub,pill,pc,rows,open){return `<details class="card mg" data-mg="${k}"${open?' open':''}><summary>${ico(icon,col)}<span class="mgt"><b>${title}</b>${sub?`<span class="st">${sub}</span>`:''}</span>${pill?`<span class="mgc${pc?' '+pc:''}">${pill}</span>`:''}<span class="chev" aria-hidden="true">›</span></summary><div class="mgl">${rows}</div></details>`;}
 function goalsSorted(){const d=g=>g.due||'9999-12-31';return goals.slice().sort((a,b)=>d(a)<d(b)?-1:d(a)>d(b)?1:a.at-b.at);}
+function wsTicker(S,X){const t=today(),f=n=>Number(n).toLocaleString();let L=[];try{L=axBodyList().filter(x=>x.w!=='');}catch(e){}
+ const w=L.length?+L[L.length-1].w:null,dw=w!=null?Math.round((w-170)*10)/10:null,wa=(apex.water&&apex.water[t])||0,wg=apex.wgoal||64,T=axTot(t),y=doneN(add(t,-1)),n=doneN(t);
+ const it=[`STREAK <b class="${S?'u':'m'}">${S?'▲ '+S+'d':'—'}</b>`,`DONE <b>${n}</b> <b class="${n>=y?'u':'d'}">${n>=y?'▲':'▼'} ${Math.abs(n-y)}</b>`,`XP <b>${f(X.total)}</b>`,
+  w!=null?`WEIGHT <b>${w}</b> <b class="${dw<=0?'u':'d'}">${dw<=0?'▼':'▲'} ${Math.abs(dw)}</b>`:`WEIGHT <b class="m">—</b>`,`CAL <b class="${T.cal>2000?'d':'u'}">${f(T.cal)}</b>`,`WATER <b class="${wa>=wg?'u':'d'}">${wa}/${wg}</b>`].map(x=>`<span>${x}</span>`).join('');
+ return `<div class="wst" role="group" aria-label="Today at a glance"><div class="wst-in" style="gap:0"><span style="display:flex;gap:22px">${it}</span><span style="display:flex;gap:22px" aria-hidden="true">${it}</span></div></div>`;}
 function todayView(){
  const D=dAll(),n=doneN(day),g=goalN(),t=today(),isT=day===t,X=xp(),A=nextInfo(X.total,3),S=softRun(good,t).n,dw=fromKey(day).getDay();
  if(tdDay!==day){tdDay=day;tdOpen={};}
@@ -747,7 +788,7 @@ function todayView(){
  const so=habits.filter(h=>!isDaily(h)).map(h=>({h,s:sched(h,day)})),soL=so.filter(x=>x.s.st==='due'||x.s.st==='done'||(x.s.left&&x.s.left<=7)).sort((a,b)=>(a.s.st==='due'?-1:a.s.st==='done'?99:a.s.left)-(b.s.st==='due'?-1:b.s.st==='done'?99:b.s.left));
  const dn=so.filter(x=>x.s.due&&!isDone(day,x.h.id)).length,later=so.length-soL.length;
  const soBlock=so.length?mBlock('often','Every so often','cal',dn?'#c98a12':'#6b7280',dn?'Due now or this week':'Nothing due right now',dn?dn+' due':'All set',dn?'due':'',(soL.map(x=>mRow(x.h)).join('')||'<p class="st mg-e">Nothing due this week.</p>')+(later?`<p class="st mg-e">${later} more ${later===1?'item isn’t':'items aren’t'} due for over a week.</p>`:''),op('often',false)):'';
- return hd+apexToday()+todo.map(tBlock).join('')+gBlock+soBlock+(done.length?`<p class="tds">Finished today</p>`+done.map(b=>tBlock(b,9)).join(''):'');
+ return wsTicker(S,X)+hd+apexToday()+todo.map(tBlock).join('')+gBlock+soBlock+(done.length?`<p class="tds">Finished today</p>`+done.map(b=>tBlock(b,9)).join(''):'');
 }
 /* Goals tab: your real goals broken into missions, the soonest first, the next mission up top */
 function dueChip(x){if(!x.due)return '';const d=dBetween(today(),x.due);return `<span class="gdu${d<0?' late':d<=7?' soon':''}">${d<0?'Overdue':d===0?'Due today':d===1?'Due tomorrow':shortD(x.due)+' · '+d+' days'}</span>`;}
