@@ -493,6 +493,9 @@ body[data-tab=apex] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
 .ax-wbig{display:flex;align-items:baseline;gap:8px;margin-top:6px}.ax-wbig b{font-size:34px;color:#1ea7e8;letter-spacing:-.02em}.ax-wbig span{color:var(--mute);font-weight:600}
 .ax-drops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ax-drops i{width:22px;height:28px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:2px solid #1ea7e8;opacity:.45}.ax-drops i.on{background:#1ea7e8;opacity:1}
 .ax-mkw{--c:#1ea7e8}
+.ax-dn{display:flex!important;align-items:center;gap:10px;padding:10px!important}
+.ax-dn .btn{width:48px;height:44px;padding:0;font-size:22px;flex:none}.ax-dn .btn:disabled{opacity:.35}
+.ax-dl{flex:1;display:grid;text-align:center;gap:2px}.ax-dl b{font-size:17px}
 /* ===== Wall Street studio look: white, flat, black ticker, green/red numbers ===== */
 :root,:root[data-theme]{color-scheme:light!important}
 :root{--bg:#ffffff;--card:#ffffff;--ink:#0b0d10;--mute:#6b7280;--line:#e6e8eb;--ok:#0f9d58;--okbg:#e3f7ec;--gold:#b26a00;--acc:#0b0d10;
@@ -1465,11 +1468,12 @@ Text: ${M.txt.trim()||'(none, use the photo)'}`;
 function axFillTxt(){const P=axParse(apMeal.txt),n=Object.keys(P).length;['cal','pro','carb','fat'].forEach(f=>{if(P[f]!==undefined)apMeal[f]=Math.round(P[f]);});
  if(!apMeal.n){const raw=apMeal.txt.split('\n'),bold=raw.map(x=>x.trim().match(/^[-*#\s]*\*\*([^*\d:]{2,60})\*\*\s*$/)).find(Boolean),cl=x=>x.replace(/[*#>`_]/g,'').replace(/^[-•\s]+/,'').trim(),l=bold?bold[1].trim():raw.map(cl).find(x=>x&&!/\d/.test(x)&&!/:$/.test(x)&&!/^(here|sure|okay|ok|great|this|estimate)/i.test(x));if(l)apMeal.n=l.slice(0,60);}
  apMeal.ai=n?'Found '+Object.keys(P).map(k=>({cal:'calories',pro:'protein',carb:'carbs',fat:'fat'})[k]).join(', ')+' in your text. Check them below.':'No numbers found. Paste text like "Calories 650, protein 45 g", or type them below.';render();}
-async function axSaveMeal(){const M=apMeal,t=today();if(M.cal===''&&M.pro===''&&!M.n.trim()&&!M.ph){toast('Add a food, a photo or some numbers first');return;}
+let axFD='';const axDay=()=>axFD&&axFD<today()&&axFD>=add(today(),-60)?axFD:today();
+async function axSaveMeal(){const M=apMeal,t=axDay();if(M.cal===''&&M.pro===''&&!M.n.trim()&&!M.ph){toast('Add a food, a photo or some numbers first');return;}
  const id='m'+Date.now().toString(36),d=new Date(),e={id,t:M.t||axMealDef(),n:(M.n.trim()||(M.ph?'Photo':'Food')).slice(0,80),cal:axNum(M.cal,0,10000),pro:axNum(M.pro,0,1000),carb:axNum(M.carb,0,2000),fat:axNum(M.fat,0,1000),ph:0,at:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
  if(M.ph){if(await kv('put','meal-'+id,M.ph)){e.ph=1;phURL['meal-'+id]=M.phU;}else note('The photo did not save on this device, but the entry did.');}
  apex.meals[t]=(apex.meals[t]||[]).concat(e).slice(-30);apMeal={t:M.t,n:'',cal:'',pro:'',carb:'',fat:'',txt:'',ph:null,phU:'',ai:'',busy:false};
- const T=axTot(t);toast(`${e.n} saved · ${T.cal.toLocaleString()} kcal and ${T.pro} g protein today`);render();putApex();}
+ const T=axTot(t);toast(`${e.n} saved · ${T.cal.toLocaleString()} kcal and ${T.pro} g protein ${t===today()?'today':'for '+(dayLabel(t)==='Yesterday'?'yesterday':dayLabel(t))}`);render();putApex();}
 function axFillPh(){document.querySelectorAll('img[data-axpi]').forEach(async i=>{const u=await phGet(i.dataset.axpi);if(u)i.src=u;else i.replaceWith(Object.assign(document.createElement('span'),{className:'ax-np',textContent:'📷'}));});}
 function axCSV(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"',rows=[['date','time','meal','food','calories','protein_g','carbs_g','fat_g'].join(',')];
  const ks=[...new Set([...Object.keys(apex.meals),...Object.keys(apex.food)])].sort();
@@ -1483,13 +1487,15 @@ async function axExport(){const t=axCSV(),fn='apex-food-log-'+today()+'.csv';con
   const u=URL.createObjectURL(new Blob([t],{type:'text/csv'})),x=document.createElement('a');x.href=u;x.download=fn;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);note('Food log saved.');}
  catch(e){note('The file was not saved. Try again.');}}
 const axMRow=(k,m,del)=>`<div class="ax-meal">${m.ph?`<img data-axpi="meal-${m.id}" alt="Photo of ${esc(m.n)}">`:`<span class="ax-np">${esc(m.t.slice(0,1))}</span>`}<span style="min-width:0"><span class="nm" style="display:block">${esc(m.n)}</span><span class="st">${esc(m.t)}${m.at?' · '+esc(m.at):''} · ${m.cal!==''?Number(m.cal).toLocaleString()+' kcal':'— kcal'} · P ${m.pro!==''?m.pro:0} · C ${m.carb!==''?m.carb:0} · F ${m.fat!==''?m.fat:0}</span></span>${del?`<button class="lnk" data-axmd="${k}:${m.id}" aria-label="Delete ${esc(m.n)}">Delete</button>`:''}</div>`;
-function axFuelView(){const t=today(),T=axTot(t),M=apMeal,L=apex.meals[t]||[],ks=[...Array(7)].map((_,i)=>add(t,-i)).filter(k=>axTot(k).n),av=f=>ks.length?Math.round(ks.reduce((a,k)=>a+axTot(k)[f],0)/ks.length):0;
+function axFuelView(){const t=axDay(),isT=t===today(),dl=isT?'Today':dayLabel(t),T=axTot(t),M=apMeal,L=apex.meals[t]||[],ks=[...Array(7)].map((_,i)=>add(t,-i)).filter(k=>axTot(k).n),av=f=>ks.length?Math.round(ks.reduce((a,k)=>a+axTot(k)[f],0)/ks.length):0;
  const bar=(n,v,lab,g,u,c)=>`<div class="ax-bar"><span class="st"><b style="color:var(--ink)">${n}</b> ${v.toLocaleString()}${u} of ${lab}${u}</span><span class="bar"><b style="width:${Math.min(100,v/g*100)}%;background:${c}"></b></span></div>`;
- const hist=Object.keys(apex.meals).concat(Object.keys(apex.food)).filter((k,i,a)=>a.indexOf(k)===i&&k<t).sort().reverse().slice(0,30);
+ const hist=Object.keys(apex.meals).concat(Object.keys(apex.food)).filter((k,i,a)=>a.indexOf(k)===i&&k<today()&&k!==t).sort().reverse().slice(0,30);
  setTimeout(axFillPh,0);
- return `<div class="card"><div class="oh"><h3 style="margin:0;flex:1">Today's calories</h3><span class="st">${L.length} ${L.length===1?'entry':'entries'}</span></div>
+ return `<div class="card ax-dn"><button class="btn" data-axfd="-1" aria-label="Previous day"${t<=add(today(),-60)?' disabled':''}>‹</button><div class="ax-dl"><b>${esc(dl)}</b><span class="st">${isT?'Logging for today':'Adding food to a past day'}</span></div><button class="btn" data-axfd="1" aria-label="Next day"${isT?' disabled':''}>›</button></div>
+ ${isT?'':`<button class="mg-go" data-axfd="0">Back to today</button>`}
+ <div class="card"><div class="oh"><h3 style="margin:0;flex:1">${isT?"Today's calories":'Calories · '+esc(dl)}</h3><span class="st">${L.length} ${L.length===1?'entry':'entries'}</span></div>
  ${bar('Calories',T.cal,'1,900–2,000',AXT.cal,'','#e0a21b')}${bar('Protein',T.pro,'130',AXT.pro,' g',AXC)}${bar('Carbs',T.carb,'~212',AXT.carb,' g','#3a8fd6')}${bar('Fat',T.fat,'~65',AXT.fat,' g','#7a5af8')}</div>
- ${axWaterCard()}
+ ${isT?axWaterCard():''}
  <div class="card ax-add"><h3 style="margin:0 0 4px">Add food</h3><p class="st" style="margin:0">Snap a photo, paste what your AI told you, or type the numbers.</p>
  <div class="seg ax-seg" role="group" aria-label="Meal">${AXMT.map(x=>`<button data-axmt="${x}" aria-pressed="${(M.t||axMealDef())===x}">${x}</button>`).join('')}</div>
  <div class="ax-phr">${M.phU?`<img src="${M.phU}" alt="Your food photo" class="ax-pv"><button class="lnk" data-axphx="1">Remove photo</button>`:`<label class="btn ax-phb">📷 Add a photo<input type="file" accept="image/*" data-axph="1" hidden></label>`}</div>
@@ -1498,9 +1504,9 @@ function axFuelView(){const t=today(),T=axTot(t),M=apMeal,L=apex.meals[t]||[],ks
  ${M.ai?`<p class="st ax-ai" role="status">${esc(M.ai)}</p>`:''}
  <label class="fl" style="margin-top:12px">Food name<input data-axm="n" maxlength="80" value="${esc(M.n)}" placeholder="Chicken burrito bowl"></label>
  <div class="ax-row ax-mac">${[['cal','Calories'],['pro','Protein g'],['carb','Carbs g'],['fat','Fat g']].map(([f,n])=>`<label class="fl">${n}<input type="number" inputmode="decimal" step="any" data-axm="${f}" value="${M[f]}" placeholder="0"></label>`).join('')}</div>
- <div class="btns"><button class="btn p" data-axms="1">Save to today's log</button></div>
+ <div class="btns"><button class="btn p" data-axms="1">${isT?"Save to today's log":'Save to '+esc(dl)}</button></div>
  ${sample?'':'<p class="st" style="margin:10px 0 0">The AI reader works when you open the studio in Claude. Here, paste the numbers from your AI and tap Fill in from text.</p>'}</div>
- <div class="card"><h3 style="margin:0 0 4px">Today's log</h3>${L.length||apex.food[t]?L.map(m=>axMRow(t,m,1)).join('')+(apex.food[t]?axMRow(t,{id:'q',t:'Quick log',n:'Quick log',cal:apex.food[t].cal,pro:apex.food[t].pro,carb:'',fat:'',ph:0,at:''},0):''):'<p class="st" style="margin:6px 0 0">Nothing logged yet today.</p>'}</div>
+ <div class="card"><h3 style="margin:0 0 4px">${isT?"Today's log":esc(dl)+"'s log"}</h3>${L.length||apex.food[t]?L.map(m=>axMRow(t,m,1)).join('')+(apex.food[t]?axMRow(t,{id:'q',t:'Quick log',n:'Quick log',cal:apex.food[t].cal,pro:apex.food[t].pro,carb:'',fat:'',ph:0,at:''},0):''):`<p class="st" style="margin:6px 0 0">Nothing logged yet${isT?' today':' for this day'}.</p>`}</div>
  <div class="ax-tiles"><div class="ax-t"><small>7-day calories</small><b>${ks.length?av('cal').toLocaleString():'—'}</b><span>average, ${ks.length} ${ks.length===1?'day':'days'} logged</span></div><div class="ax-t"><small>7-day protein</small><b>${ks.length?av('pro')+' g':'—'}</b><span>target ~125–140 g</span></div></div>
  <div class="card"><div class="oh"><h3 style="margin:0;flex:1">Food log</h3><button class="btn" data-axcsv="1">Save as file</button></div><p class="st" style="margin:4px 0 0">Every day you log is kept here. Save as file makes a spreadsheet (CSV) of every entry and daily totals.</p>
  ${hist.length?hist.map(k=>{const D=axTot(k),ms=apex.meals[k]||[];return `<details class="ax-li"${apHist===k?' open':''}><summary><span style="flex:1;min-width:0"><span class="nm" style="display:block">${esc(dayLabel(k))}</span><span class="st">${D.n} ${D.n===1?'entry':'entries'}</span></span><span class="st" style="text-align:right"><b style="color:var(--ink)">${D.cal.toLocaleString()} kcal</b><br>${D.pro} g protein</span></summary>${ms.map(m=>axMRow(k,m,1)).join('')}</details>`;}).join(''):'<p class="st" style="margin:8px 0 0">Past days show up here.</p>'}</div>
@@ -1511,6 +1517,7 @@ function axFoodAct(d){
  if(d.axai){axAI();return true;}
  if(d.axtx){axFillTxt();return true;}
  if(d.axms){axSaveMeal();return true;}
+ if(d.axfd!==undefined){const c=axDay();axFD=d.axfd==='0'?'':add(c,d.axfd==='-1'?-1:1);if(axFD>=today())axFD='';render();refocus(`[data-axfd="${d.axfd==='0'?'-1':d.axfd}"]:not(:disabled)`);return true;}
  if(d.axphx){if(apMeal.phU)URL.revokeObjectURL(apMeal.phU);apMeal.ph=null;apMeal.phU='';render();return true;}
  if(d.axmd){const [k,id]=d.axmd.split(':');apex.meals[k]=(apex.meals[k]||[]).filter(m=>m.id!==id);if(!apex.meals[k].length)delete apex.meals[k];kv('del','meal-'+id);if(k!==today())apHist=k;render();putApex();return true;}
  if(d.axcsv){axExport();return true;}
