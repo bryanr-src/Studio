@@ -496,6 +496,15 @@ body[data-tab=apex] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
 .ax-dn{display:flex!important;align-items:center;gap:10px;padding:10px!important}
 .ax-dn .btn{width:48px;height:44px;padding:0;font-size:22px;flex:none}.ax-dn .btn:disabled{opacity:.35}
 .ax-dl{flex:1;display:grid;text-align:center;gap:2px}.ax-dl b{font-size:17px}
+.axb{display:grid;gap:10px}.axb .mk-big small{font-size:16px;color:var(--mute);font-weight:700}
+.axb-mini{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.axb-p{height:8px}
+.axb-bars{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:96px;align-items:end}
+.axb-bars>div{display:grid;grid-template-rows:1fr auto;height:100%;gap:4px;justify-items:center}
+.axb-bars>div i{display:block;width:100%;max-width:30px;align-self:end;border-radius:4px 4px 0 0}
+.axb-bars small{font:700 11px/1 var(--ws-mono,monospace);color:var(--mute)}.axb-bars .t small{color:var(--ink)}.axb-bars .f i{opacity:.5}
+.axb-gl{position:absolute;left:0;right:0;border-top:1px dashed var(--ink);opacity:.4}
+.axb-lg{display:flex;align-items:center;gap:6px;margin:-2px 0 0;font-size:12px}.axb-k{display:inline-block;width:10px;height:10px;border-radius:2px}
 /* ===== Wall Street studio look: white, flat, black ticker, green/red numbers ===== */
 :root,:root[data-theme]{color-scheme:light!important}
 :root{--bg:#ffffff;--card:#ffffff;--ink:#0b0d10;--mute:#6b7280;--line:#e6e8eb;--ok:#0f9d58;--okbg:#e3f7ec;--gold:#b26a00;--acc:#0b0d10;
@@ -1326,12 +1335,13 @@ const axNum=(x,a,b)=>{if(x===''||x==null)return '';const n=Number(x);return isFi
 function cleanApex(v){const o={st:{},lift:{},cardio:{},body:{},food:{},meals:{},water:{},wgoal:64};if(!v||typeof v!=='object')return o;const K=/^\d{4}-\d\d-\d\d$/,ob=x=>x&&typeof x==='object'?x:{};
  for(const k in ob(v.st))if(K.test(k)&&(v.st[k]==='done'||v.st[k]==='skip'))o.st[k]=v.st[k];
  for(const k in ob(v.lift)){if(!K.test(k))continue;const d={};for(const id in ob(v.lift[k])){if(!has(AXEX,id)||!Array.isArray(v.lift[k][id]))continue;d[id]=v.lift[k][id].slice(0,6).map(s=>Array.isArray(s)?[axNum(s[0],0,500),axNum(s[1],0,600),s[2]?1:0]:['','',0]);}if(Object.keys(d).length)o.lift[k]=d;}
- for(const k in ob(v.cardio)){const c=ob(v.cardio[k]);if(K.test(k))o.cardio[k]={min:axNum(c.min,0,600),dist:axNum(c.dist,0,300),note:typeof c.note==='string'?c.note.slice(0,80):''};}
+ for(const k in ob(v.cardio)){const c=ob(v.cardio[k]);if(K.test(k))o.cardio[k]={min:axNum(c.min,0,600),dist:axNum(c.dist,0,300),cal:axNum(c.cal,0,3000),note:typeof c.note==='string'?c.note.slice(0,80):''};}
  for(const k in ob(v.body)){const c=ob(v.body[k]),w=axNum(c.w,50,700),ws=axNum(c.waist,10,100);if(K.test(k)&&(w!==''||ws!==''))o.body[k]={w,waist:ws};}
  for(const k in ob(v.food)){const c=ob(v.food[k]),cal=axNum(c.cal,0,10000),pro=axNum(c.pro,0,1000);if(K.test(k)&&(cal!==''||pro!==''))o.food[k]={cal,pro};}
  for(const k in ob(v.meals)){if(!K.test(k)||!Array.isArray(v.meals[k]))continue;const L=v.meals[k].slice(0,30).map(m=>m&&typeof m==='object'&&typeof m.id==='string'&&/^[\w-]{1,24}$/.test(m.id)?{id:m.id,t:['Breakfast','Lunch','Dinner','Snack','Drink'].includes(m.t)?m.t:'Snack',n:typeof m.n==='string'?m.n.slice(0,80):'',cal:axNum(m.cal,0,10000),pro:axNum(m.pro,0,1000),carb:axNum(m.carb,0,2000),fat:axNum(m.fat,0,1000),ph:m.ph?1:0,at:typeof m.at==='string'?m.at.slice(0,5):''}:null).filter(Boolean);if(L.length)o.meals[k]=L;}
  for(const k in ob(v.water)){const n=axNum(v.water[k],0,400);if(K.test(k)&&n)o.water[k]=Math.round(n);}
  {const g=axNum(v.wgoal,16,200);if(g!=='')o.wgoal=Math.round(g);}
+ {const g=axNum(v.bgoal,500,10000);if(g!=='')o.bgoal=Math.round(g);}
  return o;}
 async function putApex(){note('Saving…');note(await put('config/apex',{...apex,at:Date.now()})?(mode==='cloud'?'Saved to your Claude account':'Saved on this device only.'):'That did not save. Check your connection and try again.');}
 function apSave(){clearTimeout(apSaveT);apSaveT=setTimeout(putApex,700);}
@@ -1357,8 +1367,8 @@ function axDayCard(k,big){const p=axPlan(k),t=today();
  const S=AXS_[p.t],st=apex.st[k],lift=p.t==='A'||p.t==='B',move=p.t==='ic4'||p.t==='walk',fut=k>t,C=apex.cardio[k];
  const pill=st==='done'?'<span class="pill ok">Done</span>':st==='skip'?'<span class="pill">Skipped</span>':p.opt?'<span class="pill">Optional</span>':'';
  let act='';
- if(lift)act=`<button class="btn p" data-axrun="${k}"${fut?' disabled':''}>${st==='done'?'Open workout log':Object.keys(apex.lift[k]||{}).length?'Continue workout':'Start workout'}</button>`;
- else if(move)act=`<div class="ax-row"><label class="fl">Minutes<input type="number" inputmode="decimal" step="any" data-axc="${k}:min" value="${C?C.min:''}" placeholder="${p.t==='ic4'?'20':'20'}"${fut?' disabled':''}></label>${p.t==='ic4'?`<label class="fl">Distance (mi)<input type="number" inputmode="decimal" step="any" data-axc="${k}:dist" value="${C?C.dist:''}" placeholder="optional"${fut?' disabled':''}></label>`:''}</div><button class="btn p" data-axst="${k}:done"${fut?' disabled':''}>${st==='done'?'Logged ✓':p.t==='ic4'?'Log ride':'Log walk'}</button>`;
+ if(lift)act=`<div class="ax-row"><label class="fl">Calories burned<input type="number" inputmode="numeric" step="any" data-axc="${k}:cal" value="${C&&C.cal!==undefined?C.cal:''}" placeholder="e.g. 200"${fut?' disabled':''}></label></div><button class="btn p" data-axrun="${k}"${fut?' disabled':''}>${st==='done'?'Open workout log':Object.keys(apex.lift[k]||{}).length?'Continue workout':'Start workout'}</button>`;
+ else if(move)act=`<div class="ax-row"><label class="fl">Minutes<input type="number" inputmode="decimal" step="any" data-axc="${k}:min" value="${C?C.min:''}" placeholder="${p.t==='ic4'?'20':'20'}"${fut?' disabled':''}></label>${p.t==='ic4'?`<label class="fl">Distance (mi)<input type="number" inputmode="decimal" step="any" data-axc="${k}:dist" value="${C?C.dist:''}" placeholder="optional"${fut?' disabled':''}></label>`:''}<label class="fl">Calories burned<input type="number" inputmode="numeric" step="any" data-axc="${k}:cal" value="${C&&C.cal!==undefined?C.cal:''}" placeholder="${p.t==='ic4'?'from the bike':'e.g. 120'}"${fut?' disabled':''}></label></div><button class="btn p" data-axst="${k}:done"${fut?' disabled':''}>${st==='done'?'Logged ✓':p.t==='ic4'?'Log ride':'Log walk'}</button>`;
  if(!fut&&p.t!=='rest'&&p.t!=='fest'&&st!=='done'&&lift)act+=`<button class="btn" data-axst="${k}:done">Mark done</button>`;
  if(!fut&&p.t!=='rest'&&!st)act+=`<button class="btn" data-axst="${k}:skip">Skip</button>`;
  if(st)act+=`<button class="btn" data-axst="${k}:clear">Undo</button>`;
@@ -1369,7 +1379,7 @@ function axWeek(k){const p=axPlan(k);if(!p)return '';const m=add(k,-p.dw),t=toda
 function axTodayView(){const t=today(),p=axPlan(t),S=axStats(),W=axWeight(),FT=axTot(t),sk=axStreak();
  const wk=p?`<div class="card"><div class="oh"><span class="nm" style="flex:1">Week ${p.w}: ${esc(AXF[p.w-1])}</span><span class="st">${sk?sk+' in a row':''}</span></div>${axWeek(t)}</div>`:'';
  const ms=AXM.map(([d,n,s])=>{const left=dBetween(t,d);return `<div class="hb"><span><span class="nm" style="display:block">${n}</span><span class="st">${s}</span></span><span class="pc">${left>0?left+' days':left===0?'Today':'Passed'}</span></div>`;}).join('');
- return axDayCard(t,true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
+ return axDayCard(t,true)+axBurnCard(true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
  <button class="ax-t" data-axs="fuel"><small>Calories today</small><b>${FT.n?FT.cal.toLocaleString():'—'} kcal</b><span>${FT.pro} of 130 g protein · tap to log</span></button>
  <button class="ax-t" data-axs="fuel"><small>💧 Water</small><b>${axWat(t)} oz</b><span>of ${axWG()} oz goal</span></button>
  <button class="ax-t" data-axs="plan"><small>Sessions</small><b>${S.done} of ${S.due}</b><span>done so far${S.skip?' · '+S.skip+' skipped':''}</span></button></div>
@@ -1432,9 +1442,10 @@ function axAct(d){
  if(axFoodAct(d))return true;
  if(axStockAct(d))return true;
  if(axWaterAct(d))return true;
+ if(d.axbg){apex.bgoal=Math.max(500,Math.min(10000,axBG()+Number(d.axbg)));render();putApex();refocus(`[data-axbg="${d.axbg}"]:not(:disabled)`);return true;}
  return false;}
 document.addEventListener('input',e=>{const x=e.target,d=x.dataset||{};if(d.axl)axSet(d.axl,x.value);
- else if(d.axc){const [k,f]=d.axc.split(':');const C=apex.cardio[k]||{min:'',dist:'',note:''};C[f]=axNum(x.value,0,f==='min'?600:300);apex.cardio[k]=C;apSave();}
+ else if(d.axc){const [k,f]=d.axc.split(':');const C=apex.cardio[k]||{min:'',dist:'',note:''};C[f]=axNum(x.value,0,f==='min'?600:f==='cal'?3000:300);apex.cardio[k]=C;apSave();}
  else if(d.axb){const [k,f]=d.axb.split(':');const B=apex.body[k]||{w:'',waist:''};B[f]=f==='w'?axNum(x.value,50,700):axNum(x.value,10,100);if(B.w===''&&B.waist==='')delete apex.body[k];else apex.body[k]=B;apSave();}
  else if(d.axf){const [k,f]=d.axf.split(':');const F=apex.food[k]||{cal:'',pro:''};F[f]=axNum(x.value,0,f==='cal'?10000:1000);if(F.cal===''&&F.pro==='')delete apex.food[k];else apex.food[k]=F;apSave();}});
 function apexToday(){const t=today(),p=axPlan(t);if(!p&&t>=AXS)return '';const S=p?AXS_[p.t]:AXS_.A,dn=p&&axDone(t);
@@ -1555,7 +1566,7 @@ function axCStock(){const t=today(),inR=axRF(apCR),ks=[...new Set([...Object.key
  ${axRng('axcr',apCR,['1W','2W','1M','ALL'])}
  <div class="mk-st"><div><span>Days over</span><b style="color:var(--mkr)">${over}</b></div><div><span>On or under</span><b style="color:var(--mkg)">${T.length-over}</b></div><div><span>Avg protein</span><b>${ap} g</b></div></div>
  ${T.filter(x=>x.cal&&x.cal<1500).length>=2?'<p class="st" style="margin:0">A few days are under 1,500. Your plan says eat enough to fuel training.</p>':''}</div>`;}
-function axStocks(){return axWStock()+axCStock()+axWStockWater();}
+function axStocks(){return axBurnCard(false)+axWStock()+axCStock()+axWStockWater();}
 function axStockAct(d){
  if(d.axwr){apWR=['1W','1M','3M'].includes(d.axwr)?d.axwr:'ALL';render();refocus(`[data-axwr="${apWR}"]`);return true;}
  if(d.axcr){apCR=['1W','2W','ALL'].includes(d.axcr)?d.axcr:'1M';render();refocus(`[data-axcr="${apCR}"]`);return true;}
@@ -1585,6 +1596,26 @@ function axWaterAct(d){const t=today();
  if(d.axwg){apex.wgoal=Math.max(16,Math.min(200,axWG()+Number(d.axwg)));render();putApex();refocus(`[data-axwg="${d.axwg}"]:not(:disabled)`);return true;}
  if(d.axwa){apWa=['1W','2W','ALL'].includes(d.axwa)?d.axwa:'1M';render();refocus(`[data-axwa="${apWa}"]`);return true;}
  return false;}
+
+/* weekly calorie burn: every logged workout's calories count toward a weekly goal (3,500 by default) */
+const axBG=()=>Number(apex.bgoal)||3500,axBurn=k=>Number((apex.cardio[k]||{}).cal)||0;
+const axWkStart=k=>add(k,-((fromKey(k).getDay()+6)%7));
+function axBurnWk(m){const ks=[...Array(7)].map((_,i)=>add(m,i));return {m,ks,v:ks.map(axBurn),sum:ks.reduce((a,k)=>a+axBurn(k),0)};}
+function axBurnCard(mini){const t=today(),G=axBG(),W=axBurnWk(axWkStart(t)),pc=Math.min(100,Math.round(W.sum/G*100)),hit=W.sum>=G,left=Math.max(0,G-W.sum),dl=7-W.ks.indexOf(t),per=dl>0?Math.ceil(left/dl):left;
+ const gl=G/7,mx=Math.max(1,...W.v,gl)*1.18,f=n=>n.toLocaleString();
+ const bars=`<div class="axb-bars" aria-hidden="true">${W.v.map((v,i)=>`<div class="${W.ks[i]===t?'t':''}${W.ks[i]>t?' f':''}"><i style="height:${Math.max(v?6:2,v/mx*100)}%;background:${v>=gl?'var(--mkg)':v?'#f0a33c':'var(--line)'}"></i><small>${AXDOW[i].slice(0,1)}</small></div>`).join('')}<span class="axb-gl" style="bottom:calc(15px + (100% - 15px) * ${Math.min(1,gl/mx).toFixed(3)})"></span></div><p class="st axb-lg"><span class="axb-k" style="background:var(--mkg)"></span>at daily pace <span class="axb-k" style="background:#f0a33c"></span>under <span style="margin-left:auto">- - - ${f(Math.round(gl))}/day pace</span></p>`;
+ const head=`<div class="mk-top"><span>🔥 Weekly burn · ${shortD(W.m)} – ${shortD(add(W.m,6))}</span><span class="mk-live">● ${hit?'Goal hit':pc+'%'}</span></div>
+ <div><div class="mk-big">${f(W.sum)} <small>/ ${f(G)} kcal</small></div><div class="mk-chg">${hit?'▲ Weekly goal complete! +'+f(W.sum-G)+' extra':'▲ '+f(left)+' to go'} <span>· ${hit?'great week':dl+(dl===1?' day':' days')+' left, ~'+f(per)+' a day'}</span></div></div>
+ <div class="bar axb-p"><b style="width:${pc}%;background:var(--mkg)"></b></div>${bars}`;
+ if(mini)return `<button class="card mk axb axb-mini" data-axs="prog" aria-label="Weekly burn ${W.sum} of ${G} calories. Open Progress">${head}</button>`;
+ const past=[...Array(8)].map((_,i)=>axBurnWk(add(W.m,-7*(i+1)))).filter(x=>x.m>=AXS||x.sum),hw=past.filter(x=>x.sum>=G).length;
+ let run=0;for(const x of past){if(x.sum>=G)run++;else break;}
+ const hist=past.length?past.map(x=>`<div class="hb"><span><span class="nm" style="display:block">${shortD(x.m)} – ${shortD(add(x.m,6))}</span><span class="st">${x.v.filter(Boolean).length} workouts logged</span></span><span class="pc" style="color:${x.sum>=G?'var(--mkg)':'var(--mkr)'}">${x.sum>=G?'✓ ':''}${f(x.sum)}</span></div>`).join(''):'<p class="st" style="margin:6px 0 0">Past weeks show up here.</p>';
+ return `<div class="card mk axb">${head}
+ <div class="oh" style="margin-top:4px"><span class="st" style="flex:1">Weekly goal: <b style="color:var(--ink)">${f(G)} kcal</b>${run?` · ${run} ${run===1?'week':'weeks'} in a row`:''}</span><button class="ib" data-axbg="-250" aria-label="Lower weekly burn goal"${G<=500?' disabled':''}>−</button><button class="ib" data-axbg="250" aria-label="Raise weekly burn goal"${G>=10000?' disabled':''}>+</button></div>
+ <details class="ax-li"><summary><span style="flex:1">Past weeks</span><span class="st">${hw} of ${past.length} hit</span></summary>${hist}</details>
+ <p class="st" style="margin:0">Type the calories your bike, watch or app shows into each ride, walk or workout. 3,500 kcal is roughly 1 lb, but it is an estimate.</p></div>`;}
+document.addEventListener('change',e=>{const d=e.target&&e.target.dataset||{};if(d.axc&&/:cal$/.test(d.axc)){putApex();render();}});
 
 /* Stats as a stock market: XP is the price, green when you're ahead of the last period, red when behind */
 let mRange='1M',mHab=null;
