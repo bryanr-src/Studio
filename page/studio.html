@@ -529,6 +529,12 @@ input,select,textarea{background:#fff!important;border:1px solid var(--line)!imp
 .wst b{font-weight:800}.wst .u{color:#22c873}.wst .d{color:#ff5a4f}.wst .m{color:#9aa1a9}
 @keyframes wst{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.wst-in{animation:none}}
+.tdk{padding:16px!important;gap:10px}.tdk .mk-big small{font-size:18px;color:var(--mute);font-weight:700}
+.tdk-ch{display:block;width:calc(100% + 32px);height:110px;margin:4px -16px 0}
+.tdk-ax{display:flex;justify-content:space-between;font:600 11px/1 var(--ws-mono);color:var(--mute)}
+.tdk-r{display:flex;gap:4px}.tdk-r button{border:0;background:none;font:800 12px/1 var(--ws-mono);color:var(--mute);padding:7px 12px;border-radius:6px;cursor:pointer;min-height:32px}
+.tdk-r button[aria-pressed=true]{background:#0b0d10;color:#fff}
+.tdk .tdc{margin-top:0}
 </style>
 <section class="panel">
 <div class="tabs" role="tablist"><button role="tab" id="tOff" aria-selected="true">Rooms</button><button role="tab" id="tAv" aria-selected="false">Avatar</button><button role="tab" id="tMon" aria-selected="false">Month</button></div>
@@ -759,6 +765,7 @@ function mRow(h){const on=isDone(day,h.id),S=isDaily(h)?null:sched(h,day),s=S?0:
 function gmRow(g,x,sub,nx){const C=GC[g.c];return `<button class="mr${x.done?' on':''}${nx?' nx':''}" role="checkbox" aria-checked="${x.done}" data-gm="${g.id}:${x.id}"${ready?'':' disabled'}><span class="mc">${CHECK}</span><span class="mt">${esc(x.t)}${sub?`<small><i style="background:${C.c}"></i>${esc(g.n)}</small>`:''}</span><span class="mm">${x.done?'Done':'+25 XP'}</span></button>`;}
 function mBlock(k,title,icon,col,sub,pill,pc,rows,open){return `<details class="card mg" data-mg="${k}"${open?' open':''}><summary>${ico(icon,col)}<span class="mgt"><b>${title}</b>${sub?`<span class="st">${sub}</span>`:''}</span>${pill?`<span class="mgc${pc?' '+pc:''}">${pill}</span>`:''}<span class="chev" aria-hidden="true">›</span></summary><div class="mgl">${rows}</div></details>`;}
 function goalsSorted(){const d=g=>g.due||'9999-12-31';return goals.slice().sort((a,b)=>d(a)<d(b)?-1:d(a)>d(b)?1:a.at-b.at);}
+const TDR={'1W':7,'1M':30,'3M':90};let tdRng='1W';
 function wsTicker(S,X){const t=today(),f=n=>Number(n).toLocaleString();let L=[];try{L=axBodyList().filter(x=>x.w!=='');}catch(e){}
  const w=L.length?+L[L.length-1].w:null,dw=w!=null?Math.round((w-170)*10)/10:null,wa=(apex.water&&apex.water[t])||0,wg=apex.wgoal||64,T=axTot(t),y=doneN(add(t,-1)),n=doneN(t);
  const it=[`STREAK <b class="${S?'u':'m'}">${S?'▲ '+S+'d':'—'}</b>`,`DONE <b>${n}</b> <b class="${n>=y?'u':'d'}">${n>=y?'▲':'▼'} ${Math.abs(n-y)}</b>`,`XP <b>${f(X.total)}</b>`,
@@ -771,9 +778,17 @@ function todayView(){
  const wk=weekKeys(t),gw=Math.min(4,wk.filter(k=>k<=t&&good(k)).length);
  const head=perf?'Perfect day!':gd?'Good day reached':(g-n)+' more for a good day';
  const sub=perf?'+50 bonus XP earned':gd?'Finish all '+D.length+' for +25 more XP':'Hit '+g+' to earn +25 bonus XP';
- const hd=`<div class="card tdh"><div class="tdr"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke-width="8" style="stroke:var(--line)"/><circle cx="36" cy="36" r="30" fill="none" stroke-width="8" stroke-linecap="round" stroke="${perf?'#e0a21b':'var(--ok)'}" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${ro}" transform="rotate(-90 36 36)" style="transition:stroke-dashoffset .5s"/></svg><b>${pc}%</b></div>
- <div class="tdm"><span class="st">${isT?DAYF[dw]:esc(dayLabel(day))} · ${n} of ${D.length} done</span><span class="nm">${head}</span><span class="st">${sub}</span></div>
- <div class="tdc"><span>${S?S+'-day streak':'Start a streak'}</span><span>Chest ${gw}/4</span><span>${A.hi?(A.hi-X.total)+' XP to Lv '+(A.l+1):'Max level'}</span></div></div>`;
+ const tR=TDR[tdRng]?tdRng:'1W',NN=TDR[tR],ks=[...Array(NN)].map((_,i)=>add(day,i-NN+1)),vs=ks.map(k=>k>t?null:doneN(k)),yv=doneN(add(day,-1)),dl=n-yv,up=dl>=0;
+ const W=360,H=100,mx=Math.max(D.length,1,...vs.filter(v=>v!=null)),px=i=>NN>1?6+i/(NN-1)*(W-14):W-8,py=v=>H-6-v/mx*(H-16),P=vs.map((v,i)=>v==null?null:[px(i),py(v)]).filter(Boolean);
+ const ln=P.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' '),ar=P.length?ln+` L${P[P.length-1][0].toFixed(1)} ${H} L${P[0][0].toFixed(1)} ${H}Z`:'',gy=py(Math.min(g,mx)).toFixed(1),lp=P[P.length-1];
+ const hd=`<div class="card mk tdk${up?'':' dn'}"><div class="mk-top"><span>${isT?'Today':esc(dayLabel(day))} · ${DAYF[dw]}</span><span class="mk-live">● ${pc}% done</span></div>
+ <div><div class="mk-big">${n} <small>/ ${D.length} done</small></div><div class="mk-chg">${up?'▲':'▼'} ${Math.abs(dl)} vs yesterday <span>· ${head}</span></div></div>
+ <svg class="tdk-ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Habits done each day, last ${NN} days"><defs><linearGradient id="tdkg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--c)" stop-opacity=".28"/><stop offset="1" stop-color="var(--c)" stop-opacity="0"/></linearGradient></defs>
+ <line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 4" opacity=".45" vector-effect="non-scaling-stroke"/>
+ <path d="${ar}" fill="url(#tdkg)"/><path d="${ln}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${lp?`<circle cx="${lp[0].toFixed(1)}" cy="${lp[1].toFixed(1)}" r="4" fill="var(--c)"/>`:''}</svg>
+ <div class="tdk-ax"><span>${esc(dayLabel(ks[0]))}</span><span>- - goal ${g}</span><span>${isT?'Today':esc(dayLabel(day))}</span></div>
+ <div class="tdk-r" role="group" aria-label="Chart range">${Object.keys(TDR).map(r=>`<button data-tdrg="${r}" aria-pressed="${r===tR}">${r}</button>`).join('')}</div>
+ <div class="tdc"><span>${S?S+'-day streak':'Start a streak'}</span><span>Chest ${gw}/4</span><span>${A.hi?(A.hi-X.total)+' XP to Lv '+(A.l+1):'Max level'}</span></div><p class="st" style="margin:0">${sub}</p></div>`;
  const hr=new Date().getHours(),now=hr<DAYEND||hr>=17?'night':hr<12?'morning':'anytime';
  let B=[['morning','Morning','sun','#e0a21b',D.filter(h=>MORN.includes(h.id)),'am'],['anytime','Anytime','day','#3a8fd6',D.filter(h=>!MORN.includes(h.id)&&!NIGHT.includes(h.id)),''],['night','Night','moon','#4b5bd6',D.filter(h=>NIGHT.includes(h.id)),'pm']].filter(b=>b[4].length);
  if(isT){const i=B.findIndex(b=>b[0]===now);if(i>0)B=B.slice(i).concat(B.slice(0,i));}
@@ -2250,6 +2265,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.gq)grAct(d.gq);
  else if(d.gr)grOpen(d.gr==='pm'?'pm':'am');
  else if(d.skc)skAct(d.skc);
+ else if(d.tdrg){tdRng=TDR[d.tdrg]?d.tdrg:'1W';render();refocus(`[data-tdrg="${tdRng}"]`);}
  else if(d.fade==='start'){if(!ready)return;fade={start:today(),wk:{}};fdW=0;phIdx={arm:[],face:[]};phProbed=true;render();putFade();toast('Week 1 started. Take your first photos.');}
  else if(d.fade==='save')saveCheck();
  else if(d.fade==='reset'){if(!fReset){fReset=true;render();return;}fReset=false;const W=Math.max(fWeek(),60);for(let w=1;w<=W;w++)['arm','face'].forEach(k=>{const key='fade-'+k+'-'+w;if(phURL[key]&&phURL[key].startsWith('blob:'))URL.revokeObjectURL(phURL[key]);delete phURL[key];kv('del',key);});fade={start:null,wk:{}};fdW=0;phIdx={arm:[],face:[]};phProbed=false;render();putFade();}
