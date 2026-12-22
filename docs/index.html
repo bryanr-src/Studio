@@ -398,6 +398,12 @@ body[data-tab=today]{background:var(--bg)}
 .mm{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
 .mr.due .mm{color:var(--gold)}.mr.due .mc{border-color:var(--gold)}
 .mr:disabled{opacity:.5;cursor:default}
+.skc{margin-top:10px;padding:12px;border-radius:16px;background:var(--bg);box-shadow:var(--in,inset 0 1px 3px rgba(0,0,0,.25))}
+.skc-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.skc-h span{color:var(--mut,#8a8f98);font-weight:700;font-size:13px}.skc.all .skc-h span{color:var(--ok)}
+.skc-bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 4px;overflow:hidden}.skc-bar i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .3s}
+.skc-r{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.skc-r:last-child{border-bottom:0}
+.skc-b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:2px solid var(--line)}.skc-r.on .skc-b{background:var(--ok);border-color:var(--ok);color:#fff}.skc-b svg{width:15px;height:15px}
+.skc-n{flex:1;min-width:0;font-weight:700;font-size:14px}.skc-r.on .skc-n{opacity:.55;text-decoration:line-through}.skc-k{flex:none;font-size:12px;color:var(--mut,#8a8f98)}
 .mg-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:0 12px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--up);color:var(--acc);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .mg-go:active{box-shadow:var(--in)}
 .mg-e{margin:2px 6px 6px}
@@ -4372,7 +4378,7 @@ function todayView(){
  const left=b=>b[4].filter(h=>!isDone(day,h.id)).length,todo=B.filter(left),done=B.filter(b=>!left(b));
  const op=(k,def)=>k in tdOpen?tdOpen[k]:def;
  const tBlock=(b,i)=>{const [k,title,ic,col,L,m]=b,a=L.length-left(b),all=a===L.length,steps=m&&isT&&!isDone(day,m)?planFor(m,dw).length:0;
-  const rows=L.slice().sort((x,y)=>isDone(day,x.id)-isDone(day,y.id)).map(mRow).join('')+(steps?`<button class="mg-go" data-gr="${m}">Guided ${m==='am'?'morning':'night'} skin care · ${steps} steps ›</button>`:'');
+  const rows=L.slice().sort((x,y)=>isDone(day,x.id)-isDone(day,y.id)).map(mRow).join('')+(steps?`<button class="mg-go" data-gr="${m}">Guided ${m==='am'?'morning':'night'} skin care · ${steps} steps ›</button>`:'')+(m&&isT?skList(m,planFor(m,dw)):'');
   return mBlock(k,title,ic,all?'var(--ok)':col,all?'All done':left(b)+' left',all?'Done':a+'/'+L.length,all?'ok':'',rows,op(k,!all&&(!isT||i===0)));};
  const ag=goalsSorted().filter(x=>!gDone(x)),nx=ag.map(x=>[x,x.m.find(y=>!y.done)]).filter(p=>p[1]);
  const gRows=nx.length?nx.slice(0,5).map(([x,y])=>gmRow(x,y,true)).join('')+`<button class="mg-go" data-st="goals">Open Goals city ›</button>`:`<p class="st mg-e">No goals yet. Add one and break it into small missions.</p><button class="mg-go" data-tabgo="goals">Add a goal ›</button>`;
@@ -4492,6 +4498,21 @@ function sRow(x){const on=isDone(day,x.id),S=sched(x,day),pl=on?'Done':S.st==='d
 function hRow(x){if(!isDaily(x))return sRow(x);const on=isDone(day,x.id),s=streak(x.id,day),t=today(),wk=weekKeys(day);
  return `<button class="row${on?' on':''}" role="checkbox" aria-checked="${on}" data-h="${esc(x.id)}"${ready?'':' disabled'}><span class="ck">${CHECK}</span><span><span class="nm" style="display:block">${esc(x.name)}</span><span class="st">${s?s+'-day streak':'Ready when you are'} · +10 XP</span></span><span class="wk" aria-hidden="true">${wk.map(k=>`<span class="${isDone(k,x.id)?'y':''}${k>t?' f':''}${k===day?' t':''}"></span>`).join('')}</span></button>`;}
 
+/* skin care checklist on Today: tick each step; all ticked checks off the routine */
+function skGet(){let o=null;try{o=JSON.parse(localStorage.getItem('bryan-skin-ck')||'null');}catch(e){}if(!o||o.d!==today())o={d:today(),am:[],pm:[]};return o;}
+function skPut(o){try{localStorage.setItem('bryan-skin-ck',JSON.stringify(o));}catch(e){}}
+function skList(m,L){if(!L.length)return '';const done=isDone(day,m),S=new Set(skGet()[m]),on=r=>done||S.has(r.id),n=L.filter(on).length,all=n===L.length;
+ return `<div class="skc${all?' all':''}" role="group" aria-label="${m==='am'?'Morning':'Night'} skin care checklist"><div class="skc-h"><b>Checklist</b><span>${all?'All checked ✓':n+' of '+L.length+' checked'}</span></div>
+ <div class="skc-bar" aria-hidden="true"><i style="width:${Math.round(n/L.length*100)}%"></i></div>
+ ${L.map(r=>`<button class="skc-r${on(r)?' on':''}" data-skc="${m}:${r.id}" aria-pressed="${on(r)}"><span class="skc-b">${on(r)?CHECK:''}</span><span class="skc-n">${esc(r.n)}</span><span class="skc-k">${KL[r.k]}</span></button>`).join('')}</div>`;}
+function skAct(v){const [m,id]=v.split(':');if(m!=='am'&&m!=='pm')return;const k=today();if(day!==k)day=k;const L=planFor(m,todayDow());if(!L.some(r=>r.id===id))return;
+ const o=skGet(),S=new Set(o[m]);
+ if(isDone(k,m)){L.forEach(r=>S.add(r.id));S.delete(id);log[k]=(log[k]||[]).filter(x=>x!==m);o[m]=[...S];skPut(o);putDay(k);render();refocus(`[data-skc="${v}"]`);return;}
+ S.has(id)?S.delete(id):S.add(id);o[m]=[...S];skPut(o);
+ if(L.every(r=>S.has(r.id))){const ids=[m].concat(L.some(r=>r.k==='arms')?[m==='am'?'armsam':'armspm']:[]),b=xp(),st=new Set(log[k]||[]);let n=0;
+  ids.forEach(h=>{if(habits.some(x=>x.id===h)&&!st.has(h)){st.add(h);n++;}});log[k]=[...st];const a=xp();
+  if(n){putDay(k);S3.cheer('bath');toast(`${m==='am'?'Morning':'Night'} skin care all checked! +${a.total-b.total} XP`);}}
+ render();refocus(`[data-skc="${v}"]`);}
 /* guided skin care: one active per night */
 const KINDS=[['cleanse','Cleanse'],['prep','Prep'],['active','Active'],['treat','Treatment'],['moist','Moisturize'],['spf','Sunscreen'],['arms','Arms'],['other','Other']];
 const KL=Object.fromEntries(KINDS),KART={cleanse:['pump','#3a8fd6'],prep:['jar','#13a58f'],active:['tube','#7a5af8'],treat:['drop','#d4589b'],moist:['jar','#13a58f'],spf:['tube','#e0a21b'],arms:['bottle','#e07a5f'],other:['jar','#6b7280']};
@@ -4906,7 +4927,7 @@ function axBodyList(){return Object.keys(apex.body).sort().map(k=>({k,...apex.bo
 function axWeight(){const L=axBodyList().filter(x=>x.w!=='');return L.length?L[L.length-1]:null;}
 function stSubApex(){const t=today(),p=axPlan(t);if(t<AXS)return 'Starts '+shortD(AXS)+' · 16-week plan';if(!p)return 'Plan complete · maintenance mode';const S=AXS_[p.t];return `Week ${p.w} · Today: ${S.n}${axDone(t)?' ✓':''}`;}
 
-function apexView(){const segs=[['today','Today'],['plan','Plan'],['lib','Workouts'],['prog','Progress'],['fuel','Fuel']];
+function apexView(){const segs=[['today','Today'],['fuel','Calories'],['lib','Workouts'],['prog','Progress'],['plan','Plan']];
  const head=`<div class="card ax-top"><div class="oh"><span class="sw" style="background:${AXC}">${DUMB}</span><div style="flex:1;min-width:0"><p class="kick" style="margin:0">Project 160 · Dec 21 → Apr 11</p><h2 style="margin:0">Project APEX</h2></div></div>
  <div class="seg ax-seg" role="group" aria-label="APEX section">${segs.map(([k,n])=>`<button data-axs="${k}" aria-pressed="${apSeg===k&&!apRun}">${n}</button>`).join('')}</div></div>`;
  if(apRun)return head+axRunView(apRun);
@@ -4929,7 +4950,7 @@ function axTodayView(){const t=today(),p=axPlan(t),S=axStats(),W=axWeight(),FT=a
  const wk=p?`<div class="card"><div class="oh"><span class="nm" style="flex:1">Week ${p.w}: ${esc(AXF[p.w-1])}</span><span class="st">${sk?sk+' in a row':''}</span></div>${axWeek(t)}</div>`:'';
  const ms=AXM.map(([d,n,s])=>{const left=dBetween(t,d);return `<div class="hb"><span><span class="nm" style="display:block">${n}</span><span class="st">${s}</span></span><span class="pc">${left>0?left+' days':left===0?'Today':'Passed'}</span></div>`;}).join('');
  return axDayCard(t,true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
- <button class="ax-t" data-axs="fuel"><small>Fuel today</small><b>${FT.n?FT.cal.toLocaleString():'—'} kcal</b><span>${FT.pro} of 130 g protein · tap to log</span></button>
+ <button class="ax-t" data-axs="fuel"><small>Calories today</small><b>${FT.n?FT.cal.toLocaleString():'—'} kcal</b><span>${FT.pro} of 130 g protein · tap to log</span></button>
  <button class="ax-t" data-axs="fuel"><small>💧 Water</small><b>${axWat(t)} oz</b><span>of ${axWG()} oz goal</span></button>
  <button class="ax-t" data-axs="plan"><small>Sessions</small><b>${S.done} of ${S.due}</b><span>done so far${S.skip?' · '+S.skip+' skipped':''}</span></button></div>
  <div class="card"><h3 style="margin:0 0 4px">Milestones</h3>${ms}<p class="st" style="margin:10px 0 0">Health first: reassess at 160 lb rather than chasing 155. Shorten or skip training if you feel unwell.</p></div>`;}
@@ -4985,7 +5006,7 @@ function axAct(d){
  if(d.axrs){apRest=0;axTick();return true;}
  if(d.axbs){render();putApex();toast('Weigh-in saved');return true;}
  if(d.axbd){delete apex.body[d.axbd];render();putApex();return true;}
- if(d.axfs){render();putApex();toast('Fuel saved');return true;}
+ if(d.axfs){render();putApex();toast('Calories saved');return true;}
  if(d.axfa){const [f,n]=d.axfa.split(':'),t=today(),F=apex.food[t]||{cal:'',pro:''};F[f]=axNum((Number(F[f])||0)+Number(n),0,f==='cal'?10000:1000);apex.food[t]=F;render();putApex();return true;}
  if(d.apgo){goStation('apex');return true;}
  if(axFoodAct(d))return true;
@@ -5049,7 +5070,7 @@ function axFuelView(){const t=today(),T=axTot(t),M=apMeal,L=apex.meals[t]||[],ks
  const bar=(n,v,lab,g,u,c)=>`<div class="ax-bar"><span class="st"><b style="color:var(--ink)">${n}</b> ${v.toLocaleString()}${u} of ${lab}${u}</span><span class="bar"><b style="width:${Math.min(100,v/g*100)}%;background:${c}"></b></span></div>`;
  const hist=Object.keys(apex.meals).concat(Object.keys(apex.food)).filter((k,i,a)=>a.indexOf(k)===i&&k<t).sort().reverse().slice(0,30);
  setTimeout(axFillPh,0);
- return `<div class="card"><div class="oh"><h3 style="margin:0;flex:1">Today's fuel</h3><span class="st">${L.length} ${L.length===1?'entry':'entries'}</span></div>
+ return `<div class="card"><div class="oh"><h3 style="margin:0;flex:1">Today's calories</h3><span class="st">${L.length} ${L.length===1?'entry':'entries'}</span></div>
  ${bar('Calories',T.cal,'1,900–2,000',AXT.cal,'','#e0a21b')}${bar('Protein',T.pro,'130',AXT.pro,' g',AXC)}${bar('Carbs',T.carb,'~212',AXT.carb,' g','#3a8fd6')}${bar('Fat',T.fat,'~65',AXT.fat,' g','#7a5af8')}</div>
  ${axWaterCard()}
  <div class="card ax-add"><h3 style="margin:0 0 4px">Add food</h3><p class="st" style="margin:0">Snap a photo, paste what your AI told you, or type the numbers.</p>
@@ -5099,7 +5120,7 @@ function axWStock(){const all=axBodyList().filter(x=>x.w!==''),last=all[all.leng
  ${axRng('axwr',apWR,['1W','1M','3M','ALL'])}
  <div class="mk-st"><div><span>Start</span><b>${all[0].w}</b></div><div><span>Lowest</span><b>${lw}</b></div><div><span>To 160</span><b>${to>0?to+' lb':'Reached'}</b></div></div></div>`;}
 function axCStock(){const t=today(),inR=axRF(apCR),ks=[...new Set([...Object.keys(apex.meals),...Object.keys(apex.food)])].filter(k=>k<=t&&inR(k)&&axTot(k).n).sort();
- if(!ks.length)return `<div class="card mk ax-mk"><div class="mk-top"><span>Daily calories</span><span class="mk-live">● Target 1,900–2,000</span></div><div><div class="mk-big">— kcal</div><div class="mk-chg"><span>Log food in Fuel and each day becomes a bar here: green on or under target, red over.</span></div></div><button class="mk-go" data-axgo="fuel">Log food</button>${axRng('axcr',apCR,['1W','2W','1M','ALL'])}</div>`;
+ if(!ks.length)return `<div class="card mk ax-mk"><div class="mk-top"><span>Daily calories</span><span class="mk-live">● Target 1,900–2,000</span></div><div><div class="mk-big">— kcal</div><div class="mk-chg"><span>Log food in Calories and each day becomes a bar here: green on or under target, red over.</span></div></div><button class="mk-go" data-axgo="fuel">Log food</button>${axRng('axcr',apCR,['1W','2W','1M','ALL'])}</div>`;
  const T=ks.map(k=>({k,...axTot(k)})),avg=Math.round(T.reduce((a,x)=>a+x.cal,0)/T.length),ap=Math.round(T.reduce((a,x)=>a+x.pro,0)/T.length),over=T.filter(x=>x.cal>2000).length,diff=avg-1950,up=diff>50;
  const W=340,H=170,mx=Math.max(2600,...T.map(x=>x.cal))*1.05,Y=v=>H-6-v/mx*(H-16),bw=(W-8)/Math.max(T.length,7),gap=Math.min(4,bw*.25);
  return `<div class="card mk ax-mk${up?' dn':''}"><div class="mk-top"><span>Daily calories · avg</span><span class="mk-live">● ${over} of ${T.length} days over</span></div>
@@ -5127,7 +5148,7 @@ function axWaterCard(){const t=today(),w=axWat(t),g=axWG(),n=Math.max(1,Math.rou
  <div class="btns"><button class="btn p" data-axw="8">+8 oz cup</button><button class="btn" data-axw="16">+16 oz</button><button class="btn" data-axw="24">+24 oz bottle</button>${w?'<button class="btn" data-axw="-8">−8</button>':''}</div>
  <div class="oh" style="margin-top:12px"><span class="st" style="flex:1">Daily goal: <b style="color:var(--ink)">${g} oz</b> (${Math.round(g/8)} cups)</span><button class="ib" data-axwg="-8" aria-label="Lower water goal"${g<=16?' disabled':''}>−</button><button class="ib" data-axwg="8" aria-label="Raise water goal"${g>=200?' disabled':''}>+</button></div></div>`;}
 function axWStockWater(){const t=today(),inR=axRF(apWa),g=axWG(),ks=Object.keys(apex.water).filter(k=>k<=t&&inR(k)&&axWat(k)>0).sort();
- if(!ks.length)return `<div class="card mk ax-mk ax-mkw"><div class="mk-top"><span>Water · oz a day</span><span class="mk-live">● Goal ${g} oz</span></div><div><div class="mk-big">— oz</div><div class="mk-chg"><span>Tap +8 oz in Fuel each time you drink. Days you hit your goal show as bright bars.</span></div></div><button class="mk-go" data-axgo="fuel">Log water</button></div>`;
+ if(!ks.length)return `<div class="card mk ax-mk ax-mkw"><div class="mk-top"><span>Water · oz a day</span><span class="mk-live">● Goal ${g} oz</span></div><div><div class="mk-big">— oz</div><div class="mk-chg"><span>Tap +8 oz in Calories each time you drink. Days you hit your goal show as bright bars.</span></div></div><button class="mk-go" data-axgo="fuel">Log water</button></div>`;
  const T=ks.map(k=>({k,w:axWat(k)})),avg=Math.round(T.reduce((a,x)=>a+x.w,0)/T.length),hit=T.filter(x=>x.w>=g).length,W=340,H=150,mx=Math.max(g*1.3,...T.map(x=>x.w))*1.05,Y=v=>H-6-v/mx*(H-16),bw=(W-8)/Math.max(T.length,7),gap=Math.min(4,bw*.25);
  return `<div class="card mk ax-mk ax-mkw"><div class="mk-top"><span>Water · avg a day</span><span class="mk-live">● ${hit} of ${T.length} days at goal</span></div>
  <div><div class="mk-big">${avg} oz</div><div class="mk-chg">${avg>=g?'▲ At goal':'▼ '+(g-avg)+' oz under goal'} <span>· goal ${g} oz</span></div></div>
@@ -5826,6 +5847,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(rAct(d)){}
  else if(d.gq)grAct(d.gq);
  else if(d.gr)grOpen(d.gr==='pm'?'pm':'am');
+ else if(d.skc)skAct(d.skc);
  else if(d.fade==='start'){if(!ready)return;fade={start:today(),wk:{}};fdW=0;phIdx={arm:[],face:[]};phProbed=true;render();putFade();toast('Week 1 started. Take your first photos.');}
  else if(d.fade==='save')saveCheck();
  else if(d.fade==='reset'){if(!fReset){fReset=true;render();return;}fReset=false;const W=Math.max(fWeek(),60);for(let w=1;w<=W;w++)['arm','face'].forEach(k=>{const key='fade-'+k+'-'+w;if(phURL[key]&&phURL[key].startsWith('blob:'))URL.revokeObjectURL(phURL[key]);delete phURL[key];kv('del',key);});fade={start:null,wk:{}};fdW=0;phIdx={arm:[],face:[]};phProbed=false;render();putFade();}
