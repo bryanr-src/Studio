@@ -505,6 +505,11 @@ body[data-tab=apex] .wrap{grid-template-columns:minmax(0,1fr);max-width:720px}
 .axb-bars small{font:700 11px/1 var(--ws-mono,monospace);color:var(--mute)}.axb-bars .t small{color:var(--ink)}.axb-bars .f i{opacity:.5}
 .axb-gl{position:absolute;left:0;right:0;border-top:1px dashed var(--ink);opacity:.4}
 .axb-lg{display:flex;align-items:center;gap:6px;margin:-2px 0 0;font-size:12px}.axb-k{display:inline-block;width:10px;height:10px;border-radius:2px}
+.axb-st{display:flex;flex-direction:column-reverse;justify-content:flex-start;width:100%;max-width:30px;height:100%;align-self:end}
+.axb-st i{display:block;width:100%;flex:none}.axb-st i:last-child{border-radius:4px 4px 0 0}
+.axb-bars small.sur{color:var(--mkr)!important}
+.axb-p{display:flex}.axb-p b{display:block;height:100%}
+.axb-lg b{color:var(--ink)}
 /* ===== Wall Street studio look: white, flat, black ticker, green/red numbers ===== */
 :root,:root[data-theme]{color-scheme:light!important}
 :root{--bg:#ffffff;--card:#ffffff;--ink:#0b0d10;--mute:#6b7280;--line:#e6e8eb;--ok:#0f9d58;--okbg:#e3f7ec;--gold:#b26a00;--acc:#0b0d10;
@@ -4981,6 +4986,7 @@ function cleanApex(v){const o={st:{},lift:{},cardio:{},body:{},food:{},meals:{},
  for(const k in ob(v.water)){const n=axNum(v.water[k],0,400);if(K.test(k)&&n)o.water[k]=Math.round(n);}
  {const g=axNum(v.wgoal,16,200);if(g!=='')o.wgoal=Math.round(g);}
  {const g=axNum(v.bgoal,500,10000);if(g!=='')o.bgoal=Math.round(g);}
+ {const g=axNum(v.maint,1200,5000);if(g!=='')o.maint=Math.round(g);}
  return o;}
 async function putApex(){note('Saving…');note(await put('config/apex',{...apex,at:Date.now()})?(mode==='cloud'?'Saved to your Claude account':'Saved on this device only.'):'That did not save. Check your connection and try again.');}
 function apSave(){clearTimeout(apSaveT);apSaveT=setTimeout(putApex,700);}
@@ -5081,6 +5087,7 @@ function axAct(d){
  if(axFoodAct(d))return true;
  if(axStockAct(d))return true;
  if(axWaterAct(d))return true;
+ if(d.axmt2){apex.maint=Math.max(1200,Math.min(5000,axMT()+Number(d.axmt2)));render();putApex();refocus(`[data-axmt2="${d.axmt2}"]:not(:disabled)`);return true;}
  if(d.axbg){apex.bgoal=Math.max(500,Math.min(10000,axBG()+Number(d.axbg)));render();putApex();refocus(`[data-axbg="${d.axbg}"]:not(:disabled)`);return true;}
  return false;}
 document.addEventListener('input',e=>{const x=e.target,d=x.dataset||{};if(d.axl)axSet(d.axl,x.value);
@@ -5236,24 +5243,28 @@ function axWaterAct(d){const t=today();
  if(d.axwa){apWa=['1W','2W','ALL'].includes(d.axwa)?d.axwa:'1M';render();refocus(`[data-axwa="${apWa}"]`);return true;}
  return false;}
 
-/* weekly calorie burn: every logged workout's calories count toward a weekly goal (3,500 by default) */
-const axBG=()=>Number(apex.bgoal)||3500,axBurn=k=>Number((apex.cardio[k]||{}).cal)||0;
+/* weekly burn: workout calories (green) plus food deficit (blue) count toward a weekly goal (3,500 by default) */
+const axBG=()=>Number(apex.bgoal)||3500,axMT=()=>Number(apex.maint)||2300,axBurn=k=>Number((apex.cardio[k]||{}).cal)||0;
+const axDef=k=>{if(k>=today())return null;const T=axTot(k);return T.n?axMT()-T.cal:null;};
 const axWkStart=k=>add(k,-((fromKey(k).getDay()+6)%7));
-function axBurnWk(m){const ks=[...Array(7)].map((_,i)=>add(m,i));return {m,ks,v:ks.map(axBurn),sum:ks.reduce((a,k)=>a+axBurn(k),0)};}
-function axBurnCard(mini){const t=today(),G=axBG(),W=axBurnWk(axWkStart(t)),pc=Math.min(100,Math.round(W.sum/G*100)),hit=W.sum>=G,left=Math.max(0,G-W.sum),dl=7-W.ks.indexOf(t),per=dl>0?Math.ceil(left/dl):left;
- const gl=G/7,mx=Math.max(1,...W.v,gl)*1.18,f=n=>n.toLocaleString();
- const bars=`<div class="axb-bars" aria-hidden="true">${W.v.map((v,i)=>`<div class="${W.ks[i]===t?'t':''}${W.ks[i]>t?' f':''}"><i style="height:${Math.max(v?6:2,v/mx*100)}%;background:${v>=gl?'var(--mkg)':v?'#f0a33c':'var(--line)'}"></i><small>${AXDOW[i].slice(0,1)}</small></div>`).join('')}<span class="axb-gl" style="bottom:calc(15px + (100% - 15px) * ${Math.min(1,gl/mx).toFixed(3)})"></span></div><p class="st axb-lg"><span class="axb-k" style="background:var(--mkg)"></span>at daily pace <span class="axb-k" style="background:#f0a33c"></span>under <span style="margin-left:auto">- - - ${f(Math.round(gl))}/day pace</span></p>`;
- const head=`<div class="mk-top"><span>🔥 Weekly burn · ${shortD(W.m)} – ${shortD(add(W.m,6))}</span><span class="mk-live">● ${hit?'Goal hit':pc+'%'}</span></div>
+function axBurnWk(m){const ks=[...Array(7)].map((_,i)=>add(m,i)),v=ks.map(axBurn),dv=ks.map(axDef),bs=v.reduce((a,x)=>a+x,0),ds=dv.reduce((a,x)=>a+(x||0),0);return {m,ks,v,dv,bs,ds,sum:bs+ds};}
+function axBurnCard(mini){const t=today(),G=axBG(),W=axBurnWk(axWkStart(t)),tot=Math.max(0,W.sum),pc=Math.min(100,Math.round(tot/G*100)),hit=W.sum>=G,left=Math.max(0,G-W.sum),dl=7-W.ks.indexOf(t),per=dl>0?Math.ceil(left/dl):left;
+ const gl=G/7,dd=W.ks.map((k,i)=>W.v[i]+Math.max(0,W.dv[i]||0)),mx=Math.max(1,...dd,gl)*1.18,f=n=>Math.round(n).toLocaleString(),BC='var(--mkg)',DC='#3a7bd5';
+ const bw=Math.min(100,Math.max(0,W.bs)/G*100),dw=Math.min(100-bw,Math.max(0,W.ds)/G*100);
+ const bars=`<div class="axb-bars" aria-hidden="true">${W.ks.map((k,i)=>{const b=W.v[i],d=Math.max(0,W.dv[i]||0),sur=W.dv[i]!=null&&W.dv[i]<0;return `<div class="${k===t?'t':''}${k>t?' f':''}"><span class="axb-st">${d?`<i style="height:${d/mx*100}%;background:${DC}"></i>`:''}${b?`<i style="height:${b/mx*100}%;background:${BC}"></i>`:''}${!b&&!d?'<i style="height:2%;background:var(--line)"></i>':''}</span><small${sur?' class="sur" title="Ate over maintenance"':''}>${AXDOW[i].slice(0,1)}</small></div>`;}).join('')}<span class="axb-gl" style="bottom:calc(15px + (100% - 15px) * ${Math.min(1,gl/mx).toFixed(3)})"></span></div>`;
+ const lg=`<p class="st axb-lg"><span class="axb-k" style="background:${BC}"></span>🔥 Burned <b>${f(W.bs)}</b><span class="axb-k" style="background:${DC};margin-left:8px"></span>🍽 Deficit <b style="color:${W.ds<0?'var(--mkr)':'inherit'}">${W.ds<0?'−'+f(-W.ds):f(W.ds)}</b><span style="margin-left:auto">- - - ${f(gl)}/day</span></p>`;
+ const head=`<div class="mk-top"><span>Weekly burn + deficit · ${shortD(W.m)} – ${shortD(add(W.m,6))}</span><span class="mk-live">● ${hit?'Goal hit':pc+'%'}</span></div>
  <div><div class="mk-big">${f(W.sum)} <small>/ ${f(G)} kcal</small></div><div class="mk-chg">${hit?'▲ Weekly goal complete! +'+f(W.sum-G)+' extra':'▲ '+f(left)+' to go'} <span>· ${hit?'great week':dl+(dl===1?' day':' days')+' left, ~'+f(per)+' a day'}</span></div></div>
- <div class="bar axb-p"><b style="width:${pc}%;background:var(--mkg)"></b></div>${bars}`;
- if(mini)return `<button class="card mk axb axb-mini" data-axs="prog" aria-label="Weekly burn ${W.sum} of ${G} calories. Open Progress">${head}</button>`;
- const past=[...Array(8)].map((_,i)=>axBurnWk(add(W.m,-7*(i+1)))).filter(x=>x.m>=AXS||x.sum),hw=past.filter(x=>x.sum>=G).length;
+ <div class="bar axb-p"><b style="width:${bw}%;background:${BC};border-radius:4px 0 0 4px"></b><b style="width:${dw}%;background:${DC};border-radius:0 4px 4px 0"></b></div>${lg}${bars}`;
+ if(mini)return `<button class="card mk axb axb-mini" data-axs="prog" aria-label="Weekly burn plus deficit ${W.sum} of ${G} calories. Open Progress">${head}</button>`;
+ const past=[...Array(8)].map((_,i)=>axBurnWk(add(W.m,-7*(i+1)))).filter(x=>x.m>=AXS||x.bs||x.ds),hw=past.filter(x=>x.sum>=G).length;
  let run=0;for(const x of past){if(x.sum>=G)run++;else break;}
- const hist=past.length?past.map(x=>`<div class="hb"><span><span class="nm" style="display:block">${shortD(x.m)} – ${shortD(add(x.m,6))}</span><span class="st">${x.v.filter(Boolean).length} workouts logged</span></span><span class="pc" style="color:${x.sum>=G?'var(--mkg)':'var(--mkr)'}">${x.sum>=G?'✓ ':''}${f(x.sum)}</span></div>`).join(''):'<p class="st" style="margin:6px 0 0">Past weeks show up here.</p>';
+ const hist=past.length?past.map(x=>`<div class="hb"><span><span class="nm" style="display:block">${shortD(x.m)} – ${shortD(add(x.m,6))}</span><span class="st"><span style="color:${BC}">🔥 ${f(x.bs)}</span> + <span style="color:${DC}">🍽 ${f(x.ds)}</span></span></span><span class="pc" style="color:${x.sum>=G?'var(--mkg)':'var(--mkr)'}">${x.sum>=G?'✓ ':''}${f(x.sum)}</span></div>`).join(''):'<p class="st" style="margin:6px 0 0">Past weeks show up here.</p>';
  return `<div class="card mk axb">${head}
- <div class="oh" style="margin-top:4px"><span class="st" style="flex:1">Weekly goal: <b style="color:var(--ink)">${f(G)} kcal</b>${run?` · ${run} ${run===1?'week':'weeks'} in a row`:''}</span><button class="ib" data-axbg="-250" aria-label="Lower weekly burn goal"${G<=500?' disabled':''}>−</button><button class="ib" data-axbg="250" aria-label="Raise weekly burn goal"${G>=10000?' disabled':''}>+</button></div>
+ <div class="oh" style="margin-top:4px"><span class="st" style="flex:1">Weekly goal: <b style="color:var(--ink)">${f(G)} kcal</b>${run?` · ${run} ${run===1?'week':'weeks'} in a row`:''}</span><button class="ib" data-axbg="-250" aria-label="Lower weekly goal"${G<=500?' disabled':''}>−</button><button class="ib" data-axbg="250" aria-label="Raise weekly goal"${G>=10000?' disabled':''}>+</button></div>
+ <div class="oh"><span class="st" style="flex:1">Everyday burn (maintenance): <b style="color:var(--ink)">${f(axMT())} kcal</b></span><button class="ib" data-axmt2="-50" aria-label="Lower maintenance calories"${axMT()<=1200?' disabled':''}>−</button><button class="ib" data-axmt2="50" aria-label="Raise maintenance calories"${axMT()>=5000?' disabled':''}>+</button></div>
  <details class="ax-li"><summary><span style="flex:1">Past weeks</span><span class="st">${hw} of ${past.length} hit</span></summary>${hist}</details>
- <p class="st" style="margin:0">Type the calories your bike, watch or app shows into each ride, walk or workout. 3,500 kcal is roughly 1 lb, but it is an estimate.</p></div>`;}
+ <p class="st" style="margin:0"><b style="color:${BC}">Green</b> is what your workouts burned. <b style="color:${DC}">Blue</b> is your food deficit: everyday burn minus what you logged eating. A day's deficit counts once the day is over, and only on days you log food. A day you eat over maintenance <span style="color:var(--mkr)">(red letter)</span> takes away from the total. Set everyday burn to what you burn without workouts so they aren't counted twice. All of these are estimates; 3,500 kcal is roughly 1 lb.</p></div>`;}
 document.addEventListener('change',e=>{const d=e.target&&e.target.dataset||{};if(d.axc&&/:cal$/.test(d.axc)){putApex();render();}});
 
 /* Stats as a stock market: XP is the price, green when you're ahead of the last period, red when behind */
