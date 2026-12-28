@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bryan&#39;s studio</title>
-<meta name="claude:search" content="A personal habit tracker that opens on a Today screen of missions (a small progress ring, then Morning, Anytime and Night cards that fold away when done, goal missions and every-so-often items) with bottom tabs for Today, Goals, World, Stats and You. The Goals tab shows your daily habits sorted into sections (skin care, teeth, body and grooming, hair, fitness, food, room and laundry, restock and appointments) with streaks and this week's dots; you can move habits between sections and add new ones. Built as a small 3D studio with a level-up system, part of a space map of stations: the habit studio, a Goals city where every goal is a building whose floors light up as you finish its steps, a link to the Wall Street money app, and stations still to come (garage makeover, car care, workout, learning tower, meal prep). The whole studio floats in outer space among stars, planets and nebula glow. A lobby of glass rooms leads into a gym, bathroom, hair room, kitchen, bedroom and an errands garage with a car, each a 3D scene with your chibi avatar; checking off habits earns XP that unlocks room upgrades, avatar gear and costume skins you try on in a closet. Rewards are forgiving: a daily goal instead of all-or-nothing, streaks that survive one missed day a week, good-day and perfect-day bonus XP, weekly chests, milestone badges and a welcome-back bonus; XP is never taken away. The bathroom has a Skin care hub that shows only today's skin care steps and products, plus routine editing and a tan fade tracker. Has an editable weekly skin care plan (each step set to morning or night and to specific days) that drives a guided step-by-step slideshow with timers. A day lasts until 4 AM so late-night routines count for the day they started. Supports daily habits and every-few-days or monthly ones (pillowcase, sheets, toothbrush, dentist, haircut) with due countdowns. Includes a 12-week tan fade tracker for face and arms with weekly check-ins and on-device progress photos, streaks, a monthly line graph, an avatar customizer and an assistant in each room. Also called a gamified habit tracker, routine RPG or level-up checklist.">
+<meta name="claude:search" content="A personal habit tracker that opens on a light planner home: a spiral notebook cover with a greeting, the days to Coachella and a workout streak, a week strip to pick a day, tiles for habits, workout, calories and water, today's missions (Morning, Anytime and Night cards), a stock-style habit chart, a money summary from the Wall Street app, a focus timer, goals and a weekly habit grid with bottom tabs for Today, Goals, World, Stats and You. The Goals tab shows your daily habits sorted into sections (skin care, teeth, body and grooming, hair, fitness, food, room and laundry, restock and appointments) with streaks and this week's dots; you can move habits between sections and add new ones. Built as a small 3D studio with a level-up system, part of a space map of stations: the habit studio, a Goals city where every goal is a building whose floors light up as you finish its steps, a link to the Wall Street money app, and stations still to come (garage makeover, car care, workout, learning tower, meal prep). The whole studio floats in outer space among stars, planets and nebula glow. A lobby of glass rooms leads into a gym, bathroom, hair room, kitchen, bedroom and an errands garage with a car, each a 3D scene with your chibi avatar; checking off habits earns XP that unlocks room upgrades, avatar gear and costume skins you try on in a closet. Rewards are forgiving: a daily goal instead of all-or-nothing, streaks that survive one missed day a week, good-day and perfect-day bonus XP, weekly chests, milestone badges and a welcome-back bonus; XP is never taken away. The bathroom has a Skin care hub that shows only today's skin care steps and products, plus routine editing and a tan fade tracker. Has an editable weekly skin care plan (each step set to morning or night and to specific days) that drives a guided step-by-step slideshow with timers. A day lasts until 4 AM so late-night routines count for the day they started. Supports daily habits and every-few-days or monthly ones (pillowcase, sheets, toothbrush, dentist, haircut) with due countdowns. Includes a 12-week tan fade tracker for face and arms with weekly check-ins and on-device progress photos, streaks, a monthly line graph, an avatar customizer and an assistant in each room. Also called a gamified habit tracker, routine RPG or level-up checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -552,6 +552,82 @@ input,select,textarea{background:#fff!important;border:1px solid var(--line)!imp
 .tdk-r{display:flex;gap:4px}.tdk-r button{border:0;background:none;font:800 12px/1 var(--ws-mono);color:var(--mute);padding:7px 12px;border-radius:6px;cursor:pointer;min-height:32px}
 .tdk-r button[aria-pressed=true]{background:#0b0d10;color:#fff}
 .tdk .tdc{margin-top:0}
+/* ===== Home: light planner page, a mix of soft white cards and a spiral notebook ===== */
+.pb{--pb-bg:#f4f1ea;--pb-card:#fff;--pb-ink:#201c17;--pb-mute:#7d766b;--pb-line:#ebe5da;--pb-soft:#f8f5ef;--pb-acc:#e07a3b;--pb-serif:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;
+ display:grid;gap:14px;color:var(--pb-ink);padding-bottom:8px}
+body[data-tab=today],html:has(body[data-tab=today]){background:#f4f1ea!important}
+body[data-tab=today] .top>h1,body[data-tab=today] .top>.day,body[data-tab=today] .top>.score{display:none}
+body[data-tab=today] .top{padding-top:4px;padding-bottom:0}
+.pb-cover,.pb-card,.pb-tile,.pb-week{background:var(--pb-card);border-radius:22px;box-shadow:0 1px 2px rgba(60,40,10,.05),0 10px 28px rgba(60,40,10,.06);border:1px solid var(--pb-line)}
+.pb-cover{position:relative;text-align:center;padding:34px 18px 20px;margin-top:14px}
+.pb-rings{position:absolute;top:-11px;left:18px;right:18px;display:flex;justify-content:space-between}
+.pb-rings i{width:7px;height:22px;border-radius:5px;background:linear-gradient(90deg,#8d867a,#d9d3c8 55%,#8d867a);box-shadow:0 1px 1px rgba(0,0,0,.15)}
+.pb-hi{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--pb-mute);font-weight:700}
+.pb-title{margin:4px 0 2px;font:500 40px/1.05 var(--pb-serif);letter-spacing:-.01em;color:var(--pb-ink)}
+.pb-date{margin:0;color:var(--pb-mute);font-size:15px}
+.pb-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;border-top:1px solid var(--pb-line);border-bottom:1px solid var(--pb-line)}
+.pb-stats div{padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.pb-stats div+div{border-left:1px solid var(--pb-line)}
+.pb-stats b{font:500 24px/1.1 var(--pb-serif)}.pb-stats span{font-size:12px;color:var(--pb-mute);line-height:1.25}
+.pb-quote{margin:0;font:italic 400 19px/1.3 var(--pb-serif);color:#5b544a}
+.pb-week{display:flex;align-items:center;gap:2px;padding:8px 4px}
+.pb-days{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.pb-days button{border:0;background:none;border-radius:14px;padding:7px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--pb-ink);min-height:44px}
+.pb-days button small{font-size:11px;color:var(--pb-mute);font-weight:600}.pb-days button b{font-size:17px;font-weight:700}
+.pb-days button i{display:block;width:22px;height:4px;border-radius:2px;background:var(--pb-line);overflow:hidden}.pb-days button i em{display:block;height:100%;background:var(--pb-acc)}
+.pb-days button[aria-pressed=true]{background:var(--pb-ink);color:#fff}.pb-days button[aria-pressed=true] small{color:#d8d2c8}.pb-days button[aria-pressed=true] i{background:#5a554e}
+.pb-days button:disabled{opacity:.38;cursor:default}
+.pb-wa{border:0;background:none;width:30px;min-height:44px;font-size:22px;color:var(--pb-mute);cursor:pointer;border-radius:10px}.pb-wa:disabled{opacity:.25;cursor:default}
+.pb-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.pb-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pb-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 14px 13px;text-align:left;color:var(--pb-ink);font:inherit;cursor:pointer;min-height:128px}
+div.pb-tile{cursor:default}
+.pb-tile>small{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pb-mute)}
+.pb-tile>b{font:500 30px/1.05 var(--pb-serif)}.pb-tile>b small{font:600 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--pb-mute)}
+.pb-tile>b.pb-tw{font-size:20px;line-height:1.15}
+.pb-tile>span{font-size:13px;color:var(--pb-mute);line-height:1.3}
+.pb-bar{display:block;width:100%;height:6px;border-radius:3px;background:#efe9de;overflow:hidden}.pb-bar b{display:block;height:100%;border-radius:3px;background:var(--pb-acc)}
+.pb-pill{margin-top:auto;font-size:12px!important;font-weight:700;padding:4px 10px;border-radius:999px;background:#fbeadf;color:#a24a12!important}.pb-pill.ok{background:#e3f3e8;color:#1f6b3e!important}
+.pb-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 4px -2px}
+.pb-card .pb-h{margin:0 0 10px}
+.pb-h h2{margin:0;font:500 23px/1.2 var(--pb-serif);flex:1;min-width:0;color:var(--pb-ink)}.pb-h h2 i{font-weight:400}
+.pb-h>span{font-size:13px;color:var(--pb-mute)}
+.pb-card{padding:18px}
+.pb-e{margin:0 0 4px;color:var(--pb-mute);font-size:15px}
+.pb-k{margin:14px 0 4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--pb-mute)}
+.pb-r{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:15px}.pb-r>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-r+.pb-r{border-top:1px solid var(--pb-line)}.pb-m{color:var(--pb-mute);font-size:13px}.pb-r b small{font-weight:500;color:var(--pb-mute);font-size:12px}
+.pb-pot{padding-bottom:6px}.pb-pot .pb-r{padding-bottom:5px}
+.pb-mk small{display:block;font-size:13px;color:var(--pb-mute)}.pb-mk>div>b{display:block;font:500 34px/1.1 var(--pb-serif)}
+.pb-mk em{font-style:normal;font-size:13px;font-weight:700;color:var(--pb-mute)}.pb-mk em.u{color:#2f8f57}.pb-mk em.d{color:#d8492e}
+.pb-ln{display:block;width:100%;height:86px;margin-top:8px}
+.pb-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--pb-mute);padding:0 2px}
+.pb-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pb-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--pb-line);background:var(--pb-soft);color:var(--pb-ink);font:700 15px/1 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pb-b:disabled{opacity:.4;cursor:default}.pb-pri{background:var(--pb-ink);border-color:var(--pb-ink);color:#fff;min-width:120px}
+.pb-sm{min-height:36px;padding:0 14px;font-size:14px;margin-top:auto}
+.pb-seg{display:flex;gap:4px;background:var(--pb-soft);border:1px solid var(--pb-line);border-radius:999px;padding:3px}
+.pb-seg button{flex:1;border:0;background:none;border-radius:999px;min-height:36px;font:600 13px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--pb-mute);cursor:pointer}
+.pb-seg button[aria-pressed=true]{background:#fff;color:var(--pb-ink);box-shadow:0 1px 3px rgba(60,40,10,.12)}
+.pb-clock{position:relative;width:200px;height:200px;margin:16px auto 0}.pb-clock svg{width:100%;height:100%}
+.pb-clock div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pb-clock b{font:500 46px/1 var(--pb-serif);font-variant-numeric:tabular-nums}.pb-clock span{font-size:13px;color:var(--pb-mute);margin-top:6px}
+.pb-focus .pb-btns{justify-content:center}
+.pb-gt{display:grid;gap:2px}
+.pb-gr{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,28px);align-items:center;gap:1px}
+.pb-gh span{text-align:center;font-size:11px;font-weight:700;color:var(--pb-mute)}.pb-gh span.on{color:var(--pb-acc)}
+.pb-gn{font-size:13px;line-height:1.2;padding-right:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb-sq{width:28px;height:34px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.pb-sq::before{content:"";grid-area:1/1;width:20px;height:20px;border-radius:6px;border:1.5px solid #d8d1c4;background:#fff}
+.pb-sq.td::before{border-color:var(--pb-acc)}
+.pb-sq.on::before{background:var(--pb-ink);border-color:var(--pb-ink)}
+.pb-sq svg{grid-area:1/1;width:14px;height:14px;color:#fff;z-index:1}
+.pb-sq:disabled{cursor:default}.pb-sq:disabled::before{border-style:dashed;opacity:.5}
+/* the missions, stock card and goals inside Home take the soft card look */
+#vToday .pb .card{border-radius:20px!important;border:1px solid var(--pb-line)!important;box-shadow:0 1px 2px rgba(60,40,10,.04),0 8px 22px rgba(60,40,10,.05)!important}
+#vToday .pb .wst{border-radius:14px;background:#201c17}
+#vToday .pb .pb-stock{display:grid;gap:10px}
+#vToday .pb .tds{margin:6px 4px 0}
+@media(min-width:900px){body[data-tab=today] .wrap{max-width:760px}}
 </style>
 <section class="panel">
 <div class="tabs" role="tablist"><button role="tab" id="tOff" aria-selected="true">Rooms</button><button role="tab" id="tAv" aria-selected="false">Avatar</button><button role="tab" id="tMon" aria-selected="false">Month</button></div>
@@ -651,8 +727,8 @@ function readFade(v){if(!v||typeof v!=='object')return null;const o={start:null,
  if(o.start&&v.wk&&typeof v.wk==='object')for(const k in v.wk){const w=v.wk[k],n=Number(k);if(Number.isInteger(n)&&n>=1&&n<=520&&w&&typeof w==='object'){const a=Math.round(Number(w.arm)),f=Math.round(Number(w.face));if(a>=1&&a<=10&&f>=1&&f<=10)o.wk[n]={arm:a,face:f,d:typeof w.d==='string'?w.d.slice(0,10):''};}}return o;}
 function cleanLog(o){const r={};for(const k in o){if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(o[k]))r[k]=o[k].filter(x=>typeof x==='string');}return r;}
 function migrate(list){let h=cleanList(list);if(!list.some(x=>has(ROOMS,x.office)))h=h.concat(DEF.filter(x=>!h.some(y=>y.id===x.id)&&(x.id==='workout'||x.id==='haircare')));return h;}
-function loadLocal(){try{let raw=localStorage.getItem(LS);if(!raw&&(raw=fileBackup())){try{localStorage.setItem(LS,raw);}catch(e){}setTimeout(()=>toast('Your progress came back from your backup file'),900);}const v=JSON.parse(raw||'null');if(v){if(okHabits(v.habits)&&v.habits.length){habits=migrate(v.habits);if((v.hver||1)<HVER)habits=upgrade(habits,v.hver||1);}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}if(v.apex)apex=cleanApex(v.apex);if(v.log&&typeof v.log==='object')log=cleanLog(v.log);{const L=readLook(v.look);if(L)look=L;}}}catch(e){}}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({habits,log,look,fade,routine,prefs,goals,apex,hver:HVER}));}catch(e){}autoFile();}
+function loadLocal(){try{let raw=localStorage.getItem(LS);if(!raw&&(raw=fileBackup())){try{localStorage.setItem(LS,raw);}catch(e){}setTimeout(()=>toast('Your progress came back from your backup file'),900);}const v=JSON.parse(raw||'null');if(v){if(okHabits(v.habits)&&v.habits.length){habits=migrate(v.habits);if((v.hver||1)<HVER)habits=upgrade(habits,v.hver||1);}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}if(v.apex)apex=cleanApex(v.apex);{const DS=cleanDash(v.dash);if(DS)dash=DS;}if(v.log&&typeof v.log==='object')log=cleanLog(v.log);{const L=readLook(v.look);if(L)look=L;}}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({habits,log,look,fade,routine,prefs,goals,apex,dash,hver:HVER}));}catch(e){}autoFile();}
 /* iPhone app: a moment after each change, also hand a backup to the app, which keeps it as a file in Files › On My iPhone › Studio */
 let afT=0;
 function autoFile(){const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.autoSave;if(!h)return;clearTimeout(afT);afT=setTimeout(()=>{try{h.postMessage(bkData());}catch(e){}},1500);}
@@ -788,7 +864,99 @@ function wsTicker(S,X){const t=today(),f=n=>Number(n).toLocaleString();let L=[];
  const it=[`STREAK <b class="${S?'u':'m'}">${S?'▲ '+S+'d':'—'}</b>`,`DONE <b>${n}</b> <b class="${n>=y?'u':'d'}">${n>=y?'▲':'▼'} ${Math.abs(n-y)}</b>`,`XP <b>${f(X.total)}</b>`,
   w!=null?`WEIGHT <b>${w}</b> <b class="${dw<=0?'u':'d'}">${dw<=0?'▼':'▲'} ${Math.abs(dw)}</b>`:`WEIGHT <b class="m">—</b>`,`CAL <b class="${T.cal>2000?'d':'u'}">${f(T.cal)}</b>`,`WATER <b class="${wa>=wg?'u':'d'}">${wa}/${wg}</b>`].map(x=>`<span>${x}</span>`).join('');
  return `<div class="wst" role="group" aria-label="Today at a glance"><div class="wst-in" style="gap:0"><span style="display:flex;gap:22px">${it}</span><span style="display:flex;gap:22px" aria-hidden="true">${it}</span></div></div>`;}
-function todayView(){
+/* ===== Home: a light planner page (a notebook cover, the week, today's tiles, missions, your stock, money, focus, goals, a habit grid) ===== */
+let dash={focus:{},money:null},pbEnd=null;
+const PBK=/^\d{4}-\d\d-\d\d$/,PBN=(v,lo,hi)=>{const n=Number(v);return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):0;};
+function cleanMoney(m){if(!m||typeof m!=='object')return null;const s=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+ const months=(Array.isArray(m.months)?m.months:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.m)).slice(-12).map(x=>({m:x.m,in:PBN(x.in,0,1e6),out:PBN(x.out,0,1e6)}));
+ const bills=(Array.isArray(m.bills)?m.bills:[]).filter(x=>x&&PBK.test(x.next)).slice(0,8).map(x=>({n:s(x.n,40),amt:PBN(x.amt,0,1e5),next:x.next}));
+ const pots=(Array.isArray(m.pots)?m.pots:[]).filter(x=>x&&x.n).slice(0,6).map(x=>({n:s(x.n,40),target:PBN(x.target,0,1e6),saved:PBN(x.saved,0,1e6)}));
+ return months.length||bills.length||pots.length?{asOf:PBK.test(m.asOf)?m.asOf:'',months,bills,pots}:null;}
+function cleanDash(v){if(!v||typeof v!=='object')return null;const f={};if(v.focus&&typeof v.focus==='object')Object.keys(v.focus).filter(k=>PBK.test(k)).sort().slice(-90).forEach(k=>{const n=Math.round(PBN(v.focus[k],0,50));if(n)f[k]=n;});return {focus:f,money:cleanMoney(v.money)};}
+async function putDash(){note('Saving…');note(await put('config/dash',{...dash,at:Date.now()})?(mode==='cloud'?'Saved to your Claude account':'Saved on this device only.'):'That did not save. Try again.');}
+
+const PBW='https://claude.ai/artifact/XQDM3tBcr7Ca4y3CXhB1n3',PBC='2027-04-09';
+const pbMoney=n=>'$'+Math.round(n).toLocaleString();
+const pbBar=(p,c)=>`<span class="pb-bar"><b style="width:${Math.max(0,Math.min(100,p))}%${c?';background:'+c:''}"></b></span>`;
+const pbHead=(t,s,x)=>`<div class="pb-h"><h2>${t}</h2>${s?`<span>${s}</span>`:''}${x||''}</div>`;
+
+/* a small stock-style line: green when it went your way, red when not */
+function pbLine(vals,good,label){const W=300,H=86,P=vals.map(v=>Number(v)||0),mx=Math.max(1,...P),mn=Math.min(...P),rg=Math.max(1,mx-mn),
+ X=i=>P.length>1?6+i/(P.length-1)*(W-12):W/2,Y=v=>H-8-(v-mn)/rg*(H-22),pts=P.map((v,i)=>[X(i),Y(v)]),
+ ln=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' '),ar=ln+` L${pts[pts.length-1][0].toFixed(1)} ${H} L${pts[0][0].toFixed(1)} ${H}Z`,c=good===null?'#7d766b':good?'#2f8f57':'#d8492e',lp=pts[pts.length-1];
+ return `<svg class="pb-ln" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><path d="${ar}" fill="${c}" opacity=".12"/><path d="${ln}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${lp[0].toFixed(1)}" cy="${lp[1].toFixed(1)}" r="4" fill="${c}"/></svg>`;}
+
+/* focus timer: runs on the clock, so it keeps time when the page redraws */
+const FZ={focus:[25,'Focus'],short:[5,'Short break'],long:[15,'Long break']};
+let fz={m:'focus',left:1500,end:0};
+const fzLeft=()=>fz.end?Math.max(0,Math.ceil((fz.end-Date.now())/1000)):fz.left;
+const fzTxt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function pbTick(){if(!fz.end)return;const l=fzLeft(),T=FZ[fz.m][0]*60,c=$('pbClk'),r=$('pbRing');
+ if(c)c.textContent=fzTxt(l);if(r)r.setAttribute('stroke-dashoffset',(2*Math.PI*54*(l/T)).toFixed(1));
+ if(l<=0){fz={m:fz.m,left:0,end:0};if(fz.m==='focus'){const t=today();dash.focus[t]=(dash.focus[t]||0)+1;toast('Focus session done! Time for a short break.');confetti();putDash();}else toast('Break is over. Ready for the next focus?');render();}}
+setInterval(pbTick,500);
+function pbFocus(){const L=fzLeft(),T=FZ[fz.m][0]*60,R=54,C=2*Math.PI*R,n=dash.focus[today()]||0,run=!!fz.end,full=L===T;
+ return `<section class="pb-card pb-focus">${pbHead('Focus',n?n+(n===1?' session':' sessions')+' today':'25 minutes at a time')}
+ <div class="pb-seg" role="group" aria-label="Timer">${Object.keys(FZ).map(k=>`<button data-pbf="${k}" aria-pressed="${fz.m===k}">${FZ[k][1]}</button>`).join('')}</div>
+ <div class="pb-clock"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${R}" fill="none" stroke="var(--pb-line)" stroke-width="8"/><circle id="pbRing" cx="64" cy="64" r="${R}" fill="none" stroke="var(--pb-acc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*L/T).toFixed(1)}" transform="rotate(-90 64 64)"/></svg>
+ <div><b id="pbClk" role="timer" aria-label="Time left">${fzTxt(L)}</b><span>${run?'Stay on it':L===0?'Done':full?FZ[fz.m][1]:'Paused'}</span></div></div>
+ <div class="pb-btns"><button class="pb-b pb-pri" data-pbf="${run?'pause':'start'}">${run?'Pause':full?'Start':L===0?'Again':'Resume'}</button><button class="pb-b" data-pbf="reset"${full&&!run?' disabled':''}>Reset</button></div></section>`;}
+
+/* money: a summary copied from your Wall Street app */
+function pbMoneyCard(){const M=dash.money,open=`<a class="pb-b" href="${PBW}" target="_blank" rel="noopener">Open Wall Street ›</a>`;
+ if(!M)return `<section class="pb-card pb-money">${pbHead('Money','From your Wall Street app')}<p class="pb-e">No money summary on this device yet. It shows when you open your studio in Claude, and Wall Street has the full picture.</p><div class="pb-btns">${open}</div></section>`;
+ const ms=M.months,last=ms[ms.length-1],prev=ms[ms.length-2],t=today(),mn=k=>fromKey(k+'-01').toLocaleDateString(undefined,{month:'short'});
+ const part=!!(last&&M.asOf&&M.asOf.slice(0,7)===last.m&&M.asOf<add(last.m+'-01',27)),up=last&&prev?last.out-prev.out:0,bills=M.bills.filter(b=>b.next>=t).slice(0,3),soon=M.bills.filter(b=>b.next>=t&&dBetween(t,b.next)<=7).reduce((a,b)=>a+b.amt,0);
+ const sv=M.pots.reduce((a,p)=>a+p.saved,0),tg=M.pots.reduce((a,p)=>a+p.target,0);
+ return `<section class="pb-card pb-money">${pbHead('Money',M.asOf?'From Wall Street · through '+esc(shortD(M.asOf)):'From Wall Street')}
+ ${last?`<div class="pb-mk"><div><small>Money out · ${esc(mn(last.m))}${part?' so far':''}</small><b>${pbMoney(last.out)}</b>${prev?(part?`<em>${esc(mn(prev.m))} was ${pbMoney(prev.out)}</em>`:`<em class="${up<=0?'u':'d'}">${up<=0?'▼':'▲'} ${pbMoney(Math.abs(up))} vs ${esc(mn(prev.m))}</em>`):''}</div>
+ ${ms.length>1?pbLine(ms.map(x=>x.out),part?null:up<=0,'Money out each month, '+ms.map(x=>mn(x.m)+' '+pbMoney(x.out)).join(', ')):''}<div class="pb-ax">${ms.map(x=>`<span>${esc(mn(x.m))}</span>`).join('')}</div></div>`:''}
+ ${bills.length?`<p class="pb-k">Next bills${soon?` · ${pbMoney(soon)} this week`:''}</p>${bills.map(b=>`<div class="pb-r"><span>${esc(b.n)}</span><span class="pb-m">${esc(shortD(b.next))}</span><b>${pbMoney(b.amt)}</b></div>`).join('')}`:''}
+ ${M.pots.length?`<p class="pb-k">Saving for · ${pbMoney(sv)} of ${pbMoney(tg)}</p>${M.pots.map(p=>`<div class="pb-pot"><div class="pb-r"><span>${esc(p.n)}</span><b>${pbMoney(p.saved)} <small>of ${pbMoney(p.target)}</small></b></div>${pbBar(p.target?p.saved/p.target*100:0,'#2f8f57')}</div>`).join('')}`:''}
+ <div class="pb-btns">${open}</div></section>`;}
+
+/* the notebook grid: every daily habit across the last 7 days, tap a square for any day up to today */
+function pbGrid(){const D=dAll(),t=today(),wk=[...Array(7)].map((_,i)=>add(day,i-6));if(!D.length)return '';
+ const head=wk.map(k=>`<span class="${k===t?'on':''}">${DAYF[fromKey(k).getDay()].slice(0,1)}</span>`).join('');
+ return `<section class="pb-card pb-grid">${pbHead('<i>small things, every day</i>',esc(shortD(wk[0]))+' – '+esc(shortD(wk[6])))}
+ <div class="pb-gt"><div class="pb-gr pb-gh"><span></span>${head}</div>
+ ${D.map(h=>`<div class="pb-gr"><span class="pb-gn">${esc(h.name)}</span>${wk.map(k=>{const on=isDone(k,h.id),fut=k>t;return `<button class="pb-sq${on?' on':''}${k===t?' td':''}" data-pbh="${h.id}|${k}"${fut?' disabled':''} aria-pressed="${on}" aria-label="${esc(h.name)}, ${esc(dayLabel(k))}">${on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</button>`;}).join('')}</div>`).join('')}</div></section>`;}
+
+function homeView(){
+ const P=todayView(true),t=today(),isT=day===t,D=dAll(),n=doneN(day),tot=Math.max(1,D.length),g=goalN(),hr=new Date().getHours(),
+  hi=hr<5?'Up late':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',cw=dBetween(t,PBC),end=pbEnd&&pbEnd<t?pbEnd:t,wk=[...Array(7)].map((_,i)=>add(end,i-6)),
+  p=axPlan(day),S=p?AXS_[p.t]:null,dn=p&&axDone(day),T=axTot(day),w=axWat(day),wg=axWG(),left=AXT.cal-T.cal,dl=fromKey(day).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ const cover=`<section class="pb-cover"><div class="pb-rings" aria-hidden="true">${'<i></i>'.repeat(16)}</div>
+ <p class="pb-hi">${hi}, Bryan</p><h1 class="pb-title">Bryan's space</h1><p class="pb-date">${isT?'':'Looking back at '}${esc(dl)}</p>
+ <div class="pb-stats"><div><b>${n}/${D.length}</b><span>habits ${isT?'today':'that day'}</span></div><div><b>${cw>0?cw:'Now'}</b><span>${cw>0?(cw===1?'day':'days')+' to Coachella':'Coachella time'}</span></div><div><b>${axStreak()}</b><span>workout streak</span></div></div>
+ <p class="pb-quote">${n>=tot&&D.length?'every single thing, done.':g&&n>=g?'good day reached. keep going.':'small things, every day.'}</p></section>`;
+ const week=`<div class="pb-week"><button class="pb-wa" data-pbwk="-1" aria-label="Days before">‹</button><div class="pb-days" role="group" aria-label="Pick a day">${wk.map(k=>{const f=k>t,v=f?0:doneN(k)/tot*100;
+  return `<button data-pbday="${k}" aria-pressed="${k===day}"${f?' disabled':''} aria-label="${esc(dayLabel(k))}${f?'':', '+doneN(k)+' of '+D.length+' done'}"><small>${DAYF[fromKey(k).getDay()].slice(0,3)}</small><b>${fromKey(k).getDate()}</b><i><em style="width:${v.toFixed(0)}%"></em></i></button>`;}).join('')}</div><button class="pb-wa" data-pbwk="1" aria-label="Next days"${wk[6]>=t?' disabled':''}>›</button></div>`;
+ const pc=Math.round(n/tot*100);
+ const tiles=`<div class="pb-tiles">
+ <button class="pb-tile" data-tabgo="goals"><small>Habits</small><b>${pc}%</b>${pbBar(pc)}<span>${n} of ${D.length} · goal ${g}</span></button>
+ <button class="pb-tile" data-apgo="1"><small>Workout${p?' · week '+p.w:''}</small><b class="pb-tw">${S?esc(S.n):'Starts '+esc(shortD(AXS))}</b>${S&&p.t!=='rest'&&p.t!=='fest'?`<span class="pb-pill${dn?' ok':''}">${dn?'Done ✓':'To do'}</span>`:`<span>${S?'Take it easy':'16-week plan'}</span>`}</button>
+ <button class="pb-tile" data-axgo="fuel"><small>Calories</small><b>${T.cal.toLocaleString()}</b>${pbBar(T.cal/AXT.cal*100,left<0?'#d8492e':'#e0a21b')}<span>${T.n?(left>=0?left.toLocaleString()+' left of '+AXT.cal.toLocaleString():(-left).toLocaleString()+' over'):'Nothing logged yet'}</span></button>
+ <div class="pb-tile"><small>Water</small><b>${w} <small>oz</small></b>${pbBar(w/wg*100,'#1ea7e8')}${isT?`<button class="pb-b pb-sm" data-axw="8">+8 oz</button>`:`<span>of ${wg} oz</span>`}</div></div>`;
+ const goalsCard=P.g||`<section class="pb-card">${pbHead('Goals','Big goals, small missions')}<p class="pb-e">No goals yet. Add one and break it into small steps.</p><div class="pb-btns"><button class="pb-b" data-tabgo="goals">Add a goal ›</button></div></section>`;
+ return `<div class="pb">${cover}${week}${tiles}
+ ${pbHead(isT?"Today's missions":'Missions that day')}${P.todo||'<p class="pb-e">Everything is done. Nice.</p>'}${P.so}${P.fin}
+ ${pbHead('Your stock','Habits done each day')}<div class="pb-stock">${P.tk}${P.hd}</div>
+ ${pbMoneyCard()}${pbFocus()}${goalsCard}${pbGrid()}</div>`;
+}
+function pbAct(d){
+ if(d.pbday){if(d.pbday<=today()){day=d.pbday;if(day===today())pbEnd=null;render();refocus(`[data-pbday="${day}"]`);}return true;}
+ if(d.pbwk){const t=today(),e=add(pbEnd&&pbEnd<t?pbEnd:t,Number(d.pbwk)*7);pbEnd=e>=t?null:e;const s=add(e>=t?t:e,-6);if(day>(pbEnd||t)||day<s){day=pbEnd||t;}render();return true;}
+ if(d.pbh){const [id,k]=d.pbh.split('|');if(!PBK.test(k)||k>today())return true;const keep=day;day=k;toggle(id);day=keep;render();refocus(`[data-pbh="${d.pbh}"]`);return true;}
+ if(d.pbf){const f=d.pbf;
+  if(FZ[f]){fz={m:f,left:FZ[f][0]*60,end:0};}
+  else if(f==='start'){const l=fzLeft()||FZ[fz.m][0]*60;fz={m:fz.m,left:l,end:Date.now()+l*1000};}
+  else if(f==='pause'){fz={m:fz.m,left:fzLeft(),end:0};}
+  else if(f==='reset'){fz={m:fz.m,left:FZ[fz.m][0]*60,end:0};}
+  render();refocus(`[data-pbf="${fz.end?'pause':'start'}"]`);return true;}
+ return false;}
+
+function todayView(parts){
  const D=dAll(),n=doneN(day),g=goalN(),t=today(),isT=day===t,X=xp(),A=nextInfo(X.total,3),S=softRun(good,t).n,dw=fromKey(day).getDay();
  if(tdDay!==day){tdDay=day;tdOpen={};}
  const tot=Math.max(1,D.length),perf=D.length>0&&n>=D.length,gd=n>=g,pc=Math.round(n/tot*100),R=2*Math.PI*30,ro=(R*(1-n/tot)).toFixed(1);
@@ -820,7 +988,9 @@ function todayView(){
  const so=habits.filter(h=>!isDaily(h)).map(h=>({h,s:sched(h,day)})),soL=so.filter(x=>x.s.st==='due'||x.s.st==='done'||(x.s.left&&x.s.left<=7)).sort((a,b)=>(a.s.st==='due'?-1:a.s.st==='done'?99:a.s.left)-(b.s.st==='due'?-1:b.s.st==='done'?99:b.s.left));
  const dn=so.filter(x=>x.s.due&&!isDone(day,x.h.id)).length,later=so.length-soL.length;
  const soBlock=so.length?mBlock('often','Every so often','cal',dn?'#c98a12':'#6b7280',dn?'Due now or this week':'Nothing due right now',dn?dn+' due':'All set',dn?'due':'',(soL.map(x=>mRow(x.h)).join('')||'<p class="st mg-e">Nothing due this week.</p>')+(later?`<p class="st mg-e">${later} more ${later===1?'item isn’t':'items aren’t'} due for over a week.</p>`:''),op('often',false)):'';
- return wsTicker(S,X)+hd+apexToday()+todo.map(tBlock).join('')+gBlock+soBlock+(done.length?`<p class="tds">Finished today</p>`+done.map(b=>tBlock(b,9)).join(''):'');
+ const PP={tk:wsTicker(S,X),hd,ax:apexToday(),todo:todo.map(tBlock).join(''),g:gBlock,so:soBlock,fin:done.length?`<p class="tds">Finished today</p>`+done.map(b=>tBlock(b,9)).join(''):''};
+ if(parts)return PP;
+ return PP.tk+PP.hd+PP.ax+PP.todo+PP.g+PP.so+PP.fin;
 }
 /* Goals tab: your real goals broken into missions, the soonest first, the next mission up top */
 function dueChip(x){if(!x.due)return '';const d=dBetween(today(),x.due);return `<span class="gdu${d<0?' late':d<=7?' soon':''}">${d<0?'Overdue':d===0?'Due today':d===1?'Due tomorrow':shortD(x.due)+' · '+d+' days'}</span>`;}
@@ -891,7 +1061,7 @@ function listView(){
 /* backup: move progress between the Claude version and the iPhone app */
 const BKN='bryan-studio';
 let bk={mode:'',txt:'',sure:false};
-function bkData(){return JSON.stringify({app:BKN,v:1,at:new Date().toISOString(),habits,log,look,fade,routine,prefs,goals,apex,hver:HVER});}
+function bkData(){return JSON.stringify({app:BKN,v:1,at:new Date().toISOString(),habits,log,look,fade,routine,prefs,goals,apex,dash,hver:HVER});}
 function backupCard(){const days=Object.keys(log).filter(k=>log[k].length).length;
  let h=`<div class="card"><h3>Backup and move</h3><p class="st" style="margin:0">Move your progress between this app and the iPhone app: ${days} tracked ${days===1?'day':'days'}, plus your habits, goals, Project APEX logs, skin plan, tan fade check-ins and avatar. Photos and a custom 3D avatar don't move.</p>${window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.autoSave?'<p class="st" style="margin:8px 0 0"><b style="color:var(--ink)">Auto backup is on.</b> After every change, the app also saves a backup file in Files › On My iPhone › Studio › Backups. If the app ever loses your progress, it brings it back from that file.</p>':''}<div class="btns"><button class="btn p" data-bk="copy">Copy backup</button><button class="btn" data-bk="file">Save as file</button><button class="btn" data-bk="import"${ready?'':' disabled'}>Import</button></div>`;
  if(bk.mode==='export')h+=`<label class="fl" style="margin-top:12px">Your backup. If it didn't copy, select all of it and copy.<textarea id="bkOut" rows="4" readonly>${esc(bk.txt)}</textarea></label>`;
@@ -908,12 +1078,12 @@ async function bkFile(){const t=bkData(),fn='studio-backup-'+today()+'.json';bk=
 function bkSel(){const o=$('bkOut');if(o){o.focus();o.select();}}
 function bkRead(t){let v;try{v=JSON.parse(t);}catch(e){return null;}return v&&v.app===BKN&&okHabits(v.habits)&&v.habits.length?v:null;}
 async function bkApply(v){const old=log;habits=migrate(v.habits);if((Number(v.hver)||1)<HVER)habits=upgrade(habits,Number(v.hver)||1);
- log=v.log&&typeof v.log==='object'?cleanLog(v.log):{};{const L=readLook(v.look);if(L)look=L;}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}if(v.apex)apex=cleanApex(v.apex);
+ log=v.log&&typeof v.log==='object'?cleanLog(v.log):{};{const L=readLook(v.look);if(L)look=L;}{const F=readFade(v.fade);if(F)fade=F;}{const R=cleanRoutine(v.routine);if(R)routine=R;}{const Q=readPrefs(v.prefs);if(Q)prefs=Q;}{const G=cleanGoals(v.goals);if(G)goals=G;}if(v.apex)apex=cleanApex(v.apex);{const DS=cleanDash(v.dash);if(DS)dash=DS;}
  const n=Object.keys(log).filter(k=>log[k].length).length;bk={mode:'',txt:'',sure:false};render();toast('Backup imported: '+n+' tracked '+(n===1?'day':'days'));
  if(mode!=='cloud'){saveLocal();note('Imported. Saved on this device only.');return;}
  note('Saving…');const keys=[...new Set([...Object.keys(old),...Object.keys(log)])];
  const r=await Promise.all(keys.map(k=>put('log/'+k,{date:k,done:log[k]||[],at:Date.now()})));
- await putHabits();await putPrefs();await putRoutine();await putFade();await putLook();await putGoals();await putApex();
+ await putHabits();await putPrefs();await putRoutine();await putFade();await putLook();await putGoals();await putApex();await putDash();
  note(r.every(Boolean)?'Imported and saved to your Claude account':'Some days did not save. Try importing again.');}
 function bkAct(a){
  if(a==='copy'){const t=bkData();bk={mode:'export',txt:t,sure:false};render();
@@ -1263,7 +1433,7 @@ function render(){
  [['tOff','off'],['tAv','av'],['tMon','mon']].forEach(([id,k])=>$(id).setAttribute('aria-selected',String(tab===k)));document.body.dataset.tab=tab;document.body.dataset.st=station;document.querySelectorAll('[data-tabgo]').forEach(b=>{if(b.dataset.tabgo===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('vToday').hidden=tab!=='today';$('vGoals').hidden=tab!=='goals';$('vApex').hidden=tab!=='apex';$('vMap').hidden=tab!=='map';
  $('vOff').hidden=tab!=='off';$('vAv').hidden=tab!=='av';$('vMon').hidden=tab!=='mon';$('vDash').hidden=tab!=='dash';if(tab!=='mon')delete document.body.dataset.mk;$('vFade').hidden=true;
  $('tOff').textContent=station==='map'?'Map':station==='goals'?'Goals':station==='apex'?'APEX':'Rooms';
- if(tab==='off'){$('vOff').innerHTML=station==='map'?worldView():crumb()+(station==='goals'?goalsView():station==='apex'?apexView():cur==='closet'?avView():cur?roomView(cur):listView());if(cur==='bath'&&bathSeg==='skin'&&hubSeg==='fade'&&editing!=='bath'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='today')$('vToday').innerHTML=todayView();else if(tab==='goals')$('vGoals').innerHTML=habitsTab();else if(tab==='apex')$('vApex').innerHTML=apexView();else if(tab==='map')$('vMap').innerHTML=worldView();else if(tab==='av')$('vAv').innerHTML=avView()+backupCard();else if(tab==='fade'){$('vFade').innerHTML=skinView();if(skinSeg==='fade'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='dash'){$('dashBody').innerHTML=dashBody();$('d3card').innerHTML=dashCard();DASH.show();}else if(mHab){$('vMon').innerHTML=marketView();}else{drawMonth();$('vMon').insertAdjacentHTML('afterbegin',rewardsCard());$('vMon').insertAdjacentHTML('afterbegin',marketView()+`<div class="mk-h" style="margin:6px 2px 0"><b>Project APEX</b><span>Weight and calories</span></div>`+axStocks());}
+ if(tab==='off'){$('vOff').innerHTML=station==='map'?worldView():crumb()+(station==='goals'?goalsView():station==='apex'?apexView():cur==='closet'?avView():cur?roomView(cur):listView());if(cur==='bath'&&bathSeg==='skin'&&hubSeg==='fade'&&editing!=='bath'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='today')$('vToday').innerHTML=homeView();else if(tab==='goals')$('vGoals').innerHTML=habitsTab();else if(tab==='apex')$('vApex').innerHTML=apexView();else if(tab==='map')$('vMap').innerHTML=worldView();else if(tab==='av')$('vAv').innerHTML=avView()+backupCard();else if(tab==='fade'){$('vFade').innerHTML=skinView();if(skinSeg==='fade'){drawFade();fillPhotos();if(!phProbed&&fade.start)probePhotos();}}else if(tab==='dash'){$('dashBody').innerHTML=dashBody();$('d3card').innerHTML=dashCard();DASH.show();}else if(mHab){$('vMon').innerHTML=marketView();}else{drawMonth();$('vMon').insertAdjacentHTML('afterbegin',rewardsCard());$('vMon').insertAdjacentHTML('afterbegin',marketView()+`<div class="mk-h" style="margin:6px 2px 0"><b>Project APEX</b><span>Weight and calories</span></div>`+axStocks());}
  $('exit').hidden=!cur;$('mapb').hidden=!!cur||!!preview||station==='map';$('hint').hidden=!!cur||!!preview||station!=='map';$('hint').textContent='Tap a station to fly there';$('wsgo').hidden=!(wsShow&&station==='map');
  const po=preview&&OUTFITS.find(x=>x.id===preview);$('pvb').hidden=!po||cur==='closet';$('clb').hidden=!!po||cur==='closet'||station!=='studio';closetUI();rpUI();if(po)$('pvt').textContent='Preview: '+po.name;
  const lv=$('lvl');lv.hidden=false;lv.textContent=station==='apex'?'Project APEX':station==='goals'?'Goals city · level '+X.clv:cur==='closet'?'Closet · level '+X.alv:cur?ROOMS[cur].name+' · level '+X.lv[cur]:'You · level '+X.alv;lv.hidden=!!cur;
@@ -2308,6 +2478,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.goal){const D=dAll().length,g=Math.max(1,Math.min(D,goalN()+(d.goal==='-1'?-1:1)));prefs={...prefs,goal:g};render();putPrefs();refocus(`[data-goal="${d.goal}"]:not(:disabled)`);}
  else if(d.bseg){bathSeg=d.bseg==='hyg'?'hyg':'skin';editing=null;render();refocus(`[data-bseg="${bathSeg}"]`);}
  else if(d.hub){hubSeg=['routine','fade'].includes(d.hub)?d.hub:'today';rEdit=null;fReset=false;render();refocus(`[data-hub="${hubSeg}"]`);}
+ else if(pbAct(d)){}
  else if(gAct(d)){}
  else if(b.id==='mapb')goStation('map');
  else if(rAct(d)){}
@@ -2366,6 +2537,7 @@ async function boot(){
  db.doc('config/prefs').onSnapshot(s=>{if(s.exists){const Q=readPrefs(s.data());if(Q)prefs=Q;}render();},()=>{});
  db.doc('config/routine').onSnapshot(s=>{if(s.exists){const R=cleanRoutine((s.data()||{}).steps);if(R)routine=R;}render();},()=>{});
  db.doc('config/apex').onSnapshot(s=>{if(s.exists){const A=cleanApex(s.data());if(JSON.stringify(A)!==JSON.stringify(apex)){apex=A;const f=document.activeElement;if(!(f&&f.dataset&&(f.dataset.axl||f.dataset.axc||f.dataset.axb||f.dataset.axf)))render();}}},()=>{});
+ db.doc('config/dash').onSnapshot(s=>{if(s.exists){const DS=cleanDash(s.data());if(DS)dash=DS;}render();},()=>{});
  db.doc('config/fade').onSnapshot(s=>{if(s.exists){const F=readFade(s.data());if(F)fade=F;}render();},()=>{});
  db.doc('config/avatar').onSnapshot(s=>{if(s.exists){const L=readLook(s.data());if(L)look=L;}render();},()=>{});
  db.collection('log').onSnapshot(s=>{const L={};s.docs.forEach(x=>{const v=x.data();if(v&&typeof v.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)&&Array.isArray(v.done))L[v.date]=v.done.filter(y=>typeof y==='string');});
