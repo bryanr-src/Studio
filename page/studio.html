@@ -552,6 +552,16 @@ input,select,textarea{background:#fff!important;border:1px solid var(--line)!imp
 .tdk-r{display:flex;gap:4px}.tdk-r button{border:0;background:none;font:800 12px/1 var(--ws-mono);color:var(--mute);padding:7px 12px;border-radius:6px;cursor:pointer;min-height:32px}
 .tdk-r button[aria-pressed=true]{background:#0b0d10;color:#fff}
 .tdk .tdc{margin-top:0}
+/* workouts in from a screenshot, text or a file */
+.wi .ax-row{margin-top:10px}
+.wi-phr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.wi-th{position:relative;display:inline-block}.wi-th img{width:64px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.wi-th .ib{position:absolute;top:-8px;right:-8px;width:28px;height:28px;min-height:28px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.wi-pv{margin-top:12px;display:grid;gap:8px}
+.wi-x{margin:0;font-size:14px;line-height:1.4}.wi-xr{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.wi-ck{display:flex;gap:10px;align-items:center;font-size:14px;min-height:44px;cursor:pointer}.wi-ck input{width:20px;height:20px;accent-color:#0b0d10}
+.wi-log{margin-top:6px}.wi-e{border-top:1px solid var(--line);padding:4px 0}.wi-e summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}.wi-e summary::-webkit-details-marker{display:none}
+.wi-e .wi-x{padding:2px 0}.wi-e .lnk{margin-top:6px;min-height:40px}
 /* ===== Home: light planner page, a mix of soft white cards and a spiral notebook ===== */
 .pb{--pb-bg:#f4f1ea;--pb-card:#fff;--pb-ink:#201c17;--pb-mute:#7d766b;--pb-line:#ebe5da;--pb-soft:#f8f5ef;--pb-acc:#e07a3b;--pb-serif:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,serif;
  display:grid;gap:14px;color:var(--pb-ink);padding-bottom:8px}
@@ -945,6 +955,7 @@ function homeView(){
  ${pbMoneyCard()}${pbFocus()}${goalsCard}${pbGrid()}</div>`;
 }
 function pbAct(d){
+ if(wiAct(d))return true;
  if(d.pbday){if(d.pbday<=today()){day=d.pbday;if(day===today())pbEnd=null;render();refocus(`[data-pbday="${day}"]`);}return true;}
  if(d.pbwk){const t=today(),e=add(pbEnd&&pbEnd<t?pbEnd:t,Number(d.pbwk)*7);pbEnd=e>=t?null:e;const s=add(e>=t?t:e,-6);if(day>(pbEnd||t)||day<s){day=pbEnd||t;}render();return true;}
  if(d.pbh){const [id,k]=d.pbh.split('|');if(!PBK.test(k)||k>today())return true;const keep=day;day=k;toggle(id);day=keep;render();refocus(`[data-pbh="${d.pbh}"]`);return true;}
@@ -1518,6 +1529,7 @@ function cleanApex(v){const o={st:{},lift:{},cardio:{},body:{},food:{},meals:{},
  {const g=axNum(v.wgoal,16,200);if(g!=='')o.wgoal=Math.round(g);}
  {const g=axNum(v.bgoal,500,10000);if(g!=='')o.bgoal=Math.round(g);}
  {const g=axNum(v.maint,1200,5000);if(g!=='')o.maint=Math.round(g);}
+ {const W={};for(const k in ob(v.wlog)){if(!K.test(k)||!Array.isArray(v.wlog[k]))continue;const L=v.wlog[k].slice(-10).map(axWClean).filter(Boolean);if(L.length)W[k]=L;}const ks=Object.keys(W).sort().slice(-150);if(ks.length){o.wlog={};ks.forEach(k=>o.wlog[k]=W[k]);}}
  return o;}
 async function putApex(){note('Saving…');note(await put('config/apex',{...apex,at:Date.now()})?(mode==='cloud'?'Saved to your Claude account':'Saved on this device only.'):'That did not save. Check your connection and try again.');}
 function apSave(){clearTimeout(apSaveT);apSaveT=setTimeout(putApex,700);}
@@ -1538,6 +1550,125 @@ function apexView(){const segs=[['today','Today'],['fuel','Calories'],['lib','Wo
  <div class="seg ax-seg" role="group" aria-label="APEX section">${segs.map(([k,n])=>`<button data-axs="${k}" aria-pressed="${apSeg===k&&!apRun}">${n}</button>`).join('')}</div></div>`;
  if(apRun)return head+axRunView(apRun);
  return head+(apSeg==='plan'?axPlanView():apSeg==='lib'?axLibView():apSeg==='prog'?axProgView():apSeg==='fuel'?axFuelView():axTodayView());}
+/* ===== Workouts in from a screenshot, pasted text or a file (Fitbod's CSV export, or a text file) =====
+   The screenshot reader is Claude, so it works when the studio is open in Claude; text and files are read right here, also in the iPhone app. */
+let wi={k:'',txt:'',ph:[],phU:[],busy:false,msg:'',d:null,file:null,cnt:true,mark:true};
+const WIS=/^[\w-]{1,24}$/;
+function axWClean(e){if(!e||typeof e!=='object'||typeof e.id!=='string'||!WIS.test(e.id))return null;const s=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+ const ex=(Array.isArray(e.ex)?e.ex:[]).slice(0,24).map(x=>x&&typeof x==='object'&&typeof x.n==='string'&&x.n.trim()?{n:x.n.trim().slice(0,60),s:(Array.isArray(x.s)?x.s:[]).slice(0,12).map(q=>Array.isArray(q)?[axNum(q[0],0,2000),axNum(q[1],0,1000)]:['','']).filter(q=>q[0]!==''||q[1]!=='')}:null).filter(Boolean);
+ return {id:e.id,n:s(e.n,60)||'Workout',src:['photo','text','file'].includes(e.src)?e.src:'text',min:axNum(e.min,0,600),cal:axNum(e.cal,0,5000),ex,note:s(e.note,160)};}
+const wiLog=k=>(apex.wlog&&apex.wlog[k])||[];
+const wiSet=q=>(q[0]!==''&&q[0]?q[0]+' lb':'')+(q[0]!==''&&q[0]&&q[1]!==''?' × ':'')+(q[1]!==''?q[1]+(q[0]?'':' reps'):'');
+function wiExTxt(x){if(!x.s.length)return esc(x.n);const same=x.s.every(q=>q[0]===x.s[0][0]&&q[1]===x.s[0][1]);
+ return esc(x.n)+' · '+(same?x.s.length+' × '+(x.s[0][1]!==''?x.s[0][1]:'?')+(x.s[0][0]?' @ '+x.s[0][0]+' lb':''):x.s.map(wiSet).join(', '));}
+function axWlogRows(k){const L=wiLog(k);if(!L.length)return '';
+ return `<div class="wi-log"><p class="kick" style="margin:12px 0 4px">Logged workouts</p>${L.map(e=>`<details class="wi-e"><summary><span style="flex:1;min-width:0"><span class="nm" style="display:block">${esc(e.n)}</span><span class="st">${[e.min!==''&&e.min?Math.round(e.min)+' min':'',e.cal!==''&&e.cal?Math.round(e.cal)+' kcal':'',e.ex.length?e.ex.length+(e.ex.length===1?' exercise':' exercises'):'',e.src==='photo'?'from a screenshot':e.src==='file'?'from a file':''].filter(Boolean).join(' · ')}</span></span></summary>
+ ${e.ex.map(x=>`<p class="wi-x">${wiExTxt(x)}</p>`).join('')}${e.note?`<p class="st" style="margin:6px 0 0">${esc(e.note)}</p>`:''}<button class="lnk" data-wid="${k}:${e.id}">Delete this workout</button></details>`).join('')}</div>`;}
+
+/* --- reading text: "Bench press 3x10 @ 135 lb", "Squat 135 lb x 8", "3 sets of 12", "45 min", "320 active calories" --- */
+function wiText(t){const d={n:'',min:'',cal:'',ex:[],note:''},T=String(t||''),lb=(v,u)=>Math.round((/kg/i.test(u||'')?v*2.20462:v)*10)/10;
+ let m=T.match(/(?:duration|total time|workout time|time)\D{0,12}(\d{1,2}):(\d{2})(?::(\d{2}))?/i);
+ if(m)d.min=m[3]!==undefined?(+m[1])*60+(+m[2]):+m[1]>=5?+m[1]:(+m[1])*60+(+m[2]);
+ if(d.min===''){m=T.match(/(\d+)\s*(?:h|hr|hrs|hours?)\s*(?:(\d+)\s*(?:m|min|mins|minutes)\b)?/i);if(m)d.min=(+m[1])*60+(+(m[2]||0));}
+ if(d.min===''){m=T.match(/(\d+(?:\.\d+)?)\s*(?:min|mins|minutes)\b/i);if(m)d.min=Math.round(+m[1]);}
+ m=T.match(/active\s*(?:energy|calories|kcal|cal)\D{0,8}(\d[\d,]*)/i)||T.match(/(\d[\d,]*)\s*(?:active\s*)?(?:kcal|cal|calories)\b/i)||T.match(/(?:calories|kcal)\D{0,8}(\d[\d,]*)/i);if(m)d.cal=+m[1].replace(/,/g,'');
+ T.split(/\n/).map(x=>x.replace(/^\s*(?:[-•*]\s*|\d{1,2}[.)]\s+)/,'').trim()).filter(Boolean).forEach(line=>{let r;
+  const add=(n,sets,reps,w,u)=>{n=n.replace(/[:–—-]+\s*$/,'').trim();if(!n||/^(duration|time|total|calories|active|kcal|workout)\b/i.test(n))return;const W=w!==undefined&&w!==''?lb(+w,u):'';
+   let E=d.ex.find(x=>x.n.toLowerCase()===n.toLowerCase());if(!E){E={n:n.slice(0,60),s:[]};d.ex.push(E);}for(let i=0;i<Math.min(12,sets);i++)E.s.push([W,reps===''?'':+reps]);};
+  if((r=line.match(/^(.+?)\s*[:–—-]?\s*(\d+)\s*(?:sets?\s*(?:of|x|×)|[x×])\s*(\d+)\s*(?:reps?)?(?:\s*(?:@|at|with|,)?\s*(\d+(?:\.\d+)?)\s*(lbs?|kg|pounds?)\b)?/i)))add(r[1],+r[2],r[3],r[4],r[5]);
+  else if((r=line.match(/^(.+?)\s*[:–—-]?\s*(\d+(?:\.\d+)?)\s*(lbs?|kg|pounds?)\s*[x×]\s*(\d+)/i)))add(r[1],1,r[4],r[2],r[3]);
+  else if((r=line.match(/^(.+?)\s*[:–—-]?\s*(\d+)\s*reps?\b(?:.*?(\d+(?:\.\d+)?)\s*(lbs?|kg)\b)?/i)))add(r[1],1,r[2],r[3],r[4]);});
+ const first=T.split(/\n/).map(x=>x.replace(/[*#>`_]/g,'').trim()).find(x=>x&&!/\d/.test(x)&&x.length<=50);if(first)d.n=first;
+ return d;}
+
+/* --- reading files: CSV with a date column and an exercise column (Fitbod's export works), or a text file --- */
+function csvRows(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+ else if(c==='"')q=true;else if(c===','||c===';'&&!t.slice(0,200).includes(',')){row.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f='';}else f+=c;}
+ if(f||row.length){row.push(f);R.push(row);}return R.filter(r=>r.some(x=>x.trim()));}
+function wiDate(s){s=String(s||'').trim();let m=s.match(/^(\d{4})-(\d\d)-(\d\d)(?:[ T](\d\d):(\d\d)(?::(\d\d))?\s*(Z|[+-]\d\d:?\d\d)?)?/);
+ if(m){if(m[4]&&m[7]){const z=m[7]==='Z'?'Z':m[7].replace(/^([+-]\d\d)(\d\d)$/,'$1:$2'),dt=new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]||'00'}${z}`);if(!isNaN(dt))return key(dt);}return `${m[1]}-${m[2]}-${m[3]}`;}
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${p2(+m[1])}-${p2(+m[2])}`;}
+ const dt=new Date(s);return isNaN(dt)?'':key(dt);}
+function wiCSV(t,name){const rows=csvRows(t);if(rows.length<2)return null;const h=rows[0].map(x=>x.trim().toLowerCase()),col=re=>h.findIndex(x=>re.test(x));
+ const cD=col(/date|start|day/),cE=col(/exercise|movement|activity|workout name|^name$/),cR=col(/^reps?\b|repetitions/),cW=col(/weight|load/),cT=col(/duration|seconds|time/),cC=col(/calor|kcal|energy/),cU=col(/warm.?up/),cS=col(/^sets?$/);
+ if(cD<0||cE<0)return null;const cT2=cT===cD?-1:cT;const kg=cW>=0&&/kg/.test(h[cW]),fb=h.includes('multiplier')||h.includes('isWarmup'.toLowerCase())?'Fitbod workout':'Imported workout',days={},num=x=>{const n=parseFloat(String(x||'').replace(/,/g,''));return isFinite(n)?n:0;};
+ rows.slice(1).forEach(r=>{const k=wiDate(r[cD]);if(!/^\d{4}-\d\d-\d\d$/.test(k))return;const n=String(r[cE]||'').trim().slice(0,60);if(!n)return;if(cU>=0&&/^(1|true|yes)$/i.test(String(r[cU]).trim()))return;
+  const D=days[k]||(days[k]={k,ex:{},min:0,cal:0}),reps=num(r[cR]),w=num(r[cW]),sec=cT2>=0?num(r[cT2]):0,cal=num(r[cC]),sets=cS>=0?Math.max(1,Math.min(12,num(r[cS])||1)):1;
+  if(reps||w){const E=D.ex[n]||(D.ex[n]=[]);for(let i=0;i<sets;i++)E.push([w?Math.round((kg?w*2.20462:w)*10)/10:'',reps||'']);}else{if(sec>=300)D.min+=sec/60;if(!D.ex[n])D.ex[n]=[];}
+  if(cal)D.cal+=cal;});
+ const L=Object.values(days).sort((a,b)=>a.k<b.k?-1:1).map(D=>({k:D.k,n:fb,min:D.min?Math.round(D.min):'',cal:D.cal?Math.round(D.cal):'',ex:Object.entries(D.ex).map(([n,s])=>({n,s:s.slice(0,12)})).slice(0,24)}));
+ return L.length?{name:name||'file',days:L}:null;}
+
+function axImportCard(){const W=wi,t=today(),k=W.k||t,D=W.d,F=W.file,p=axPlan(k),wk=p&&p.t!=='rest'&&p.t!=='fest';
+ let body='';
+ if(F){const keep=F.days.filter(x=>x.k>=add(t,-90)&&x.k<=t),dup=keep.filter(x=>wiLog(x.k).some(e=>e.src==='file'&&JSON.stringify(e.ex)===JSON.stringify(x.ex))).length,n=keep.length-dup;
+  body=`<div class="wi-pv"><p class="nm" style="margin:0">${n?`Found ${n} ${n===1?'workout':'workouts'}`:'Nothing new in this file'}${keep.length?` · ${esc(shortD(keep[0].k))} to ${esc(shortD(keep[keep.length-1].k))}`:''}</p>
+  <p class="st" style="margin:2px 0 8px">${esc(F.name)}${dup?` · ${dup} already here`:''}${F.days.length>keep.length?` · days older than 90 days are left out`:''}</p>
+  ${keep.slice(-4).reverse().map(x=>`<p class="wi-x"><b>${esc(shortD(x.k))}</b> · ${x.ex.length} ${x.ex.length===1?'exercise':'exercises'}${x.min?' · '+x.min+' min':''}${x.cal?' · '+x.cal+' kcal':''}</p>`).join('')}
+  ${n?`<label class="wi-ck"><input type="checkbox" data-wi="mark"${W.mark?' checked':''}> Count them as APEX sessions on plan days</label>`:''}
+  <div class="btns">${n?`<button class="btn p" data-wiimp="1">Add ${n} ${n===1?'workout':'workouts'}</button>`:''}<button class="btn" data-wiclr="1">Cancel</button></div></div>`;}
+ else if(D){body=`<div class="wi-pv"><label class="fl">Workout name<input data-wi="n" maxlength="60" value="${esc(D.n)}" placeholder="Upper body"></label>
+  <div class="ax-row"><label class="fl">Minutes<input type="number" inputmode="decimal" step="any" data-wi="min" value="${D.min}" placeholder="optional"></label><label class="fl">Calories burned<input type="number" inputmode="numeric" step="any" data-wi="cal" value="${D.cal}" placeholder="optional"></label></div>
+  ${D.ex.length?D.ex.map((x,i)=>`<div class="wi-xr"><p class="wi-x" style="flex:1">${wiExTxt(x)}</p><button class="ib" data-wixd="${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join(''):'<p class="st" style="margin:6px 0">No exercises found. You can still save the minutes and calories.</p>'}
+  ${wk&&apex.st[k]!=='done'?`<label class="wi-ck"><input type="checkbox" data-wi="cnt"${W.cnt?' checked':''}> Count it as ${k===t?"today's":'that day’s'} APEX session (${esc(AXS_[p.t].n)})</label>`:''}
+  <div class="btns"><button class="btn p" data-wisv="1">Save workout</button><button class="btn" data-wiclr="1">Start over</button></div></div>`;}
+ else body=`<div class="wi-phr">${W.phU.map((u,i)=>`<span class="wi-th"><img src="${u}" alt="Workout screenshot ${i+1}"><button class="ib" data-wiphx="${i}" aria-label="Remove screenshot ${i+1}">×</button></span>`).join('')}
+  ${W.ph.length<3?`<label class="btn">📷 ${W.ph.length?'Add another':'Add screenshot'}<input type="file" accept="image/*" multiple data-wiph="1" hidden></label>`:''}<label class="btn">📄 Add a file<input type="file" accept=".csv,.txt,text/csv,text/plain" data-wif="1" hidden></label></div>
+  <label class="fl" style="margin-top:12px">Or paste or type it<textarea rows="4" data-wi="txt" placeholder="Bench press 3x10 @ 25 lb&#10;Goblet squat 3x12 @ 30 lb&#10;45 min · 320 active calories">${esc(W.txt)}</textarea></label>
+  <div class="btns">${sample?`<button class="btn p" data-wiai="1"${W.busy?' disabled':''}>${W.busy?'Reading…':'✨ Read with AI'}</button>`:''}<button class="btn${sample?'':' p'}" data-witx="1">Fill in from text</button></div>
+  ${!sample&&W.ph.length?'<p class="st" style="margin:8px 0 0">Screenshots are read when your studio is open in Claude. Here, paste the text or add a file.</p>':''}`;
+ return `<div class="card wi" id="wiCard"><h3 style="margin:0 0 4px">Add a workout</h3><p class="st" style="margin:0 0 10px">From a screenshot (Fitbod, Apple Health, any gym app), pasted text, or a file like Fitbod's CSV export.</p>
+ ${F?'':`<label class="fl">Day<input type="date" data-wi="k" value="${k}" min="${add(t,-60)}" max="${t}"></label>`}
+ ${body}${W.msg?`<p class="st ax-ai" role="status">${esc(W.msg)}</p>`:''}</div>`;}
+
+async function wiAI(){const W=wi;if(!sample||W.busy)return;if(!W.txt.trim()&&!W.ph.length){toast('Add a screenshot or some text first');return;}
+ W.busy=true;W.msg='';render();let imgs=null;try{if(W.ph.length){const L=sample.limits?await sample.limits():null;if(L&&L.images)imgs=W.ph.slice(0,3);}}catch(e){}
+ const prompt=`You read a workout for a fitness log. It can be a screenshot from Fitbod, Apple Health, Apple Fitness or another gym app, or text the person typed or pasted. Today is ${today()}.
+Reply with only JSON: {"name": short workout name under 50 characters, "date": "YYYY-MM-DD" if the workout's own date is shown, else "", "min": total minutes or null, "cal": active calories burned or null, "exercises": [{"name": exercise name, "sets": [{"lb": weight in pounds or null, "reps": reps or null}]}], "note": one short sentence on anything you were unsure of, or ""}.
+List every working set you can see, in order, and leave out warm-up sets. Convert kg to pounds. For cardio give the minutes and calories and no sets. Do not guess numbers that are not shown.
+
+Text: ${W.txt.trim()||'(none, read the screenshots)'}`;
+ try{const r=await sample.json(prompt,imgs?{images:imgs,modelTier:'default'}:{modelTier:'default'});
+  if(r&&typeof r==='object'){const ex=(Array.isArray(r.exercises)?r.exercises:[]).map(x=>x&&typeof x.name==='string'?{n:x.name,s:(Array.isArray(x.sets)?x.sets:[]).map(q=>[q&&q.lb!=null?q.lb:'',q&&q.reps!=null?q.reps:''])}:null).filter(Boolean);
+   const E=axWClean({id:'x',n:typeof r.name==='string'?r.name:'',min:r.min,cal:r.cal,ex,note:''});W.d={n:E.n==='Workout'&&!r.name?'':E.n,min:E.min,cal:E.cal,ex:E.ex,note:typeof r.note==='string'?r.note.slice(0,160):''};
+   if(typeof r.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&r.date<=today()&&r.date>=add(today(),-60))W.k=r.date;
+   W.msg=(W.d.note||'Check the details, then save.')+(W.k&&W.k!==today()?' Saved to '+dayLabel(W.k)+', as the screenshot says.':'');W.cnt=true;}
+  else W.msg='The AI did not find a workout. Try another screenshot, or type it.';
+  if(W.ph.length&&!imgs)W.msg='Screenshots can\'t be read here, so this used your text only. '+W.msg;}
+ catch(e){if(e&&e.code==='not_granted')sample=null;W.msg=e&&e.code==='rate_limited'?'Lots of requests right now. Try again in a minute, or use the text reader.':'The AI could not read that. Try again, or type it.';}
+ W.busy=false;render();refocus('[data-wisv]');}
+function wiClear(){wi.phU.forEach(u=>URL.revokeObjectURL(u));wi={...wi,txt:'',ph:[],phU:[],msg:'',d:null,file:null,busy:false};}
+function wiSaveOne(k,E,count){apex.wlog=apex.wlog||{};const L=(apex.wlog[k]=apex.wlog[k]||[]);if(L.length>=10)L.shift();L.push(E);
+ if(E.min!==''||E.cal!==''){const C=apex.cardio[k]||{min:'',dist:'',cal:'',note:''};if((C.cal===''||C.cal===undefined)&&E.cal!=='')C.cal=E.cal;if((C.min===''||C.min===undefined)&&E.min!=='')C.min=E.min;apex.cardio[k]=C;}
+ const p=axPlan(k);if(count&&p&&p.t!=='rest'&&p.t!=='fest'&&apex.st[k]!=='done'){apex.st[k]='done';if(k===today()&&habits.some(h=>h.id==='workout')&&!isDone(k,'workout')){const keep=day;day=k;toggle('workout');day=keep;}return true;}return false;}
+function wiAct(d){
+ if(d.wiai){wiAI();return true;}
+ if(d.witx){const D=wiText(wi.txt);if(!wi.txt.trim()){toast('Paste or type your workout first');return true;}wi.d=D;wi.cnt=true;wi.msg=D.ex.length||D.min!==''||D.cal!==''?'Found '+[D.ex.length?D.ex.length+(D.ex.length===1?' exercise':' exercises'):'',D.min!==''?'the minutes':'',D.cal!==''?'the calories':''].filter(Boolean).join(', ')+'. Check them, then save.':'No sets found. Try lines like "Bench press 3x10 @ 25 lb", or fill in below.';render();refocus('[data-wisv]');return true;}
+ if(d.wiphx!==undefined){const i=+d.wiphx;URL.revokeObjectURL(wi.phU[i]);wi.ph.splice(i,1);wi.phU.splice(i,1);render();return true;}
+ if(d.wixd!==undefined){if(wi.d){wi.d.ex.splice(+d.wixd,1);render();}return true;}
+ if(d.wiclr){wiClear();render();return true;}
+ if(d.wisv){const D=wi.d;if(!D)return true;const k=wi.k&&wi.k<=today()?wi.k:today();if(!D.ex.length&&D.min===''&&D.cal===''){toast('Add an exercise, minutes or calories first');return true;}
+  const E=axWClean({id:'w'+Date.now().toString(36),n:D.n,src:wi.ph.length?'photo':'text',min:D.min,cal:D.cal,ex:D.ex,note:D.note});const c=wiSaveOne(k,E,wi.cnt);wiClear();wi.k='';
+  toast(c?E.n+' saved and counted. '+(axStreak()>1?axStreak()+' sessions in a row!':'Nice work.'):E.n+' saved to '+(k===today()?'today':dayLabel(k)));if(c)confetti();render();putApex();return true;}
+ if(d.wiimp){const F=wi.file;if(!F)return true;const t=today();let n=0,c=0;F.days.filter(x=>x.k>=add(t,-90)&&x.k<=t).forEach(x=>{if(wiLog(x.k).some(e=>e.src==='file'&&JSON.stringify(e.ex)===JSON.stringify(x.ex)))return;
+   const E=axWClean({id:'f'+Date.now().toString(36)+n,n:x.n,src:'file',min:x.min,cal:x.cal,ex:x.ex,note:''});if(wiSaveOne(x.k,E,wi.mark))c++;n++;});
+  wiClear();toast(n+' '+(n===1?'workout':'workouts')+' added'+(c?', '+c+' counted as APEX sessions':''));if(n)confetti();render();putApex();return true;}
+ if(d.wid){const [k,id]=d.wid.split(':');if(apex.wlog&&apex.wlog[k]){apex.wlog[k]=apex.wlog[k].filter(e=>e.id!==id);if(!apex.wlog[k].length)delete apex.wlog[k];}render();putApex();toast('Workout deleted');return true;}
+ return false;}
+document.addEventListener('input',e=>{const x=e.target,f=x.dataset&&x.dataset.wi;if(!f)return;
+ if(f==='txt')wi.txt=x.value.slice(0,6000);else if(f==='n'&&wi.d)wi.d.n=x.value.slice(0,60);else if((f==='min'||f==='cal')&&wi.d)wi.d[f]=axNum(x.value,0,f==='min'?600:5000);});
+document.addEventListener('change',async e=>{const x=e.target,d=x.dataset||{};
+ if(d.wi==='k'){wi.k=/^\d{4}-\d\d-\d\d$/.test(x.value)&&x.value<=today()?x.value:'';render();return;}
+ if(d.wi==='cnt'){wi.cnt=x.checked;return;}if(d.wi==='mark'){wi.mark=x.checked;return;}
+ if(d.wiph&&x.files&&x.files.length){for(const f of [...x.files].slice(0,3-wi.ph.length)){if(f.size>40*1024*1024){note('That screenshot is too big.');continue;}try{const b=await shrinkTo(f,1600);wi.ph.push(b);wi.phU.push(URL.createObjectURL(b));}catch(err){note('That screenshot did not load. Try another one.');}}
+  wi.msg=sample?'Screenshot added. Tap Read with AI.':'';render();return;}
+ if(d.wif&&x.files&&x.files[0]){const f=x.files[0];if(f.size>15*1024*1024){note('That file is too big.');return;}let t='';try{t=await f.text();}catch(err){note('That file could not be read.');return;}
+  const F=/\.csv$/i.test(f.name)||/^[^\n]*,[^\n]*,/.test(t)?wiCSV(t,f.name):null;
+  if(F){wi.file=F;wi.mark=true;wi.msg='';}else{wi.txt=t.slice(0,6000);wi.msg=sample?'File added as text. Tap Read with AI or Fill in from text.':'File added as text. Tap Fill in from text.';}
+  x.value='';render();}});
+function shrinkTo(f,mx){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const sc=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*sc));c.height=Math.max(1,Math.round(im.naturalHeight*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.85);};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('load'));};im.src=u;});}
+
 function axDayCard(k,big){const p=axPlan(k),t=today();
  if(!p)return `<div class="card"><h3>${k<AXS?'Starts '+shortD(AXS):'Plan complete'}</h3><p class="st" style="margin:0">${k<AXS?'Your 16-week plan starts on Monday, December 21 with Full Body A.':'You finished the 16 weeks. Keep lifting and cycling, build muscle gradually and eat for recovery rather than dieting indefinitely.'}</p></div>`;
  const S=AXS_[p.t],st=apex.st[k],lift=p.t==='A'||p.t==='B',move=p.t==='ic4'||p.t==='walk',fut=k>t,C=apex.cardio[k];
@@ -1549,13 +1680,13 @@ function axDayCard(k,big){const p=axPlan(k),t=today();
  if(!fut&&p.t!=='rest'&&!st)act+=`<button class="btn" data-axst="${k}:skip">Skip</button>`;
  if(st)act+=`<button class="btn" data-axst="${k}:clear">Undo</button>`;
  return `<div class="card ax-day" style="--c:${S.c}"><div class="oh"><span class="ax-dot">${S.s}</span><div style="flex:1;min-width:0"><p class="kick" style="margin:0">${k===t?'Today':esc(dayLabel(k))} · Week ${p.w} of 16 · Day ${p.i+1}</p><div class="nm" style="font-size:${big?22:18}px">${S.n}</div><div class="st">${esc(S.f)}${p.dur?' · '+p.dur:''}${p.tag?' · '+esc(p.tag):''}</div></div>${pill}</div>
- ${lift?`<p class="st ax-exl">${S.ex.map(id=>AXEX[id][0]).join(' · ')}</p>`:''}${act?`<div class="btns">${act}</div>`:''}</div>`;}
+ ${lift?`<p class="st ax-exl">${S.ex.map(id=>AXEX[id][0]).join(' · ')}</p>`:''}${act?`<div class="btns">${act}</div>`:''}${axWlogRows(k)}</div>`;}
 function axWeek(k){const p=axPlan(k);if(!p)return '';const m=add(k,-p.dw),t=today();
  return `<div class="ax-wk">${AXDOW.map((d,j)=>{const x=add(m,j),q=axPlan(x);if(!q)return '<span></span>';const S=AXS_[q.t],s=apex.st[x];return `<button class="ax-c${x===t?' t':''}${s==='done'?' y':''}${s==='skip'?' n':''}" data-axd="${x}" style="--c:${S.c}" aria-label="${d} ${shortD(x)}: ${S.n}${s==='done'?', done':s==='skip'?', skipped':''}"><small>${d}</small><b>${s==='done'?'✓':S.s}</b></button>`;}).join('')}</div>`;}
 function axTodayView(){const t=today(),p=axPlan(t),S=axStats(),W=axWeight(),FT=axTot(t),sk=axStreak();
  const wk=p?`<div class="card"><div class="oh"><span class="nm" style="flex:1">Week ${p.w}: ${esc(AXF[p.w-1])}</span><span class="st">${sk?sk+' in a row':''}</span></div>${axWeek(t)}</div>`:'';
  const ms=AXM.map(([d,n,s])=>{const left=dBetween(t,d);return `<div class="hb"><span><span class="nm" style="display:block">${n}</span><span class="st">${s}</span></span><span class="pc">${left>0?left+' days':left===0?'Today':'Passed'}</span></div>`;}).join('');
- return axDayCard(t,true)+axBurnCard(true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
+ return axDayCard(t,true)+axImportCard()+axBurnCard(true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
  <button class="ax-t" data-axs="fuel"><small>Calories today</small><b>${FT.n?FT.cal.toLocaleString():'—'} kcal</b><span>${FT.pro} of 130 g protein · tap to log</span></button>
  <button class="ax-t" data-axs="fuel"><small>💧 Water</small><b>${axWat(t)} oz</b><span>of ${axWG()} oz goal</span></button>
  <button class="ax-t" data-axs="plan"><small>Sessions</small><b>${S.done} of ${S.due}</b><span>done so far${S.skip?' · '+S.skip+' skipped':''}</span></button></div>
