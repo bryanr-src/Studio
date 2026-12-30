@@ -638,6 +638,19 @@ div.pb-tile{cursor:default}
 #vToday .pb .pb-stock{display:grid;gap:10px}
 #vToday .pb .tds{margin:6px 4px 0}
 @media(min-width:900px){body[data-tab=today] .wrap{max-width:760px}}
+.mu-card{display:grid;gap:10px}.mu-card .mk-big small{font-size:16px;color:var(--mute);font-weight:700}
+.mu-mini{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.mu-bodies{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-items:center}
+.mu-svg{width:100%;max-width:170px;height:auto;display:block}.mu-svg [data-axmu]{cursor:pointer;transition:fill .35s}
+.mu-mini .mu-svg{max-width:82px}.mu-live .mu-svg{max-width:130px}.mu-ex .mu-svg{max-width:80px}.mu-ex{margin-top:6px}
+.mu-lg{display:flex;align-items:center;gap:4px;justify-content:center;font-size:11px;color:var(--mute);font-weight:700}.mu-lg i{width:22px;height:8px;border-radius:2px}
+.mu-hint{text-align:center;margin:0}
+.mu-sel{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc}
+.mu-bal{display:grid}
+.mu-row{display:grid;grid-template-columns:92px 1fr 40px;gap:10px;align-items:center;min-height:40px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0 2px}
+.mu-row.on{background:#f4f5f7}.mu-n{font-weight:700;font-size:14px}.mu-v{font:700 12px/1 var(--ws-mono,monospace);text-align:right;color:var(--mute)}.mu-row .bar{height:8px}
+.mu-chips{display:flex;flex-wrap:wrap;gap:6px}.mu-chips span{display:flex;align-items:center;gap:5px;font:700 12px/1 var(--ws-mono,monospace);padding:6px 8px;border-radius:6px;background:#f4f5f7}.mu-chips i{width:9px;height:9px;border-radius:50%;background:var(--h)}
+
 </style>
 <section class="panel">
 <div class="tabs" role="tablist"><button role="tab" id="tOff" aria-selected="true">Rooms</button><button role="tab" id="tAv" aria-selected="false">Avatar</button><button role="tab" id="tMon" aria-selected="false">Month</button></div>
@@ -5325,14 +5338,14 @@ function axWeek(k){const p=axPlan(k);if(!p)return '';const m=add(k,-p.dw),t=toda
 function axTodayView(){const t=today(),p=axPlan(t),S=axStats(),W=axWeight(),FT=axTot(t),sk=axStreak();
  const wk=p?`<div class="card"><div class="oh"><span class="nm" style="flex:1">Week ${p.w}: ${esc(AXF[p.w-1])}</span><span class="st">${sk?sk+' in a row':''}</span></div>${axWeek(t)}</div>`:'';
  const ms=AXM.map(([d,n,s])=>{const left=dBetween(t,d);return `<div class="hb"><span><span class="nm" style="display:block">${n}</span><span class="st">${s}</span></span><span class="pc">${left>0?left+' days':left===0?'Today':'Passed'}</span></div>`;}).join('');
- return axDayCard(t,true)+axImportCard()+axBurnCard(true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
+ return axDayCard(t,true)+axImportCard()+axBurnCard(true)+axMuscleCard(true)+wk+`<div class="ax-tiles"><button class="ax-t" data-axs="prog"><small>Weight</small><b>${W?W.w+' lb':'169.6 lb'}</b><span>${W?'Logged '+esc(dayLabel(W.k)):'Starting reading · tap to log'}</span></button>
  <button class="ax-t" data-axs="fuel"><small>Calories today</small><b>${FT.n?FT.cal.toLocaleString():'—'} kcal</b><span>${FT.pro} of 130 g protein · tap to log</span></button>
  <button class="ax-t" data-axs="fuel"><small>💧 Water</small><b>${axWat(t)} oz</b><span>of ${axWG()} oz goal</span></button>
  <button class="ax-t" data-axs="plan"><small>Sessions</small><b>${S.done} of ${S.due}</b><span>done so far${S.skip?' · '+S.skip+' skipped':''}</span></button></div>
  <div class="card"><h3 style="margin:0 0 4px">Milestones</h3>${ms}<p class="st" style="margin:10px 0 0">Health first: reassess at 160 lb rather than chasing 155. Shorten or skip training if you feel unwell.</p></div>`;}
 function axRunView(k){const p=axPlan(k),S=AXS_[p.t],sun=p.dw===6;
  return `<div class="card ax-day" style="--c:${S.c}"><div class="oh"><span class="ax-dot">${S.s}</span><div style="flex:1"><p class="kick" style="margin:0">${esc(dayLabel(k))} · Week ${p.w}</p><div class="nm" style="font-size:20px">${S.n}</div><div class="st">Warm up ~5 min. Rest 60–90 sec between sets. Stop each set with 2–3 good reps left.</div></div></div></div>
- <div class="ax-rest" id="axRest" hidden></div>
+ <div class="ax-rest" id="axRest" hidden></div>${muLive(k)}
  ${S.ex.map(id=>{const E=AXEX[id],L=axLast(id,k),sets=axSets(k,id),tm=E[4]===1;
   return `<div class="card ax-ex"><div class="oh"><div style="flex:1;min-width:0"><div class="nm">${E[0]}${id==='plk'&&sun?' <span class="st">(side planks ok)</span>':''}</div><div class="st">${E[2]} · ${E[1]}</div></div><span class="pill">${L?'Last: '+esc(L.txt):'New'}</span></div>
   <p class="st" style="margin:6px 0 0">${E[3]}</p>
@@ -5347,13 +5360,13 @@ function axPlanView(){const t=today(),sel=apSel||((t>=AXS&&axPlan(t))?t:AXS);
  return h+`<p class="st" style="margin:10px 0 0">Holiday and festival sessions are flexible. Missed sessions aren't made up by doubling volume.</p></div>`;}
 function axLibView(){const t=today();
  const card=x=>{const S=AXS_[x];return `<div class="card ax-day" style="--c:${S.c}"><div class="oh"><span class="ax-dot">${S.s}</span><div style="flex:1"><div class="nm" style="font-size:18px">${S.n}</div><div class="st">${x==='A'?'Friday and Sunday':'Wednesday'} · ${S.f}</div></div></div>
-  ${S.ex.map(id=>{const E=AXEX[id],B=axBest(id);return `<details class="ax-li"><summary><span style="flex:1;min-width:0"><span class="nm" style="display:block">${E[0]}</span><span class="st">${E[2]}</span></span><span class="st"><b style="color:var(--ink)">${E[1]}</b></span></summary><p class="st" style="margin:6px 0 0">${E[3]}</p><p class="st" style="margin:4px 0 0">${B.n?`Best so far: ${B.b?B.b+' lb':'bodyweight'} · ${B.n} sets logged`:'Not logged yet'}</p></details>`;}).join('')}</div>`;};
+  ${S.ex.map(id=>{const E=AXEX[id],B=axBest(id);return `<details class="ax-li"><summary><span style="flex:1;min-width:0"><span class="nm" style="display:block">${E[0]}</span><span class="st">${E[2]}</span></span><span class="st"><b style="color:var(--ink)">${E[1]}</b></span></summary><div class="mu-ex">${muBodies(Object.fromEntries(Object.entries(MUX[id]||{}).map(([m,w])=>[m,w*muT(m)])),{nosel:1})}</div><p class="st" style="margin:6px 0 0">${E[3]}</p><p class="st" style="margin:4px 0 0">${B.n?`Best so far: ${B.b?B.b+' lb':'bodyweight'} · ${B.n} sets logged`:'Not logged yet'}</p></details>`;}).join('')}</div>`;};
  return card('A')+card('B')+`<div class="card"><h3 style="margin:0 0 6px">Weekly schedule</h3>${[['Mon','Active recovery','Walk ~20 min'],['Tue','IC4 cycling','20–30 min, conversational'],['Wed','Full Body B','30–45 min'],['Thu','IC4 cycling','20–30 min, conversational'],['Fri','Full Body A','30–45 min'],['Sat','Rest','Recovery'],['Sun','Full Body A + review','40–50 min + weekly check-in']].map(([d,a,f])=>`<div class="hb"><span><span class="nm" style="display:block">${d} · ${a}</span><span class="st">${f}</span></span></div>`).join('')}</div>
  <div class="card"><h3 style="margin:0 0 6px">How to progress</h3><p class="st" style="margin:0">Start with manageable weights and controlled form. Once you hit the top of the rep range with good control, add a rep or a little weight. Don't train to failure. Cardio: two 20-minute rides in weeks 1–2, then build toward 30 minutes if recovery is good. Steps: start near 4,000–5,000 and build slowly. Aim for 7–9 hours of sleep.</p></div>
  <div class="card"><h3 style="margin:0 0 6px">Your home gym</h3><p class="st" style="margin:0">Bowflex adjustable dumbbells · weight bench · DoProud portable cable (only with a manufacturer-approved anchor, never a closet rod or shelf) · Schwinn IC4 bike · exercise mat · measuring tape.</p></div>`;}
 function axChart(L){if(L.length<2)return '';const W=320,H=120,ws=L.map(x=>Number(x.w)),lo=Math.min(158,...ws)-1,hi=Math.max(171,...ws)+1,X=i=>10+i*(W-20)/(L.length-1),Y=v=>H-10-(v-lo)/(hi-lo)*(H-20);
  return `<svg class="ax-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend from ${ws[0]} to ${ws[ws.length-1]} pounds"><line x1="0" x2="${W}" y1="${Y(160)}" y2="${Y(160)}" stroke="${AXC}" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${W-4}" y="${Y(160)-4}" text-anchor="end" font-size="10" fill="${AXC}">160 goal</text><polyline fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${L.map((x,i)=>X(i).toFixed(1)+','+Y(Number(x.w)).toFixed(1)).join(' ')}"/>${L.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(Number(x.w)).toFixed(1)}" r="3" fill="var(--ok)"/>`).join('')}</svg>`;}
-function axProgView(){return axStocks()+axProgBody();}
+function axProgView(){return axMuscleCard()+axStocks()+axProgBody();}
 function axProgBody(){const t=today(),B=apex.body[t]||{},L=axBodyList(),LW=L.filter(x=>x.w!==''),wk=LW.filter(x=>dBetween(x.k,t)<7),avg=wk.length?(wk.reduce((a,x)=>a+Number(x.w),0)/wk.length).toFixed(1):'',first=LW[0],last=LW[LW.length-1],S=axStats();
  const lifts=['fbp','sp','gsq','icp','bsr','cur'].map(id=>{const ks=Object.keys(apex.lift).filter(k=>apex.lift[k][id]).sort(),top=k=>Math.max(0,...apex.lift[k][id].filter(s=>s[2]).map(s=>Number(s[0])||0));const v=ks.map(top).filter(x=>x>0);return v.length?`<div class="hb"><span class="nm">${AXEX[id][0]}</span><span class="pc">${v[0]} → ${v[v.length-1]} lb</span></div>`:'';}).join('');
  return `<div class="card"><h3 style="margin:0 0 4px">Weigh-in · ${esc(dayLabel(t))}</h3><p class="st" style="margin:0">Morning, after the bathroom and before breakfast. Waist once a week, relaxed, tape just above the hip bones.</p>
@@ -5389,6 +5402,7 @@ function axAct(d){
  if(axStockAct(d))return true;
  if(axWaterAct(d))return true;
  if(d.axmt2){apex.maint=Math.max(1200,Math.min(5000,axMT()+Number(d.axmt2)));render();putApex();refocus(`[data-axmt2="${d.axmt2}"]:not(:disabled)`);return true;}
+ if(d.axmur){axMuR=d.axmur==='4w'?'4w':'wk';render();refocus(`[data-axmur="${axMuR}"]`);return true;}
  if(d.axbg){apex.bgoal=Math.max(500,Math.min(10000,axBG()+Number(d.axbg)));render();putApex();refocus(`[data-axbg="${d.axbg}"]:not(:disabled)`);return true;}
  return false;}
 document.addEventListener('input',e=>{const x=e.target,d=x.dataset||{};if(d.axl)axSet(d.axl,x.value);
@@ -5567,6 +5581,49 @@ function axBurnCard(mini){const t=today(),G=axBG(),W=axBurnWk(axWkStart(t)),tot=
  <details class="ax-li"><summary><span style="flex:1">Past weeks</span><span class="st">${hw} of ${past.length} hit</span></summary>${hist}</details>
  <p class="st" style="margin:0"><b style="color:${BC}">Green</b> is what your workouts burned. <b style="color:${DC}">Blue</b> is your food deficit: everyday burn minus what you logged eating. A day's deficit counts once the day is over, and only on days you log food. A day you eat over maintenance <span style="color:var(--mkr)">(red letter)</span> takes away from the total. Set everyday burn to what you burn without workouts so they aren't counted twice. All of these are estimates; 3,500 kcal is roughly 1 lb.</p></div>`;}
 document.addEventListener('change',e=>{const d=e.target&&e.target.dataset||{};if(d.axc&&/:cal$/.test(d.axc)){putApex();render();}});
+
+/* live muscle tracking: every completed set lights up the muscles it trains on a front/back body map */
+const MU={chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',abs:'Abs',obliques:'Obliques',lats:'Lats',upperback:'Upper back',lowerback:'Lower back',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves'};
+const MUX={gsq:{quads:1,glutes:.5,abs:.25},fbp:{chest:1,shoulders:.5,triceps:.5},bsr:{lats:1,upperback:.5,biceps:.5},rdl:{hamstrings:1,glutes:1,lowerback:.5},lat:{shoulders:1,upperback:.25},cur:{biceps:1},plk:{abs:1,obliques:.5,lowerback:.25},
+ rlg:{quads:1,glutes:1,hamstrings:.25},sp:{shoulders:1,triceps:.5},sar:{lats:1,upperback:.5,biceps:.5},icp:{chest:1,shoulders:.5,triceps:.5},rdf:{shoulders:1,upperback:1},tri:{triceps:1},glb:{glutes:1,hamstrings:.5},dbg:{abs:1,obliques:.5}};
+const MUT={calves:3},muT=m=>MUT[m]||4;
+let axMuSel=null,axMuR='wk',axMuSide='both';
+function muDay(k,o){o=o||{};const L=apex.lift[k]||{};for(const id in L){const W=MUX[id];if(!W)continue;const n=(L[id]||[]).filter(s=>s&&s[2]).length;if(!n)continue;for(const m in W)o[m]=(o[m]||0)+n*W[m];}
+ const C=apex.cardio[k],mins=C&&Number(C.min)||0;if(mins&&apex.st[k]==='done'){const p=axPlan(k),f=mins/10;if(p&&p.t==='walk'){o.calves=(o.calves||0)+.3*f;o.quads=(o.quads||0)+.2*f;}else{o.quads=(o.quads||0)+.5*f;o.calves=(o.calves||0)+.3*f;o.glutes=(o.glutes||0)+.2*f;}}
+ return o;}
+function muRange(r){const t=today(),o={},n=r==='4w'?28:0,s=r==='4w'?add(t,-27):axWkStart(t);for(let k=s;k<=t;k=add(k,1))muDay(k,o);if(r==='4w')for(const m in o)o[m]/=4;return o;}
+function muPlan(k){const p=axPlan(k),o={};if(!p||!AXS_[p.t].ex)return o;AXS_[p.t].ex.forEach(id=>{const W=MUX[id],n=axSets(k,id).length;for(const m in W)o[m]=(o[m]||0)+n*W[m];});return o;}
+function muHeat(v){if(!(v>0))return '#e3e6ea';const x=Math.min(1,v),a=[255,214,196],b=[255,122,89],c=[214,40,24],q=x<.5?x*2:(x-.5)*2,A=x<.5?a:b,B=x<.5?b:c;return `rgb(${A.map((u,i)=>Math.round(u+(B[i]-u)*q)).join(',')})`;}
+/* one half of the body (viewer's left); mirrored for the other side */
+const MUF=[['delt','shoulders','M76 74C62 74 52 84 52 100C52 108 56 112 60 112C62 100 68 90 80 84Z'],['pec','chest','M98 82L82 82C72 86 64 96 62 110C66 124 80 128 98 126Z'],['bi','biceps','M52 112C48 124 46 138 48 152L60 152C62 138 62 125 60 113Z'],
+ ['obl','obliques','M64 128C66 150 70 175 76 200L84 200L84 132C78 130 70 130 64 128Z'],['quad','quads','M72 222C66 250 68 285 76 312L96 312C100 285 100 250 98 224Z'],['cf','calves','M76 326C72 350 74 372 78 390L92 390C96 370 98 348 96 326Z'],['trf','upperback','M91 64L77 76L90 76Z']];
+const MUB=[['ub','upperback','M100 56L86 63L71 76L81 86L89 120L100 132Z'],['lat','lats','M80 89C70 101 66 119 70 140C75 160 81 175 88 186L98 180L98 134L88 122Z'],['delt','shoulders','M76 74C62 74 52 84 52 100C52 108 56 112 60 112C62 100 68 90 80 84Z'],['tri','triceps','M52 112C48 124 46 138 48 152L60 152C62 138 62 125 60 113Z'],
+ ['glu','glutes','M74 207C70 222 72 246 86 254C94 256 99 250 99 240L99 209Z'],['ham','hamstrings','M72 257C68 280 72 300 78 314L96 314C99 296 99 276 98 259Z'],['cb','calves','M76 324C70 340 72 360 80 372L94 372C98 356 98 338 96 324Z']];
+const MUFILL='M47 154C42 172 40 192 42 210L52 210C56 192 60 172 60 154Z',MULEG='M84 312a10 8 0 1 0 .1 0Z';
+function muSvg(side,S,opt){opt=opt||{};const P=opt.plan||{},sel=opt.nosel?null:axMuSel,g='#d6dade',half=side==='front'?MUF:MUB;
+ const one=([key,m,d])=>{const v=(S[m]||0)/muT(m),pl=!(S[m]>0)&&P[m]>0,on=sel===m;return `<path d="${d}" fill="${pl?'#ffe9e2':muHeat(v)}" stroke="${on?'#0b0d10':pl?'#ff8a6a':'#fff'}" stroke-width="${on?2.4:pl?1.4:1.2}"${pl?' stroke-dasharray="3 2"':''} data-axmu="${m}"><title>${MU[m]}</title></path>`;};
+ const halfSvg=half.map(one).join('')+`<path d="${MUFILL}" fill="${g}"/><ellipse cx="46" cy="220" rx="6" ry="9" fill="${g}"/><ellipse cx="86" cy="319" rx="10" ry="7" fill="${g}"/><path d="M76 392L93 392L95 404L70 404Z" fill="${g}"/>`+(side==='back'?`<path d="M80 372L94 372L92 391L80 391Z" fill="${g}"/>`:'');
+ let mid=`<ellipse cx="100" cy="34" rx="17" ry="21" fill="${g}"/><path d="M92 52L108 52L110 66L90 66Z" fill="${g}"/>`;
+ if(side==='front'){const v=(S.abs||0)/muT('abs'),pl=!(S.abs>0)&&P.abs>0,on=sel==='abs';mid+=`<path d="M76 200L124 200L128 222L72 222Z" fill="${g}"/><g data-axmu="abs">${[130,150,170,190].map(y=>[86,101].map(x=>`<rect x="${x}" y="${y}" width="13" height="${y===190?16:18}" rx="4" fill="${pl?'#ffe9e2':muHeat(v)}" stroke="${on?'#0b0d10':pl?'#ff8a6a':'#fff'}" stroke-width="${on?2.2:1.2}" data-axmu="abs"/>`).join('')).join('')}<title>Abs</title></g>`;}
+ else{const v=(S.lowerback||0)/muT('lowerback'),pl=!(S.lowerback>0)&&P.lowerback>0,on=sel==='lowerback';mid+=`<path d="M88 186L98 180L102 180L112 186L110 207L90 207Z" fill="${pl?'#ffe9e2':muHeat(v)}" stroke="${on?'#0b0d10':pl?'#ff8a6a':'#fff'}" stroke-width="${on?2.4:1.2}" data-axmu="lowerback"><title>Lower back</title></path>`;}
+ return `<svg class="mu-svg" viewBox="36 8 128 400" role="img" aria-label="${side==='front'?'Front':'Back'} muscle map">${mid}<g>${halfSvg}</g><g transform="translate(200 0) scale(-1 1)">${halfSvg}</g><text x="100" y="406" text-anchor="middle" font-size="9" font-weight="700" fill="#8a9099">${side==='front'?'FRONT':'BACK'}</text></svg>`;}
+function muBodies(S,opt){return `<div class="mu-bodies">${muSvg('front',S,opt)}${muSvg('back',S,opt)}</div>`;}
+const muLegend=()=>`<div class="mu-lg"><span>Less</span><i style="background:${muHeat(.15)}"></i><i style="background:${muHeat(.5)}"></i><i style="background:${muHeat(.8)}"></i><i style="background:${muHeat(1)}"></i><span>Goal hit</span></div>`;
+function muSelInfo(S){if(!axMuSel)return '<p class="st mu-hint">Tap a muscle to see what trains it.</p>';const m=axMuSel,ids=Object.keys(MUX).filter(id=>MUX[id][m]).sort((a,b)=>MUX[b][m]-MUX[a][m]);
+ return `<div class="mu-sel"><div class="oh"><b style="flex:1">${MU[m]}</b><span class="st">${(Math.round((S[m]||0)*10)/10)} of ${muT(m)} sets</span><button class="lnk" data-axmu="">Close</button></div>${ids.map(id=>{const E=AXEX[id],B=axBest(id);return `<div class="hb"><span><span class="nm" style="display:block">${E[0]}</span><span class="st">${MUX[id][m]===1?'Main muscle':'Helps'} · ${E[1]}</span></span><span class="pc">${B.n?(B.b?B.b+' lb':'BW'):'—'}</span></div>`;}).join('')||'<p class="st">Trained by your rides and walks.</p>'}</div>`;}
+function axMuscleCard(mini){const S=muRange(mini?'wk':axMuR),tot=Object.values(S).reduce((a,x)=>a+x,0),ks=Object.keys(MU).sort((a,b)=>(S[b]||0)-(S[a]||0)),hit=ks.filter(m=>(S[m]||0)>=muT(m)).length,top=ks[0]&&S[ks[0]]?MU[ks[0]]:'—';
+ if(mini)return `<button class="card mk mu-card mu-mini" data-axs="prog" aria-label="Muscle map this week. Open Progress"><div class="mk-top"><span>💪 Muscles this week</span><span class="mk-live">● ${hit} of ${ks.length} at goal</span></div>${muBodies(S,{nosel:1})}<p class="st" style="margin:0">Tap for your muscle balance</p></button>`;
+ const bal=ks.map(m=>{const v=S[m]||0,pc=tot?Math.round(v/tot*100):0;return `<button class="mu-row${axMuSel===m?' on':''}" data-axmu="${m}"><span class="mu-n">${MU[m]}</span><span class="bar"><b style="width:${Math.min(100,v/muT(m)*100)}%;background:${muHeat(v/muT(m))}"></b></span><span class="mu-v">${pc}%</span></button>`;}).join('');
+ return `<div class="card mk mu-card"><div class="mk-top"><span>💪 Muscle map</span><span class="mk-live">● ${hit} of ${ks.length} at goal</span></div>
+ <div><div class="mk-big">${Math.round(tot*10)/10} <small>sets ${axMuR==='4w'?'a week, avg':'this week'}</small></div><div class="mk-chg">▲ Most trained: ${top}</div></div>
+ <div class="tdk-r" role="group" aria-label="Range"><button data-axmur="wk" aria-pressed="${axMuR==='wk'}">This week</button><button data-axmur="4w" aria-pressed="${axMuR==='4w'}">4-week avg</button></div>
+ ${muBodies(S)}${muLegend()}${muSelInfo(S)}
+ <h3 style="margin:6px 0 0;font-size:15px">Muscle balance</h3><p class="st" style="margin:0">Bar = progress to ${muT('chest')} sets a week. % = share of all your training.</p><div class="mu-bal">${bal}</div></div>`;}
+/* live card inside the workout logger */
+function muLive(k){const S=muDay(k),P=muPlan(k),ms=Object.keys(P).sort((a,b)=>P[b]-P[a]),done=ms.reduce((a,m)=>a+Math.min(S[m]||0,P[m]),0),all=ms.reduce((a,m)=>a+P[m],0);
+ return `<div class="card mk mu-card mu-live"><div class="mk-top"><span>🔴 Live · muscles working</span><span class="mk-live">● ${all?Math.round(done/all*100):0}%</span></div>${muBodies(Object.fromEntries(ms.map(m=>[m,(S[m]||0)/P[m]*muT(m)])),{plan:P,nosel:1})}
+ <div class="mu-chips">${ms.map(m=>{const r=Math.min(1,(S[m]||0)/P[m]);return `<span style="--h:${muHeat(r)}"><i></i>${MU[m]} ${Math.round(r*100)}%</span>`;}).join('')}</div><p class="st" style="margin:0">Dashed = still to go. Muscles fill in as you check off each set.</p></div>`;}
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-axmu]');if(!el||!document.getElementById('vApex')||el.closest('.mu-mini'))return;const m=el.getAttribute('data-axmu');if(m&&!MU[m])return;axMuSel=m&&axMuSel!==m?m:null;e.stopPropagation();render();const r=document.querySelector(`.mu-row[data-axmu="${axMuSel}"]`);if(r)r.focus();},true);
 
 /* Stats as a stock market: XP is the price, green when you're ahead of the last period, red when behind */
 let mRange='1M',mHab=null;
